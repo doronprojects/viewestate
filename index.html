@@ -1781,8 +1781,8 @@
       animation: phoneRotIcon 0.9s cubic-bezier(.6,0,.3,1) infinite; transform-origin: 50% 50%; }
     .phone__rot svg circle { fill: var(--gold-light); stroke: none; }
     @keyframes phoneRotIntro {
-      0%, 21% { opacity: 0; }
-      22%, 25% { opacity: 1; }
+      0%, 18% { opacity: 0; }
+      19.5%, 25% { opacity: 1; }
       26%, 100% { opacity: 0; }
     }
     @keyframes phoneRotIcon {
@@ -1791,8 +1791,8 @@
       100%     { transform: rotate(0deg); }
     }
     @keyframes phoneTour {
-      0%, 17.5% { opacity: 0; }
-      20%, 73%  { opacity: 1; }
+      0%, 20% { opacity: 0; }      /* fades in under the black rotate screen, never before it */
+      21%, 73%  { opacity: 1; }
       76%, 100% { opacity: 0; }
     }
 
