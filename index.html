@@ -1768,6 +1768,28 @@
       background: rgba(20,10,4,0.45); border: 1px solid rgba(248,244,238,0.25);
       border-radius: 10px; padding: 4px 9px;
     }
+    /* after the scan the property page opens on its black "turn your phone"
+       screen (mirrors the real page); the mockup then turns sideways */
+    .phone__rot {
+      position: absolute; inset: 0; z-index: 21; background: #000;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+      color: #F8F4EE; font-family: var(--serif); font-size: 12px; font-weight: 600; text-align: center; padding: 0 18px;
+      opacity: 0; animation: phoneRotIntro 20s ease-in-out infinite; animation-play-state: paused;
+    }
+    .phone-wrap.visible .phone__rot { animation-play-state: running; }
+    .phone__rot svg { width: 30px; height: 48px; fill: none; stroke: var(--gold-light); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
+      animation: phoneRotIcon 1.6s cubic-bezier(.6,0,.3,1) infinite; transform-origin: 50% 50%; }
+    .phone__rot svg circle { fill: var(--gold-light); stroke: none; }
+    @keyframes phoneRotIntro {
+      0%, 20.5% { opacity: 0; }
+      22%, 27.5% { opacity: 1; }
+      29%, 100% { opacity: 0; }
+    }
+    @keyframes phoneRotIcon {
+      0%, 15%  { transform: rotate(0deg); }
+      50%, 85% { transform: rotate(-90deg); }
+      100%     { transform: rotate(0deg); }
+    }
     @keyframes phoneTour {
       0%, 17.5% { opacity: 0; }
       20%, 73%  { opacity: 1; }
@@ -1822,7 +1844,7 @@
       26.5%, 100% { opacity: 0; transform: translateY(-8px); }
     }
     @media (prefers-reduced-motion: reduce) {
-      .phone__scan, .phone__tour { animation: none; opacity: 0; }
+      .phone__scan, .phone__tour, .phone__rot { animation: none; opacity: 0; }
       .phone__scan-line, .phone__scan-pop { animation: none; }
       .phone__scan-pop { opacity: 0; }
       .phone-wrap { animation: none !important; transform: none !important; }
@@ -2313,6 +2335,7 @@
                 <span class="phone__tour-skip">דלג לדף הנכס</span>
               </div>
             </div>
+            <div class="phone__rot" aria-hidden="true"><svg viewBox="0 0 40 64"><rect x="4" y="2" width="32" height="60" rx="7"/><line x1="16" y1="8" x2="24" y2="8"/><circle cx="20" cy="55" r="2"/></svg><span>סובבו את הטלפון<br>לצפייה מלאה</span></div>
             <div class="phone__scan" aria-hidden="true">
               <div class="phone__scan-cam">
                 <div class="phone__scan-qr" id="phoneScanQR"></div>
