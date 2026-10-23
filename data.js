@@ -155,8 +155,8 @@ window.VIEWESTATE_DATA = {
       elevator:     "",
       storage:      "",
       condition:    "",
-      video:        "videos/sample-tour7.mp4",
-      poster:       "videos/sample-tour7-poster.jpg",
+      video:        "videos/sample-tour8.mp4",
+      poster:       "videos/sample-tour8-poster.jpg",
       gallery: [
         "images/sample-1.webp",
         "images/sample-2.webp",
