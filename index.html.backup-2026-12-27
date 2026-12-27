@@ -1,0 +1,2968 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ViewEstate | נכסים שנראים כמו שמרגישים</title>
+  <meta name="description" content="דורון — מתווך נכסים מוסמך. נדל&quot;ן הדור הבא: שיווק חכם, וידאו מקצועי לכל נכס, והצגה איכותית ויוקרתית.">
+  <meta property="og:title" content="ViewEstate | נדל&quot;ן הדור הבא">
+  <meta property="og:description" content="מתווך נכסים מוסמך · שיווק חכם והצגה איכותית ויוקרתית לכל נכס">
+  <meta property="og:image" content="https://viewestate.co.il/og-image.jpg?v=9">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="600">
+  <meta property="og:image:alt" content="ViewEstate — נדל&quot;ן הדור הבא">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://viewestate.co.il/">
+  <meta property="og:site_name" content="ViewEstate">
+  <meta property="og:locale" content="he_IL">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://viewestate.co.il/og-image.jpg?v=9">
+  <meta name="robots" content="index, follow">
+  <meta name="keywords" content="מתווך נכסים, נדל&quot;ן, תיווך, נכסים למכירה, תל אביב, הרצליה, וילה, פנטהאוז, דירת גן, ViewEstate, דורון">
+  <link rel="canonical" href="https://viewestate.co.il/">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "RealEstateAgent",
+    "name": "ViewEstate — דורון",
+    "description": "מתווך נכסים מוסמך. שיווק חכם, וידאו מקצועי לכל נכס, והצגה איכותית ויוקרתית.",
+    "url": "https://viewestate.co.il/",
+    "image": "https://viewestate.co.il/doron.jpg",
+    "telephone": "+972-50-244-8682",
+    "priceRange": "₪₪₪",
+    "areaServed": ["תל אביב", "הרצליה", "גוש דן והמרכז"],
+    "knowsLanguage": ["he", "en"],
+    "address": { "@type": "PostalAddress", "addressCountry": "IL", "addressRegion": "מחוז תל אביב" }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@300;400;500;600;700;900&family=Heebo:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== RESET & VARIABLES ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:          #F8F4EE;
+      --bg-alt:      #EDE8DF;
+      --bg-card:     #E8E2D6;
+      --bg-dark:     #1C1008;
+      --bg-dark2:    #251508;
+      --gold:        #9A7230;
+      --gold-light:  #C9A35A;
+      --gold-pale:   #E8D5A8;
+      --gold-dark:   #6B4E1A;
+      --text:        #1C1008;
+      --text-mid:    #56382A;
+      --text-muted:  #8A6A50;
+      --border:      rgba(154,114,48,0.18);
+      --border-md:   rgba(154,114,48,0.30);
+      --serif:       'Noto Serif Hebrew', 'David', Georgia, serif;
+      --sans:        'Noto Serif Hebrew', 'David', Georgia, serif;
+      --ease:        cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --t:           0.45s var(--ease);
+    }
+
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+      max-width: 100%;
+      position: relative;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img, video { display: block; }
+    /* iOS: hide the big play button Safari overlays on muted background videos
+       (autoplay deferred under Low Power Mode); the clip starts on first touch/scroll */
+    video::-webkit-media-controls-start-playback-button,
+    video::-webkit-media-controls-play-button,
+    video::-webkit-media-controls,
+    video::-webkit-media-controls-panel { display: none !important; -webkit-appearance: none; }
+    button { font-family: var(--sans); cursor: pointer; }
+
+    /* ===== NAVIGATION ===== */
+    .nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 200;
+      padding: 28px 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(28, 16, 8, 0.985);
+      box-shadow: 0 1px 0 rgba(154,114,48,0.15);
+      transition: var(--t);
+    }
+
+    .nav, .nav--scrolled {
+      padding: 16px 64px;
+    }
+
+    /* ── Back-to-top button ── */
+    .to-top {
+      position: fixed;
+      right: 16px;
+      bottom: 24px;
+      z-index: 150;
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: var(--bg-dark);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition: opacity 0.35s var(--ease), transform 0.35s var(--ease), visibility 0.35s, background 0.3s, color 0.3s;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.28);
+    }
+    .to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+    .to-top:hover { background: var(--gold); color: var(--bg-dark); }
+    .to-top svg { width: 22px; height: 22px; }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      direction: ltr;
+    }
+    .logo-word { display: inline-flex; align-items: baseline; }
+    .lw-clip { display: inline-block; overflow: hidden; padding: 5px 0; margin: -5px 0; }
+    .logo-word .logo-v, .logo-word .logo-e {
+      display: inline-block;
+      transform: translateX(-105%);
+      animation: logoSlide 0.55s cubic-bezier(0.33, 0.85, 0.3, 1) forwards;
+    }
+    .logo-word .logo-v { animation-delay: 0.55s; }
+    .logo-word .logo-e { animation-delay: 0.92s; }
+    .logo-mark {
+      height: 46px; width: auto; flex-shrink: 0; display: block;
+      opacity: 0; transform: scale(0.7);
+      animation: logoMarkIn 0.55s var(--ease) 0.1s forwards;
+      position: relative; z-index: 2;
+    }
+    @keyframes logoMarkIn { to { opacity: 1; transform: scale(1); } }
+    @keyframes logoSlide {
+      from { transform: translateX(-105%); }
+      to   { transform: translateX(0); }
+    }
+
+    /* wordmark colours = the VE logo: gold V gradient + silver E gradient */
+    .logo-v, .logo-e, .wm-v, .wm-e {
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .logo-v, .wm-v { color: #C2A24E; background-image: linear-gradient(170deg, #D9BE78 0%, #C2A24E 50%, #9C7A30 100%); }
+    .logo-e, .wm-e { color: #EDEDED; background-image: linear-gradient(170deg, #FFFFFF 0%, #EDEDED 55%, #B9B9B9 100%); }
+
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav__links a:not(.nav__cta) {
+      font-family: var(--serif);
+      font-size: 16.5px;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+      color: rgba(28,16,8,0.72);
+      transition: color 0.3s;
+      position: relative;
+    }
+    .nav__links a:not(.nav__cta)::after {
+      content: "";
+      position: absolute;
+      left: 50%; bottom: -6px;
+      width: 0; height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--gold-light) 50%, transparent);
+      transform: translateX(-50%);
+      transition: width 0.34s var(--ease);
+    }
+    .nav__links a:not(.nav__cta):hover::after { width: 115%; }
+
+    .nav--scrolled .nav__links a { color: rgba(248,244,238,0.92); }
+    .nav__links a:hover { color: var(--gold-light) !important; }
+
+    .nav__cta {
+      border: 1px solid var(--gold-dark);
+      color: var(--gold-dark) !important;
+      padding: 9px 22px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.8px;
+      transition: all 0.3s !important;
+      border-radius: 1px;
+    }
+
+    .nav--scrolled .nav__cta { border-color: var(--gold-light); color: var(--gold-light) !important; }
+    .nav__cta:hover { background: var(--gold-light) !important; color: #1C1008 !important; border-color: var(--gold-light) !important; }
+
+    .nav__ham {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+      background: none;
+      border: none;
+    }
+
+    .nav__ham span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: var(--text);
+      transition: var(--t);
+      border-radius: 2px;
+    }
+
+    .nav--scrolled .nav__ham span { background: var(--bg); }
+
+    /* Mobile menu */
+    .nav__mobile {
+      display: none;
+      position: fixed;
+      top: 60px;
+      left: 16px;
+      width: 210px;
+      background: rgba(28, 16, 8, 0.98);
+      border: 1px solid rgba(201,163,90,0.28);
+      border-radius: 14px;
+      box-shadow: 0 22px 54px rgba(0,0,0,0.5);
+      z-index: 190;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 2px;
+      padding: 8px;
+      transform-origin: top left;
+    }
+
+    .nav__mobile.open { display: flex; animation: menuPop 0.22s var(--ease); }
+    @keyframes menuPop { from { opacity: 0; transform: translateY(-8px) scale(0.97); } to { opacity: 1; transform: none; } }
+    .nav__mobile a {
+      font-family: var(--serif);
+      font-size: 18px;
+      color: var(--gold-pale);
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      text-align: right;
+      padding: 12px 14px;
+      border-radius: 9px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav__mobile a:hover { color: var(--gold-light); background: rgba(201,163,90,0.12); }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 88px 0 48px;
+    }
+
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+      background: linear-gradient(155deg, #1C1008 0%, #251508 48%, #14100A 100%);
+    }
+    /* drifting gold light — sits ABOVE the dark overlay and adds light
+       (mix-blend screen) so the motion is clearly visible */
+    .hero__glow {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .hero__glow::before,
+    .hero__glow::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      will-change: transform;
+    }
+    .hero__glow::before {
+      width: 55vmax; height: 55vmax;
+      top: -12%; right: -6%;
+      background: radial-gradient(circle, rgba(216,176,98,0.50), rgba(201,163,90,0.16) 38%, transparent 66%);
+      animation: heroDrift1 15s ease-in-out infinite alternate;
+    }
+    .hero__glow::after {
+      width: 48vmax; height: 48vmax;
+      bottom: -14%; left: -8%;
+      background: radial-gradient(circle, rgba(184,128,48,0.46), rgba(154,114,48,0.14) 40%, transparent 66%);
+      animation: heroDrift2 19s ease-in-out infinite alternate;
+    }
+    .hero__glow-orb {
+      position: absolute; border-radius: 50%;
+      width: 42vmax; height: 42vmax;
+      top: 22%; left: 36%;
+      background: radial-gradient(circle, rgba(201,163,90,0.30), rgba(201,163,90,0.10) 42%, transparent 64%);
+      will-change: transform;
+      animation: heroDrift3 24s ease-in-out infinite alternate;
+    }
+    @keyframes heroDrift1 {
+      0%   { transform: translate3d(0, 0, 0) scale(1);          opacity: 0.7; }
+      100% { transform: translate3d(-24%, 18%, 0) scale(1.28);  opacity: 1; }
+    }
+    @keyframes heroDrift2 {
+      0%   { transform: translate3d(0, 0, 0) scale(1);          opacity: 1; }
+      100% { transform: translate3d(26%, -18%, 0) scale(1.32);  opacity: 0.65; }
+    }
+    @keyframes heroDrift3 {
+      0%   { transform: translate3d(0, 0, 0) scale(1);          opacity: 0.5; }
+      100% { transform: translate3d(-18%, -16%, 0) scale(1.22); opacity: 0.9; }
+    }
+
+    /* floating gold particles */
+    .hero__particles { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
+    .hero__particles i {
+      position: absolute; bottom: -14px;
+      border-radius: 50%;
+      background: var(--gold-light);
+      box-shadow: 0 0 6px rgba(201,163,90,0.5);
+      will-change: transform, opacity;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0%   { transform: translate3d(0, 0, 0);             opacity: 0; }
+      12%  { opacity: 0.85; }
+      85%  { opacity: 0.4; }
+      100% { transform: translate3d(var(--dx, 0px), -110vh, 0); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero__glow::before, .hero__glow::after, .hero__glow-orb { animation: none; }
+      .hero__particles { display: none; }
+      .hero__scroll-hand, .hero__scroll-arrow { animation: none; }
+      .logo-mark { animation: none; opacity: 1; transform: none; }
+      .logo-word .logo-v, .logo-word .logo-e { animation: none; opacity: 1; transform: none; }
+    }
+
+    .hero__overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(
+        155deg,
+        rgba(28,16,8,0.62) 0%,
+        rgba(28,16,8,0.18) 45%,
+        rgba(28,16,8,0.72) 100%
+      );
+    }
+
+    .hero__warm {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: rgba(40, 22, 10, 0.10);
+    }
+
+    .hero__content {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      max-width: 900px;
+      padding: 0 24px;
+    }
+
+    /* decorative scattered quotes in the hero margins */
+    .site-quotes { position: absolute; top: 0; left: 0; width: 100%; z-index: 0; pointer-events: none; overflow: hidden; }
+    .hq {
+      position: absolute;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: rgba(212,176,104,0.66);
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+      --rot: 0deg;
+      opacity: 0;
+      transform: rotate(var(--rot));
+      animation: hqFloat var(--fdur, 8s) ease-in-out infinite, hqIn 1.2s var(--ease) 0.8s forwards;
+    }
+    .hq--blk { white-space: normal; text-align: center; }
+    .hq::before { content: "\201D"; margin-inline-end: 2px; color: var(--gold-light); opacity: 0.7; }
+    .hq::after  { content: "\201C"; margin-inline-start: 2px; color: var(--gold-light); opacity: 0.7; }
+    @keyframes hqFloat {
+      0%   { transform: rotate(var(--rot)) translateY(0); }
+      50%  { transform: rotate(var(--rot)) translateY(-13px); }
+      100% { transform: rotate(var(--rot)) translateY(0); }
+    }
+    @keyframes hqIn { from { opacity: 0; } to { opacity: 1; } }
+    /* site-quotes now show on mobile too — sized down & dimmed via JS */
+    @media (prefers-reduced-motion: reduce) { .hq { animation: none; opacity: 1; } }
+
+    .hero__eyebrow {
+      font-size: 11px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--gold-pale);
+      font-weight: 500;
+      margin-top: 4px;
+      margin-bottom: 20px;
+      font-family: var(--sans);
+      opacity: 0.9;
+    }
+
+    .hero__motto {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(15px, 1.55vw, 19px);
+      color: var(--gold-light);
+      letter-spacing: 0.4px;
+      margin: 2px 0 20px;
+      opacity: 0.92;
+    }
+    .hero__motto::before { content: "\201D"; margin-inline-end: 3px; opacity: 0.65; }
+    .hero__motto::after  { content: "\201C"; margin-inline-start: 3px; opacity: 0.65; }
+
+    .hero__emblem {
+      display: block;
+      width: clamp(58px, 9vw, 96px);
+      height: auto;
+      margin: 0 auto 14px;
+      filter: drop-shadow(0 6px 18px rgba(0,0,0,0.4));
+    }
+    .hero__h1 {
+      font-family: var(--serif);
+      font-size: clamp(48px, 8vw, 92px);
+      font-weight: 700;
+      line-height: 1.0;
+      color: #FAF6F0;
+      margin-bottom: 28px;
+      letter-spacing: -1px;
+    }
+    /* two-tone like the logo: gold V + silver E */
+    .hero__h1 .h1-gold,
+    .hero__h1 .h1-silver {
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero__h1 .h1-gold {
+      color: var(--gold-light); /* fallback */
+      background-image: linear-gradient(165deg, #ECD08A 0%, #D6B266 32%, #C9A35A 60%, #B58F44 100%);
+    }
+    .hero__h1 .h1-silver {
+      color: #F3EEE6; /* fallback */
+      background-image: linear-gradient(165deg, #FFFFFF 0%, #F1EEE8 45%, #CFC8BC 100%);
+    }
+
+    .hero__h1 em {
+      font-style: italic;
+      color: var(--gold-light);
+      display: block;
+    }
+
+    .hero__sub {
+      font-size: clamp(16px, 2vw, 19px);
+      color: rgba(250,246,240,0.72);
+      font-weight: 300;
+      max-width: 820px;
+      margin: 0 auto 20px;
+      line-height: 1.8;
+    }
+    /* prominent tagline with a shifting gold→silver sheen, like the logo */
+    .hero__tagline {
+      display: inline-block;
+      font-family: var(--serif);
+      font-size: clamp(21px, 3vw, 32px);
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      line-height: 1.45;
+      color: var(--gold-light); /* the · separators */
+    }
+    /* each phrase pops gently, one after the other */
+    .hero__tagline .tl-part {
+      display: inline-block;
+      white-space: nowrap;
+      transform-origin: 50% 80%;
+      animation: tlPop 7.5s ease-in-out infinite;
+    }
+    .hero__tagline .tl-part:nth-of-type(2) { animation-delay: 1.5s; }
+    .hero__tagline .tl-part:nth-of-type(3) { animation-delay: 3s; }
+    @keyframes tlPop {
+      0%, 14%, 100% { transform: translateY(0) scale(1); }
+      5%            { transform: translateY(-7px) scale(1.07); }
+      10%           { transform: translateY(1px) scale(0.99); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero__tagline .tl-part { animation: none; }
+    }
+
+    /* full-width edge-to-edge video strip in the hero */
+    .hero__videostrip {
+      position: relative;
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      margin-top: 30px;
+      margin-bottom: 27px;
+      height: clamp(300px, 28vw, 380px);
+      overflow: hidden;
+      border-top: 1px solid rgba(201,163,90,0.28);
+      border-bottom: 1px solid rgba(201,163,90,0.28);
+      background: #1A1109;
+    }
+    .hero__videostrip video,
+    .hero__videostrip img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+    }
+    .hero__videostrip-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(8,5,2,0.92) 0%, rgba(8,5,2,0.55) 34%, rgba(8,5,2,0) 64%);
+      pointer-events: none;
+    }
+
+    /* stats overlaid on the bottom of the video strip */
+    .hero__stats {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      z-index: 2;
+      padding: 0 clamp(20px, 5vw, 64px) clamp(20px, 2.6vw, 30px);
+    }
+    .hero__videostrip .stat__num { font-size: clamp(34px, 4.2vw, 50px); text-shadow: 0 2px 14px rgba(0,0,0,0.55); }
+    .hero__videostrip .stat__label { text-shadow: 0 1px 7px rgba(0,0,0,0.65); }
+
+    .hero__actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* signature line: "we create your unique [fingerprint] for the property" */
+    .hero__signature {
+      direction: rtl;
+      align-items: center;
+      gap: 14px;
+      margin-top: 26px;
+    }
+    .hero__signature::before,
+    .hero__signature::after {
+      content: "";
+      flex-shrink: 0;
+      height: 1px;
+      width: clamp(22px, 6vw, 64px);
+      background: linear-gradient(90deg, transparent, rgba(201,163,90,0.55), transparent);
+    }
+    .sig-text {
+      font-family: var(--serif);
+      font-size: clamp(16px, 2vw, 21px);
+      font-weight: 400;
+      letter-spacing: 0.3px;
+      color: rgba(250,246,240,0.86);
+      line-height: 1.5;
+    }
+    .sig-accent {
+      font-weight: 500;
+      background-image: linear-gradient(100deg, #B58F44 0%, #ECD08A 45%, #C9A35A 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: var(--gold-light);
+    }
+    .sig-print {
+      width: clamp(38px, 5vw, 48px);
+      height: auto;
+      flex-shrink: 0;
+      display: block;
+      padding: 9px;
+      box-sizing: content-box;
+      border-radius: 50%;
+      border: 1px solid rgba(201,163,90,0.35);
+      background: rgba(201,163,90,0.07);
+      animation: sigScan 3.2s ease-out infinite;
+    }
+    @keyframes sigScan {
+      0%   { box-shadow: 0 0 0 0 rgba(201,163,90,0.32); }
+      70%  { box-shadow: 0 0 0 9px rgba(201,163,90,0); }
+      100% { box-shadow: 0 0 0 0 rgba(201,163,90,0); }
+    }
+    .sig-print path {
+      fill: none;
+      stroke: var(--gold-light);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    @media (max-width: 520px) {
+      .sig-text { font-size: 15px; }
+      .hero__signature::before,
+      .hero__signature::after { width: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sig-print { animation: none; }
+    }
+
+    /* scroll-down cue: two chevrons cascading downward below the buttons */
+    .hero__scroll-cue {
+      display: flex; flex-direction: column; align-items: center;
+      width: 30px; height: 30px; margin: 30px auto 0;
+      color: var(--gold-light); cursor: pointer;
+    }
+    .scroll-chev {
+      display: block; width: 22px; height: 12px; margin-top: -1px;
+      opacity: 0; animation: scrollChev 1.6s ease-in-out infinite;
+    }
+    .scroll-chev:nth-child(2) { animation-delay: 0.28s; }
+    .scroll-chev svg { display: block; width: 100%; height: 100%;
+      fill: none; stroke: currentColor; stroke-width: 2.4;
+      stroke-linecap: round; stroke-linejoin: round; }
+    @keyframes scrollChev {
+      0%   { opacity: 0; transform: translateY(-5px); }
+      45%  { opacity: 1; }
+      100% { opacity: 0; transform: translateY(8px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-chev { animation: none; opacity: 0.7; }
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: var(--sans);
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--t);
+      border: none;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      border-radius: 10px;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #FAF6F0;
+      padding: 16px 44px;
+      font-size: 15px;
+    }
+    .btn-gold:hover { background: var(--gold-light); transform: translateY(-3px); box-shadow: 0 16px 40px rgba(154,114,48,0.28); }
+    .btn:active { transform: translateY(-1px) scale(0.985); }
+
+    .btn-ghost-light {
+      background: transparent;
+      color: rgba(250,246,240,0.88);
+      padding: 16px 40px;
+      font-size: 15px;
+      border: 1px solid rgba(250,246,240,0.28);
+    }
+    .btn-ghost-light:hover { border-color: rgba(250,246,240,0.65); background: rgba(250,246,240,0.06); transform: translateY(-3px); }
+
+    .btn-ghost-dark {
+      background: transparent;
+      color: var(--text);
+      padding: 13px 32px;
+      font-size: 14px;
+      border: 1px solid var(--border-md);
+    }
+    .btn-ghost-dark:hover { border-color: var(--gold); color: var(--gold); }
+
+    .btn-ghost-light-on-dark {
+      background: transparent;
+      color: rgba(250,246,240,0.75);
+      padding: 13px 32px;
+      font-size: 14px;
+      border: 1px solid rgba(250,246,240,0.2);
+    }
+    .btn-ghost-light-on-dark:hover { border-color: var(--gold-light); color: var(--gold-light); }
+
+    .btn-wa {
+      background: #25D366;
+      color: white;
+      padding: 18px 44px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .btn-wa:hover { background: #1ebe5d; transform: translateY(-3px); box-shadow: 0 16px 40px rgba(37,211,102,0.22); }
+
+    /* Sound button */
+    .hero__sound {
+      position: absolute;
+      bottom: 48px;
+      left: 64px;
+      z-index: 4;
+      background: rgba(28,16,8,0.32);
+      border: 1px solid rgba(250,246,240,0.16);
+      color: rgba(250,246,240,0.78);
+      padding: 10px 18px;
+      font-size: 13px;
+      font-family: var(--sans);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--t);
+    }
+    .hero__sound:hover { border-color: var(--gold-light); color: var(--gold-light); }
+    .hero__sound #soundIcon { display: flex; align-items: center; }
+    .hero__sound svg {
+      width: 16px; height: 16px;
+      stroke: currentColor; stroke-width: 1.7;
+      stroke-linecap: round; stroke-linejoin: round;
+      fill: none; display: block;
+    }
+
+    /* Scroll line */
+    .hero__scroll {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero__scroll-stage {
+      position: relative;
+      width: 40px; height: 56px;
+    }
+    .hero__scroll-hand {
+      position: absolute; left: 50%; bottom: 2px;
+      color: var(--gold-pale);
+      animation: handSwipe 1.9s ease-in-out infinite;
+    }
+    @keyframes handSwipe {
+      0%   { transform: translate(-50%, 0)     rotate(-20deg); opacity: 0; }
+      18%  { opacity: 1; }
+      82%  { opacity: 1; }
+      100% { transform: translate(-50%, -42px) rotate(-20deg); opacity: 0; }
+    }
+    .hero__scroll-hand svg { width: 28px; height: 30px; stroke: currentColor; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; display: block; }
+    .hero__scroll-arrow {
+      position: absolute; left: 50%; bottom: 0;
+      color: rgba(250,246,240,0.6);
+      animation: arrowJump 1.4s ease-in-out infinite;
+    }
+    .hero__scroll-arrow svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; display: block; }
+    .hero__scroll-label {
+      font-size: 9px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: rgba(250,246,240,0.45);
+      margin-top: 4px;
+    }
+    @keyframes arrowJump {
+      0%, 100% { transform: translate(-50%, 0);   opacity: 0.4; }
+      50%      { transform: translate(-50%, 5px); opacity: 1; }
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.9; transform: scaleY(1);   transform-origin: top; }
+      60%       { opacity: 0.2; transform: scaleY(0.35); transform-origin: top; }
+    }
+
+    /* ===== SECTION HELPERS ===== */
+    .section-eyebrow {
+      font-size: 10px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .section-eyebrow--light { color: var(--gold-light); }
+
+    /* prominent method-section label */
+    .sec-qr .section-eyebrow {
+      font-size: 16px;
+      letter-spacing: 3px;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .sec-qr .section-eyebrow::before { content: none; }
+
+    .section-h2 {
+      font-family: var(--serif);
+      font-size: clamp(34px, 4vw, 58px);
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .section-h2--dark { color: var(--text); }
+    .section-h2--light { color: #FAF6F0; }
+
+    .gold-bar { width: 52px; height: 2px; background: var(--gold); }
+
+    /* ===== PROPERTIES SECTION ===== */
+    .sec-props {
+      background: var(--bg-dark);
+      padding: 80px 64px;
+    }
+
+    .sec-props__header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 64px;
+      gap: 24px;
+    }
+
+    /* 2-col grid: featured 2/3, side 1/3 */
+    /* ===== Coverflow gallery ===== */
+    .coverflow { position: relative; max-width: 1280px; margin: 0 auto; height: 500px; perspective: 1700px; overflow: hidden; }
+    .cf-stage { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+    .cf-item {
+      position: absolute; top: 50%; left: 50%;
+      width: 360px; height: 470px; margin: -235px 0 0 -180px;
+      transition: transform 0.6s var(--ease), opacity 0.5s var(--ease);
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+    }
+    .cf-item .prop-card {
+      display: block;   /* it is an <a>: inline by default, which makes Safari size its overlays to zero */
+      width: 100%; height: 100%; border-radius: 16px;
+      box-shadow: 0 30px 70px rgba(0,0,0,0.55);
+      transition: none; backface-visibility: hidden;
+    }
+    .cf-item .prop-card:hover { transform: none; }
+    .cf-item.is-active .prop-card { box-shadow: 0 36px 90px rgba(0,0,0,0.6), 0 0 0 1px rgba(201,163,90,0.32); }
+    .cf-item .prop-card__media { transition: none; }
+    /* iOS/Safari clips layered children (video + translateZ shade) only if
+       the radius is applied to them directly, not just to the rounded parent */
+    .cf-item .prop-card__media,
+    .cf-item .prop-card__shade { border-radius: 16px; }
+    .cf-nav {
+      position: absolute; top: 50%; transform: translateY(-50%); z-index: 50;
+      width: 52px; height: 52px; border-radius: 50%;
+      background: rgba(20,10,4,0.5); border: 1px solid rgba(201,163,90,0.4);
+      color: var(--gold-light); font-size: 26px; line-height: 1;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: background 0.3s, border-color 0.3s, color 0.3s;
+    }
+    .cf-nav:hover { background: var(--gold); color: #1C1008; border-color: var(--gold); }
+    .cf-nav--prev { left: 4px; }
+    .cf-nav--next { right: 4px; }
+    .cf-dots { display: flex; justify-content: center; gap: 10px; margin-top: 32px; }
+    .cf-dots button { width: 9px; height: 9px; border-radius: 50%; border: none; background: rgba(201,163,90,0.3); cursor: pointer; padding: 0; transition: background 0.3s, transform 0.3s; }
+    .cf-dots button.is-on { background: var(--gold-light); transform: scale(1.3); }
+    @media (max-width: 760px) {
+      .coverflow { height: 440px; perspective: 1200px; }
+      .cf-item { width: 268px; height: 372px; margin: -186px 0 0 -134px; }
+      .cf-nav { width: 44px; height: 44px; font-size: 22px; }
+      .cf-item .prop-card__body { padding: 18px 20px; }
+      .cf-item .prop-card__type { font-size: 9px; letter-spacing: 2px; margin-bottom: 6px; }
+      .cf-item .prop-card__name { font-size: 19px; margin-bottom: 5px; line-height: 1.15; }
+      .cf-item .prop-card__info { font-size: 12px; line-height: 1.45; }
+    }
+    /* Same coverflow mobile sizing keyed off a JS class (screen.width based),
+       so it still applies even when iOS reports a wide viewport and the
+       max-width media query above fails to match. */
+    html.vw-sm .coverflow { height: 400px; perspective: 1200px; }
+    html.vw-sm .cf-nav { width: 44px; height: 44px; font-size: 22px; }
+    html.vw-sm .cf-item .prop-card__body { padding: 18px 20px; }
+    html.vw-sm .cf-item .prop-card__type { font-size: 9px; letter-spacing: 2px; margin-bottom: 6px; }
+    html.vw-sm .cf-item .prop-card__name { font-size: 19px; margin-bottom: 5px; line-height: 1.15; }
+    html.vw-sm .cf-item .prop-card__info { font-size: 12px; line-height: 1.45; }
+
+    .props-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 3px;
+    }
+
+    .prop-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      background: #0D0806;
+      transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+    }
+    .prop-card:hover { transform: translateY(-6px); box-shadow: 0 26px 60px rgba(0,0,0,0.34); }
+
+    .prop-card--feat { grid-row: span 2; min-height: 680px; }
+    .prop-card--sm   { min-height: 335px; }
+
+    .prop-card__media {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1s var(--ease);
+    }
+
+    .prop-card:hover .prop-card__media { transform: scale(1.06); }
+
+    .prop-card__shade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(14,8,3,0.94) 0%, rgba(14,8,3,0) 55%);
+      z-index: 2;
+      transition: var(--t);
+      -webkit-transform: translateZ(0);
+      transform: translateZ(0);
+    }
+
+    .prop-card:hover .prop-card__shade {
+      background: linear-gradient(to top, rgba(14,8,3,0.96) 0%, rgba(14,8,3,0.12) 55%);
+    }
+
+    .prop-card__body {
+      position: absolute;
+      bottom: 0;
+      left: 0; right: 0;
+      width: 100%;
+      padding: 32px;
+      z-index: 3;
+      transform: translateY(5px);
+      transition: transform 0.5s var(--ease);
+    }
+    /* belt-and-suspenders: never let the text shrink-wrap to one word */
+    .prop-card__name, .prop-card__info, .prop-card__type { width: 100%; }
+
+    /* status ribbon: an even-thickness band slanting from the top-left down to
+       the right, coloured like the old traffic light. Drawn as an inline SVG
+       (not clip-path / overflow clipping): inside the coverflow's 3D transforms
+       iPhone Safari drops clipped overlays, but paints an SVG like the photo. */
+    .st-ribbon {
+      --rib: clamp(56px, 16vw, 84px);             /* ribbon thickness */
+      position: absolute; top: 0; left: 0; right: 0; z-index: 6;
+      width: 100%;                                  /* Safari: the card is an inline <a>, so left/right alone give zero width */
+      height: calc(var(--rib) * 1.72);              /* thickness + the drop across the card (same thickness both ends) */
+      display: flex; align-items: center; justify-content: center;
+      font-size: clamp(14px, 4.2vw, 18px); font-weight: 700; letter-spacing: .5px; color: #fff; line-height: 1.2;
+      text-shadow: 0 1px 3px rgba(0,0,0,.3);
+      pointer-events: none;
+      -webkit-transform: translateZ(0); transform: translateZ(0);   /* own layer above the photo, like .prop-card__type */
+    }
+    .st-ribbon__bg {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block;
+      border-radius: 16px 16px 0 0;                 /* Safari: round the corner on the layer itself */
+    }
+    .st-ribbon polygon { fill: var(--rib-c); }
+    .st-ribbon > b { position: relative; display: inline-block; font-weight: 700; transform: rotate(9deg); margin-top: -12px; }
+    /* VE mark in the card's top-left corner, drawn inline (crisp, uses the page's
+       Playfair font) inside the ribbon so it shares the ribbon's layer on iPhone */
+    .st-ribbon .st-logo {
+      position: absolute; top: 8px; left: 10px; z-index: 1;
+      width: clamp(32px, 9.5vw, 44px); height: auto; display: block; overflow: visible;
+    }
+    .st-ribbon.st-sale { --rib-c: #4F8C68; }
+    .st-ribbon.st-neg  { --rib-c: #C98A45; }
+    .st-ribbon.st-sold { --rib-c: #A9483C; }
+
+    .prop-card:hover .prop-card__body { transform: translateY(0); }
+
+    .prop-card__type {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .prop-card__name {
+      font-family: var(--serif);
+      font-size: 24px;
+      color: #FAF6F0;
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    .prop-card--feat .prop-card__name { font-size: 34px; }
+
+    .prop-card__info {
+      font-size: 14px;
+      color: rgba(250,246,240,0.78);
+      font-weight: 300;
+    }
+
+    .prop-card__play-cue {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 72px;
+      height: 72px;
+      border: 2px solid rgba(250,246,240,0.45);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+      opacity: 0;
+      transition: var(--t);
+      background: rgba(28,16,8,0.18);
+    }
+
+    .prop-card:hover .prop-card__play-cue { opacity: 1; }
+
+    .play-tri {
+      width: 0; height: 0;
+      border-top: 11px solid transparent;
+      border-bottom: 11px solid transparent;
+      border-right: 18px solid rgba(250,246,240,0.92);
+      margin-right: -4px;
+    }
+
+    .prop-card__video-tag {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      z-index: 4;
+      background: rgba(154,114,48,0.88);
+      color: #FAF6F0;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: var(--t);
+    }
+
+    .prop-card:hover .prop-card__video-tag { opacity: 1; transform: translateY(0); }
+
+    /* status traffic-light (עיגול + תווית; הפעיל בצבע, השאר אפור) */
+    .prop-card__status {
+      position: absolute;
+      top: 18px; left: 18px;
+      z-index: 8;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(14,8,3,0.74);
+      border: 1px solid rgba(201,163,90,0.28);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+      /* force a compositing layer so it stays above inline video on iOS */
+      -webkit-transform: translateZ(0);
+      transform: translateZ(0);
+    }
+    .ps-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: rgba(250,246,240,0.40);
+      transition: var(--t);
+    }
+    .ps-dot {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: rgba(250,246,240,0.22);
+      flex: none;
+      transition: var(--t);
+    }
+    .ps-row.is-on { color: #FFFFFF; }
+    .ps-sale.is-on .ps-dot { background: #25B25A; box-shadow: 0 0 10px rgba(37,178,90,0.95); }
+    .ps-neg.is-on  .ps-dot { background: #E89321; box-shadow: 0 0 10px rgba(232,147,33,0.95); }
+    .ps-sold.is-on .ps-dot { background: #D33F2E; box-shadow: 0 0 10px rgba(211,63,46,0.95); }
+
+    .prop-card--sold .prop-card__media { filter: grayscale(0.45) brightness(0.82); }
+
+    /* ===== STATS ===== */
+    .sec-stats {
+      background: var(--bg-dark2);
+      padding: 56px 64px;
+      border-top: 1px solid rgba(154,114,48,0.18);
+      border-bottom: 1px solid rgba(154,114,48,0.18);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+      text-align: center;
+    }
+
+
+    .stat__num {
+      font-family: var(--serif);
+      font-size: 64px;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .stat__label {
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(250,246,240,0.72);
+    }
+
+    /* ===== ABOUT ===== */
+    .sec-about {
+      background: var(--bg);
+      padding: 88px 64px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 56px;
+      align-items: stretch;
+    }
+
+    .about-visual { position: relative; display: flex; flex-direction: column; }
+    .about-body { display: flex; flex-direction: column; justify-content: center; }
+    .about-visual .section-eyebrow { margin-bottom: 12px; }
+    .about-visual .section-h2 { margin-bottom: 0; }
+
+    .about-img-wrap {
+      flex: 1;
+      min-height: 300px;
+      overflow: hidden;
+      padding: 9px;
+      border: 1px solid rgba(201,163,90,0.5);
+      background: rgba(201,163,90,0.07);
+      box-shadow: 0 18px 50px rgba(0,0,0,0.35);
+    }
+
+    .about-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      transition: transform 1.2s var(--ease);
+    }
+
+    .about-img-wrap:hover img { transform: scale(1.04); }
+
+    .about-badge {
+      position: absolute;
+      bottom: 28px;
+      right: auto;
+      left: -42px;
+      width: 116px; height: 116px;
+      background: var(--gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 4px;
+    }
+
+    .about-badge__num {
+      font-family: var(--serif);
+      font-size: 46px;
+      font-weight: 700;
+      color: #FAF6F0;
+      line-height: 1;
+    }
+
+    .about-badge__txt {
+      font-size: 12px;
+      color: rgba(250,246,240,0.85);
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      line-height: 1.4;
+    }
+
+    .about-text {
+      font-size: 19px;
+      line-height: 1.8;
+      font-weight: 500;
+      color: var(--text);
+      margin: 28px 0 20px;
+      max-width: 400px;
+    }
+    .about-text--accent {
+      margin: 0 0 44px;
+      max-width: 400px;
+      font-size: 19px;
+      line-height: 1.75;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .about-text--accent strong { color: var(--gold); font-weight: 700; }
+
+    .feat-list { display: flex; flex-direction: column; gap: 22px; }
+
+    .feat-item { display: flex; align-items: flex-start; gap: 18px; }
+
+    .feat-icon {
+      width: 46px; height: 46px;
+      background: var(--bg-alt);
+      border: 1px solid var(--border-md);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      color: var(--gold);
+      transition: transform 0.35s var(--ease), border-color 0.35s var(--ease), background 0.35s var(--ease);
+    }
+    .feat-item:hover .feat-icon { transform: translateY(-4px); border-color: var(--gold); background: var(--bg-card); }
+    .feat-icon svg {
+      width: 23px; height: 23px;
+      stroke: currentColor;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+
+    .feat-title { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+    .feat-desc  { font-size: 14px; color: var(--text-muted); line-height: 1.55; }
+
+    /* ===== QR CONCEPT ===== */
+    /* ===== SERVICE (buyers & sellers) ===== */
+    .sec-service { background: var(--bg-alt); padding: 88px 64px; }
+    .sec-service__head { text-align: center; max-width: 720px; margin: 0 auto 60px; }
+    .sec-service__sub { color: var(--text-mid); font-size: 17px; margin-top: 18px; line-height: 1.85; }
+    .service-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; max-width: 980px; margin: 0 auto; }
+    .sec-about > .service-grid { margin-top: 54px; }
+    .service-col {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      padding: 40px 36px;
+      transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease);
+    }
+    .service-col:hover { transform: translateY(-6px); box-shadow: 0 24px 54px rgba(28,16,8,0.10); }
+    .service-col__icon {
+      width: 52px; height: 52px;
+      border: 1px solid var(--border-md);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold); margin-bottom: 22px;
+    }
+    .service-col__icon svg { width: 26px; height: 26px; stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .service-col h3 { font-family: var(--serif); font-size: 26px; color: var(--text); font-weight: 700; margin-bottom: 6px; }
+    .service-col ul { list-style: none; margin-top: 14px; padding: 0; }
+    .service-col li {
+      position: relative; padding: 11px 26px 11px 0;
+      color: var(--text-mid); font-size: 15.5px; line-height: 1.6;
+      border-top: 1px solid var(--border);
+    }
+    .service-col li:first-child { border-top: none; }
+    .service-col li::before {
+      content: ''; position: absolute; right: 5px; top: 17px;
+      width: 7px; height: 7px;
+      border-right: 2px solid var(--gold); border-top: 2px solid var(--gold);
+      transform: rotate(45deg);
+    }
+    @media (max-width: 760px) { .service-grid { grid-template-columns: 1fr; } }
+
+    .sec-qr {
+      background: var(--bg-dark);
+      padding: 84px 64px;
+    }
+    .sec-qr .section-h2 { font-size: clamp(30px, 3.4vw, 46px); line-height: 1.08; }
+
+    .qr-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 96px;
+      align-items: start;
+    }
+    /* text column matches the phone's height; steps span from the top
+       heading down to the bottom of the phone */
+    .qr-inner > .reveal:not(.phone-wrap) { display: flex; flex-direction: column; }
+
+    .qr-steps {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      grid-auto-flow: column;
+      gap: 40px 56px;
+      padding-top: 64px;
+    }
+
+    .qr-step {
+      display: flex; gap: 24px; align-items: flex-start;
+      transform-origin: center;
+      will-change: transform, filter;
+      /* 20s = the phone-scan cycle, so the cascade begins right after the scan */
+      animation: stepPulse 20s ease-in-out infinite;
+      animation-play-state: paused;
+    }
+    /* sequential momentary highlight: starts after the QR scan, 01 -> 02 -> 03 -> 04 */
+    .qr-inner .reveal.visible .qr-step { animation-play-state: running; }
+    .qr-step:nth-child(1) { animation-delay: 0s; }
+    .qr-step:nth-child(2) { animation-delay: 1s; }
+    .qr-step:nth-child(3) { animation-delay: 2s; }
+    .qr-step:nth-child(4) { animation-delay: 3s; }
+    @keyframes stepPulse {
+      0%, 19.5%   { transform: scale(1);     filter: brightness(1)    drop-shadow(0 0 0 rgba(201,163,90,0)); }
+      22.8%       { transform: scale(1.05);  filter: brightness(1.25) drop-shadow(0 8px 24px rgba(201,163,90,0.55)); }
+      27.3%, 100% { transform: scale(1);     filter: brightness(1)    drop-shadow(0 0 0 rgba(201,163,90,0)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .qr-step { animation: none; }
+    }
+
+    .qr-step__n {
+      font-family: 'Playfair Display', serif;
+      font-size: 66px;
+      font-weight: 700;
+      color: var(--gold-light);
+      opacity: 1;
+      line-height: 1;
+      min-width: 64px;
+      text-align: center;
+    }
+
+    .qr-step__title {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 600;
+      color: #FAF6F0;
+      margin-bottom: 8px;
+    }
+
+    .qr-step__desc { font-size: 16px; color: rgba(250,246,240,0.72); line-height: 1.65; }
+
+    /* ===== ROADMAP / journey ===== */
+    .sec-roadmap { background: transparent; padding: 100px 64px; }
+    .roadmap-head { text-align: center; max-width: 720px; margin: 0 auto 78px; }
+    .roadmap-head .gold-bar { margin: 18px auto 0; }
+    .roadmap {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 22px;
+      max-width: 1240px;
+      margin: 0 auto;
+      direction: ltr; /* steps flow left→right (01 on the left) */
+    }
+    /* winding route between the nodes (desktop) */
+    .roadmap__path { position: absolute; top: 0; left: 0; width: 100%; height: 132px; z-index: 0; pointer-events: none; overflow: visible; opacity: 0.95; }
+    /* lane markings drift along the road like gentle traffic — start only once the roadmap scrolls into view */
+    .rm-road-line { animation: roadFlow 6s linear infinite; animation-play-state: paused; }
+    @keyframes roadFlow { to { stroke-dashoffset: -28; } }
+    .rmv-line { animation: roadFlowVUp 4.5s linear infinite; animation-play-state: paused; }
+    @keyframes roadFlowVUp { to { stroke-dashoffset: 21; } }
+    .roadmap.visible .rm-road-line,
+    .roadmap.visible .rmv-line { animation-play-state: running; }
+    @media (prefers-reduced-motion: reduce) { .rm-road-line, .rmv-line { animation: none; } }
+    .roadmap__road-v { display: none; } /* vertical road — mobile only */
+    .rm-step { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; direction: rtl; }
+    /* alternate the nodes up/down so the route weaves */
+    .rm-step:nth-child(odd)  { margin-top: 54px; }
+    .rm-step:nth-child(even) { margin-top: 0; }
+    .rm-step__node {
+      position: relative;
+      width: 78px; height: 78px; border-radius: 50%;
+      background: #241712;
+      border: 1.5px solid var(--border-md);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+      transition: border-color 0.4s var(--ease), transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+    }
+    .rm-step__node svg { width: 33px; height: 33px; fill: none; stroke: var(--gold-light); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .rm-step__num {
+      position: absolute; top: -9px; inset-inline-end: -9px;
+      min-width: 27px; height: 27px; padding: 0 7px; border-radius: 14px;
+      background: var(--gold); color: #1C1008;
+      font-family: var(--serif); font-weight: 700; font-size: 13px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+    }
+    .rm-step__body { margin-top: 24px; }
+    .rm-step__title { font-family: var(--serif); font-size: 19px; font-weight: 700; color: #FAF6F0; }
+    .rm-step__desc { margin-top: 11px; font-size: 14.5px; line-height: 1.65; color: var(--text-mid); max-width: 188px; }
+    .rm-step:hover .rm-step__node { border-color: var(--gold-light); transform: translateY(-4px) !important; box-shadow: 0 16px 38px rgba(0,0,0,0.55); }
+
+    /* sequential "light up" along the journey: 01 -> 02 -> 03 -> 04, looping */
+    .rm-step__node { animation: rmNodeGlow 11s ease-in-out infinite; animation-delay: var(--rm-delay, 0s); animation-play-state: paused; }
+    .rm-step__node::after {
+      content: ""; position: absolute; inset: -2px; border-radius: 50%;
+      border: 2px solid var(--gold-light); opacity: 0; pointer-events: none;
+      animation: rmPing 11s ease-out infinite; animation-delay: var(--rm-delay, 0s); animation-play-state: paused;
+    }
+    /* the whole step (text) gets a brief highlight in sync with its node */
+    .rm-step__body { animation: rmBodyPulse 11s ease-in-out infinite; animation-delay: var(--rm-delay, 0s); animation-play-state: paused; transform-origin: center; }
+    .rm-step.visible .rm-step__node,
+    .rm-step.visible .rm-step__node::after,
+    .rm-step.visible .rm-step__body { animation-play-state: running; }
+    .rm-step:nth-child(3) { --rm-delay: 0s; } /* 01 */
+    .rm-step:nth-child(4) { --rm-delay: 1s; } /* 02 */
+    .rm-step:nth-child(5) { --rm-delay: 2s; } /* 03 */
+    .rm-step:nth-child(6) { --rm-delay: 3s; } /* 04 */
+    .rm-step:nth-child(7) { --rm-delay: 4s; } /* 05 */
+    @keyframes rmBodyPulse {
+      0%, 100% { transform: scale(1);    filter: brightness(1); }
+      4%       { transform: scale(1.05); filter: brightness(1.22); }
+      16%      { transform: scale(1);    filter: brightness(1); }
+    }
+    @keyframes rmNodeGlow {
+      0%, 100% { transform: translateY(0);    filter: brightness(1)   drop-shadow(0 0 0 rgba(201,163,90,0)); }
+      4%       { transform: translateY(-7px); filter: brightness(1.3) drop-shadow(0 0 14px rgba(201,163,90,0.6)); }
+      16%      { transform: translateY(0);    filter: brightness(1)   drop-shadow(0 0 0 rgba(201,163,90,0)); }
+    }
+    @keyframes rmPing {
+      0%, 100% { opacity: 0; transform: scale(0.92); }
+      3%       { opacity: 0.7; transform: scale(0.96); }
+      16%      { opacity: 0; transform: scale(1.45); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .rm-step__node, .rm-step__node::after, .rm-step__body { animation: none; }
+    }
+    @media (max-width: 1080px) {
+      .sec-roadmap { padding: 40px 20px; }
+      .roadmap-head { margin: 0 auto 24px; }
+      .roadmap-head .section-h2 { font-size: clamp(25px, 7vw, 34px); }
+      .roadmap { grid-template-columns: 1fr; gap: 0; max-width: 480px; position: relative; }
+      .roadmap__path { display: none; }
+      /* winding vertical road centred on the node column */
+      .roadmap__road-v { display: block; position: absolute; top: 0; bottom: 0; right: 4px; width: 46px; height: 100%; z-index: 0; pointer-events: none; }
+      .rm-step, .rm-step:nth-child(odd), .rm-step:nth-child(even) { margin-top: 0; }
+      .rm-step { flex-direction: row; align-items: flex-start; text-align: right; gap: 15px; padding-bottom: 16px; }
+      .rm-step:last-child { padding-bottom: 0; }
+      .rm-step__node { flex-shrink: 0; width: 54px; height: 54px; }
+      .rm-step__node svg { width: 24px; height: 24px; }
+      .rm-step__num { min-width: 21px; height: 21px; font-size: 11px; top: -7px; }
+      .rm-step__body { margin-top: 3px; }
+      .rm-step__title { font-size: 15.5px; }
+      .rm-step__desc { font-size: 12.5px; line-height: 1.55; margin-top: 5px; max-width: none; }
+    }
+
+    /* Phone mockup */
+    .phone-wrap { display: flex; align-items: center; justify-content: center; gap: 64px; position: relative; }
+
+    /* ── QR scan illustration ── */
+    .qr-scan { position: relative; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 13px; transform: translate(20px, -50px); }
+    .qr-card {
+      position: relative;
+      width: 138px; height: 138px;
+      background: #F4ECD9;
+      border-radius: 12px;
+      padding: 13px;
+      box-shadow: 0 18px 44px rgba(0,0,0,0.45);
+      transform: translate(18px, -24px);
+    }
+    .qr-card svg { width: 100%; height: 100%; display: block; }
+    .qr-bracket { position: absolute; width: 20px; height: 20px; border: 2.5px solid var(--gold-light); }
+    .qr-bracket--tl { top: -7px; left: -7px; border-right: none; border-bottom: none; border-top-left-radius: 4px; }
+    .qr-bracket--tr { top: -7px; right: -7px; border-left: none; border-bottom: none; border-top-right-radius: 4px; }
+    .qr-bracket--bl { bottom: -7px; left: -7px; border-right: none; border-top: none; border-bottom-left-radius: 4px; }
+    .qr-bracket--br { bottom: -7px; right: -7px; border-left: none; border-top: none; border-bottom-right-radius: 4px; }
+    .qr-scanline {
+      display: none; /* replaced by the synced scan-cone scan line */
+      position: absolute; left: 10px; right: 10px; top: 12px; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+      box-shadow: 0 0 12px 2px rgba(201,163,90,0.65);
+      will-change: transform;
+      animation: qrScan 2.4s ease-in-out infinite;
+    }
+    @keyframes qrScan {
+      0%, 100% { transform: translateY(0);     opacity: 0.45; }
+      50%      { transform: translateY(114px); opacity: 1; }
+    }
+    .qr-scan__label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-light); font-weight: 600; }
+    /* scan cone: two lines from one point on the phone, opening to both sides of the QR */
+    .scan-cone {
+      position: absolute;
+      right: 100%;
+      top: -84px;
+      width: 118px;
+      height: 222px;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .scan-cone svg { width: 100%; height: 100%; display: block; overflow: visible; }
+    .scan-cone line { stroke: var(--gold-light); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+    /* fixed top cone edges — draw out during the scan, hidden on the property page */
+    .cone-edge {
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+      animation: coneScan 20s ease-in-out infinite;
+      animation-play-state: paused;
+    }
+    /* sweeping lower beam (scan line + side lines) — sweeps via SMIL, shown only during scan */
+    .cone-beam {
+      opacity: 0;
+      animation: coneBeamCycle 20s ease-in-out infinite;
+      animation-play-state: paused;
+    }
+    .cone-sweepline { stroke-width: 1.4; }
+    .cone-scanline { stroke-width: 2.4; filter: drop-shadow(0 0 4px rgba(201,163,90,0.85)); }
+    .scan-cone__dot {
+      fill: var(--gold-light);
+      filter: drop-shadow(0 0 4px rgba(201,163,90,0.9));
+      opacity: 0;
+      animation: coneDot 20s ease-in-out infinite;
+      animation-play-state: paused;
+    }
+    /* run only while the section (and phone scan) is in view */
+    .phone-wrap.visible .cone-edge,
+    .phone-wrap.visible .cone-beam,
+    .phone-wrap.visible .scan-cone__dot { animation-play-state: running; }
+    @keyframes coneScan {
+      0%     { stroke-dashoffset: 100; opacity: 0.85; }
+      5.9%   { stroke-dashoffset: 0;   opacity: 0.85; }
+      17.5%  { stroke-dashoffset: 0;   opacity: 0.85; }
+      20.8%  { stroke-dashoffset: 0;   opacity: 0; }
+      95%    { stroke-dashoffset: 0;   opacity: 0; }
+      96%    { stroke-dashoffset: 100; opacity: 0; }
+      100%   { stroke-dashoffset: 100; opacity: 0.85; }
+    }
+    @keyframes coneBeamCycle {
+      0%     { opacity: 0; }
+      5.2%   { opacity: 0.9; }
+      17.5%  { opacity: 0.9; }
+      20.8%  { opacity: 0; }
+      100%   { opacity: 0; }
+    }
+    @keyframes coneDot {
+      0%, 17.5% { opacity: 0.9; }
+      20.8%     { opacity: 0; }
+      95%       { opacity: 0; }
+      100%      { opacity: 0.9; }
+    }
+    /* ── mobile: shrink the whole scan scene so phone + QR fit, then zoom the
+       phone back to full size once the scan completes (synced to the 20s cycle) ── */
+    @keyframes phoneZoomMobile {
+      0%, 17.5%  { transform: scale(0.68); }
+      23.5%, 91% { transform: translateX(101px) scale(1); }
+      96%, 100%  { transform: scale(0.68); }
+    }
+    @keyframes phoneTurnMobile {
+      0%, 25%   { transform: translateX(0) rotate(0deg) scale(1); }
+      29%, 70%  { transform: translateX(0) rotate(-90deg) scale(0.6); }
+      74%, 100% { transform: translateX(0) rotate(0deg) scale(1); }
+    }
+    @keyframes qrScanFadeMobile {
+      0%, 17.5% { opacity: 1; }
+      21.5%, 91% { opacity: 0; }
+      96%, 100% { opacity: 1; }
+    }
+
+    .phone {
+      width: 272px;
+      background: #100806;
+      border-radius: 52px;
+      padding: 11px;
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,0.06),
+        0 48px 88px rgba(0,0,0,0.75),
+        inset 0 0 0 1px rgba(255,255,255,0.03);
+      position: relative;
+    }
+
+    .phone::before {
+      content: '';
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 76px; height: 7px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 100px;
+      z-index: 10;
+    }
+
+    .phone__screen {
+      border-radius: 42px;
+      overflow: hidden;
+      aspect-ratio: 9/20;
+      position: relative;
+      background: var(--bg-dark, #160E07);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── media at top — 16:9 like the real property hero ── */
+    .phone__media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/10;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .phone__media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .phone__media::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(8,5,2,0.6) 0%, rgba(8,5,2,0) 40%);
+    }
+    .phone__topbar {
+      position: absolute; top: 30px; left: 0; right: 0;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 16px; z-index: 3;
+    }
+    .phone__back { font-size: 10px; color: rgba(255,255,255,0.92); font-weight: 500; }
+    .phone__logo { font-family: 'Playfair Display', serif; font-size: 12px; letter-spacing: 1px; color: #fff; }
+    .phone__logo b { color: var(--gold-light); font-weight: 700; }
+
+    /* ── info block ── */
+    .phone__info { padding: 15px 16px 13px; }
+    .phone__status {
+      display: inline-block; background: #1F9D4D; color: #fff;
+      font-size: 8px; font-weight: 700; letter-spacing: 1.5px;
+      padding: 3px 9px; border-radius: 3px; margin-bottom: 9px;
+    }
+    .phone__status--neg { background: #E08A1E; }
+    .phone__fs {
+      position: absolute; right: 8px; bottom: 8px; z-index: 3;
+      display: flex; align-items: center; gap: 4px;
+      font-size: 7.5px; font-weight: 600; color: rgba(248,244,238,0.9);
+      background: rgba(20,10,4,0.45); border: 1px solid rgba(248,244,238,0.2);
+      border-radius: 10px; padding: 3px 7px;
+    }
+    .phone__gallery { display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: 1fr 1fr; gap: 5px; height: 92px; }
+    .phone__gallery img { width: 100%; height: 100%; object-fit: cover; border-radius: 5px; display: block; }
+    .phone__gallery img:first-child { grid-row: span 2; }
+    .phone__prop-name { font-family: var(--serif); font-size: 20px; color: #FAF6F0; line-height: 1.15; margin-bottom: 5px; font-weight: 700; }
+    .phone__prop-meta { font-size: 11px; color: rgba(248,244,238,0.7); margin-bottom: 11px; }
+    .phone__price { font-family: var(--serif); font-size: 19px; color: #FAF6F0; font-weight: 700; }
+
+    /* ── specs strip ── */
+    .phone__specs {
+      display: flex;
+      border-top: 1px solid rgba(154,114,48,0.2);
+      border-bottom: 1px solid rgba(154,114,48,0.2);
+    }
+    .phone__spec {
+      flex: 1; text-align: center; padding: 11px 4px;
+      border-left: 1px solid rgba(154,114,48,0.12);
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .phone__spec:first-child { border-left: none; }
+    .phone__spec b { font-family: var(--serif); font-size: 15px; color: var(--gold-light); font-weight: 700; }
+    .phone__spec span { font-size: 8.5px; color: rgba(248,244,238,0.55); letter-spacing: 0.5px; }
+
+    /* ── body hint (suggests the page continues) ── */
+    .phone__body { padding: 14px 16px 0; }
+    .phone__sec-label { font-size: 9px; letter-spacing: 2px; color: var(--gold-light); text-transform: uppercase; margin-bottom: 9px; font-weight: 600; }
+    .phone__lines { display: flex; flex-direction: column; gap: 7px; margin: 0; }
+    .phone__lines span { height: 5px; border-radius: 3px; background: rgba(248,244,238,0.1); display: block; }
+    .phone__lines span:nth-child(1) { width: 100%; }
+    .phone__lines span:nth-child(2) { width: 90%; }
+    .phone__lines span:nth-child(3) { width: 68%; }
+
+    /* ── sticky CTA at bottom ── */
+    .phone__cta {
+      margin-top: auto;
+      padding: 12px 14px 16px;
+      background: rgba(20,10,4,0.92);
+      border-top: 1px solid rgba(154,114,48,0.18);
+      display: flex; gap: 8px;
+    }
+    .phone__wa {
+      flex: 1;
+      background: #25D366;
+      color: white;
+      border: none;
+      padding: 11px;
+      border-radius: 7px;
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      font-size: 12px; font-weight: 700;
+      cursor: pointer;
+      font-family: var(--sans);
+    }
+    .phone__call {
+      width: 42px; flex-shrink: 0;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(201,163,90,0.4);
+      border-radius: 7px;
+      color: var(--gold-light);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+    }
+
+    /* ── Scan animation overlay (scan QR → link pops → property page) ── */
+    .phone__scan {
+      position: absolute; inset: 0; z-index: 20;
+      background: radial-gradient(circle at 50% 42%, #15100B 0%, #080605 100%);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 22px;
+      animation: phoneScanFade 20s ease-in-out infinite;
+    }
+    .phone__scan-cam {
+      position: relative;
+      width: 62%; aspect-ratio: 1;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .phone__scan-qr {
+      width: 100%; height: 100%;
+      background: #fff; border-radius: 10px; padding: 11%;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.5);
+    }
+    .phone__scan-qr svg { width: 100%; height: 100%; display: block; }
+    .phone__scan-corner {
+      position: absolute; width: 22px; height: 22px;
+      border: 3px solid var(--gold-light);
+    }
+    .phone__scan-corner.tl { top: -10px; left: -10px; border-right: none; border-bottom: none; border-radius: 5px 0 0 0; }
+    .phone__scan-corner.tr { top: -10px; right: -10px; border-left: none; border-bottom: none; border-radius: 0 5px 0 0; }
+    .phone__scan-corner.bl { bottom: -10px; left: -10px; border-right: none; border-top: none; border-radius: 0 0 0 5px; }
+    .phone__scan-corner.br { bottom: -10px; right: -10px; border-left: none; border-top: none; border-radius: 0 0 5px 0; }
+    .phone__scan-line {
+      position: absolute; left: 3%; right: 3%; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+      box-shadow: 0 0 14px 2px rgba(201,163,90,0.75);
+      top: 8%;
+      animation: phoneScanLine 20s ease-in-out infinite;
+    }
+    .phone__scan-hint {
+      font-size: 12px; letter-spacing: 2px; color: var(--gold-pale);
+      font-weight: 500; text-transform: uppercase;
+    }
+    .phone__scan-pop {
+      position: absolute; left: 14px; right: 14px; bottom: 78px; z-index: 22;
+      display: flex; align-items: center; gap: 11px;
+      background: #fff; border-radius: 13px; padding: 11px 13px;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.45);
+      opacity: 0; transform: translateY(18px);
+      animation: phoneScanPop 20s ease-in-out infinite;
+    }
+    .phone__scan-pop__ico {
+      width: 34px; height: 34px; flex-shrink: 0; border-radius: 9px;
+      background: var(--gold-light); color: #1C1008;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .phone__scan-pop__t { font-size: 13px; font-weight: 700; color: #1C1008; line-height: 1.2; }
+    .phone__scan-pop__u { font-size: 11px; color: #1F9D4D; font-weight: 500; margin-top: 2px; }
+
+    /* full-screen tour: the video opens sideways across the whole screen,
+       then hands over to the property page (mirrors the real page) */
+    .phone__tour {
+      position: absolute; inset: 0; z-index: 19; background: #000; overflow: hidden;
+      opacity: 0; animation: phoneTour 20s ease-in-out infinite;
+    }
+    .phone__tour-rot {
+      position: absolute; top: 50%; left: 50%;
+      width: 222.2%; height: 45%;            /* = screen height × screen width (9:20) */
+      transform: translate(-50%, -50%) rotate(90deg);
+    }
+    .phone__tour-rot video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .phone__tour-skip {
+      position: absolute; right: 10px; bottom: 10px;
+      font-size: 8px; font-weight: 600; color: #F8F4EE;
+      background: rgba(20,10,4,0.45); border: 1px solid rgba(248,244,238,0.25);
+      border-radius: 10px; padding: 4px 9px;
+    }
+    /* after the scan the property page opens on its black "turn your phone"
+       screen (mirrors the real page); the mockup then turns sideways */
+    .phone__rot {
+      position: absolute; inset: 0; z-index: 21; background: #000;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+      color: #F8F4EE; font-family: var(--serif); font-size: 12px; font-weight: 600; text-align: center; padding: 0 18px;
+      opacity: 0; animation: phoneRotIntro 20s ease-in-out infinite; animation-play-state: paused;
+    }
+    .phone-wrap.visible .phone__rot { animation-play-state: running; }
+    .phone__rot svg { width: 30px; height: 48px; fill: none; stroke: var(--gold-light); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
+      animation: phoneRotIcon 0.9s cubic-bezier(.6,0,.3,1) infinite; transform-origin: 50% 50%; }
+    .phone__rot svg circle { fill: var(--gold-light); stroke: none; }
+    @keyframes phoneRotIntro {
+      0%, 18% { opacity: 0; }
+      19.5%, 25% { opacity: 1; }
+      26%, 100% { opacity: 0; }
+    }
+    @keyframes phoneRotIcon {
+      0%, 15%  { transform: rotate(0deg); }
+      50%, 85% { transform: rotate(-90deg); }
+      100%     { transform: rotate(0deg); }
+    }
+    @keyframes phoneTour {
+      0%, 20% { opacity: 0; }      /* fades in under the black rotate screen, never before it */
+      21%, 73%  { opacity: 1; }
+      76%, 100% { opacity: 0; }
+    }
+
+    /* after the scan the phone itself turns sideways for the video tour, then
+       turns back upright to the property page; the QR slides behind it */
+    .phone { z-index: 2; animation: phoneTurnDesk 20s ease-in-out infinite; animation-play-state: paused; }
+    .qr-scan { z-index: 1; animation: qrHide 20s ease-in-out infinite; animation-play-state: paused; }
+    .phone-wrap.visible .phone,
+    .phone-wrap.visible .qr-scan { animation-play-state: running; }
+    @keyframes phoneTurnDesk {
+      0%, 25%   { transform: translateX(0) rotate(0deg) scale(1); }
+      29%, 70%  { transform: translateX(120px) rotate(-90deg) scale(0.78); }
+      74%, 100% { transform: translateX(0) rotate(0deg) scale(1); }
+    }
+    @keyframes qrHide {
+      0%, 18.5% { transform: translate(20px, -50px); opacity: 1; }
+      24%       { transform: translate(-150px, -50px) scale(.7); opacity: 0; }
+      90%       { transform: translate(-150px, -50px) scale(.7); opacity: 0; }
+      97%, 100% { transform: translate(20px, -50px); opacity: 1; }
+    }
+
+    /* hold the scan animation until the section scrolls into view */
+    .phone__scan, .phone__scan-line, .phone__scan-pop, .phone__tour { animation-play-state: paused; }
+    .phone-wrap.visible .phone__tour,
+    .phone-wrap.visible .phone__scan,
+    .phone-wrap.visible .phone__scan-line,
+    .phone-wrap.visible .phone__scan-pop { animation-play-state: running; }
+
+    @keyframes phoneScanFade {
+      0%, 17.5% { opacity: 1; }
+      19.5%     { opacity: 0; }
+      91%       { opacity: 0; }
+      96%       { opacity: 1; }
+      100%      { opacity: 1; }
+    }
+    @keyframes phoneScanLine {
+      0%     { top: 8%;  opacity: 0; }
+      2%     { opacity: 1; }
+      8.5%   { top: 90%; }
+      15.6%  { top: 8%; }
+      17.5%  { opacity: 1; }
+      19.5%  { opacity: 0; }
+      100%   { opacity: 0; }
+    }
+    @keyframes phoneScanPop {
+      0%, 17.5% { opacity: 0; transform: translateY(18px); }
+      20%       { opacity: 1; transform: translateY(0); }
+      24%       { opacity: 1; transform: translateY(0); }
+      26.5%, 100% { opacity: 0; transform: translateY(-8px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .phone__scan, .phone__tour, .phone__rot { animation: none; opacity: 0; }
+      .phone__scan-line, .phone__scan-pop { animation: none; }
+      .phone__scan-pop { opacity: 0; }
+      .phone-wrap { animation: none !important; transform: none !important; }
+      .qr-scan { animation: none !important; display: none !important; }
+      .phone { animation: none !important; }
+    }
+
+    /* ===== TESTIMONIALS ===== */
+    .sec-testi {
+      background: var(--bg-alt);
+      padding: 120px 64px;
+    }
+
+    .sec-testi .sec-header { text-align: center; margin-bottom: 72px; }
+    .sec-testi .gold-bar { margin: 16px auto 0; }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 28px;
+    }
+
+    .testi-card {
+      background: var(--bg);
+      padding: 44px 36px;
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      transition: var(--t);
+    }
+
+    .testi-card:hover { transform: translateY(-4px); box-shadow: 0 20px 48px rgba(28,16,8,0.08); }
+
+    .testi-card::before {
+      content: '"';
+      position: absolute;
+      top: 16px;
+      right: 28px;
+      font-family: 'Playfair Display', serif;
+      font-size: 96px;
+      color: var(--gold-light);
+      opacity: 0.12;
+      line-height: 1;
+      direction: ltr;
+    }
+
+    .testi-text { font-size: 16px; line-height: 1.82; color: var(--text-mid); margin-bottom: 28px; position: relative; }
+    .testi-name { font-weight: 700; font-size: 15px; color: var(--text); margin-bottom: 2px; }
+    .testi-role { font-size: 13px; color: var(--text-muted); }
+    .testi-stars { color: var(--gold); font-size: 14px; margin-bottom: 20px; letter-spacing: 2px; }
+
+    /* ===== CONTACT ===== */
+    .sec-contact {
+      background: var(--bg-dark);
+      padding: 84px 64px;
+      text-align: center;
+    }
+
+    .sec-contact .gold-bar { margin: 20px auto 52px; }
+
+    .contact-sub {
+      font-size: 18px;
+      color: rgba(250,246,240,0.78);
+      max-width: 480px;
+      margin: 0 auto 52px;
+      line-height: 1.78;
+    }
+
+    .contact-btns {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Lead form (contact section) */
+    .lead-form {
+      max-width: 540px;
+      margin: 0 auto 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      text-align: right;
+    }
+    .lead-field { display: flex; flex-direction: column; gap: 6px; }
+    .lead-field--full { grid-column: 1 / -1; }
+    .lead-field label { font-size: 12px; color: rgba(250,246,240,0.78); letter-spacing: 0.5px; }
+    .lead-field input,
+    .lead-field textarea,
+    .lead-field select {
+      background: rgba(250,246,240,0.05);
+      border: 1px solid rgba(250,246,240,0.16);
+      color: #FAF6F0;
+      padding: 13px 14px;
+      font-family: var(--sans);
+      font-size: 15px;
+      border-radius: 3px;
+      transition: border-color 0.3s;
+      width: 100%;
+    }
+    .lead-field input::placeholder, .lead-field textarea::placeholder { color: rgba(250,246,240,0.3); }
+    .lead-field input:focus, .lead-field textarea:focus, .lead-field select:focus { outline: none; border-color: var(--gold-light); }
+    .lead-field textarea { resize: vertical; min-height: 84px; }
+    .lead-field select option { background: var(--bg-dark); color: #FAF6F0; }
+    .lead-submit {
+      grid-column: 1 / -1;
+      background: var(--gold);
+      color: #FAF6F0;
+      padding: 16px;
+      font-size: 16px;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+    }
+    .lead-submit:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 16px 40px rgba(154,114,48,0.28); }
+    .lead-privacy { grid-column: 1 / -1; text-align: center; font-size: 12.5px; color: rgba(250,246,240,0.6); margin-top: 6px; line-height: 1.6; }
+    .lead-privacy a { color: var(--gold-light); text-decoration: underline; text-underline-offset: 2px; }
+    @media (max-width: 560px) { .lead-form { grid-template-columns: 1fr; } }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--bg-dark2);
+      border-top: 1px solid rgba(154,114,48,0.12);
+      padding: 48px 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .footer-disclaimer {
+      flex-basis: 100%;
+      order: 99;
+      text-align: center;
+      font-size: 11.5px;
+      line-height: 1.7;
+      color: rgba(250,246,240,0.34);
+      max-width: 760px;
+      margin: 8px auto 0;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 3px;
+    }
+
+    .footer-copy { font-size: 13px; color: rgba(250,246,240,0.62); }
+
+    .footer-links { display: flex; gap: 28px; }
+    .footer-links a { font-size: 13px; color: rgba(250,246,240,0.62); transition: color 0.3s; }
+    .footer-links a:hover { color: var(--gold-light); }
+
+    /* ===== SCROLL ANIMATIONS ===== */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .delay-1 { transition-delay: 0.10s; }
+    .delay-2 { transition-delay: 0.20s; }
+    .delay-3 { transition-delay: 0.32s; }
+    .delay-4 { transition-delay: 0.44s; }
+    .delay-5 { transition-delay: 0.56s; }
+
+    /* hero content — staggered entrance on load */
+    @keyframes heroIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    .hero__emblem, .hero__motto, .hero__eyebrow, .hero__h1, .hero__sub, .hero__actions { opacity: 0; animation: heroIn 0.9s var(--ease) forwards; }
+    .hero__emblem  { animation-delay: 0.02s; }
+    .hero__eyebrow { animation-delay: 0.08s; }
+    .hero__motto   { animation-delay: 0.18s; }
+    .hero__h1      { animation-delay: 0.30s; }
+    .hero__sub     { animation-delay: 0.54s; }
+    .hero__actions { animation-delay: 0.66s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .hero__emblem, .hero__motto, .hero__eyebrow, .hero__h1, .hero__sub, .hero__actions { animation: none; opacity: 1; }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1100px) {
+      .nav, .nav--scrolled { padding-left: 32px; padding-right: 32px; }
+      .sec-props, .sec-about, .sec-service, .sec-qr, .sec-testi, .sec-contact { padding-left: 32px; padding-right: 32px; }
+      .sec-stats { padding-left: 32px; padding-right: 32px; }
+      footer { padding-left: 32px; padding-right: 32px; }
+      .hero__sound { left: 32px; }
+      .about-grid { grid-template-columns: 1fr; gap: 72px; }
+      .about-badge { bottom: -16px; right: -16px; }
+      .qr-inner { grid-template-columns: 1fr; gap: 72px; }
+      .qr-steps { grid-template-columns: 1fr 1fr; }
+      .props-grid { grid-template-columns: 1fr 1fr; }
+      .prop-card--feat { grid-column: span 2; min-height: 500px; grid-row: span 1; }
+      .stats-grid { grid-template-columns: repeat(2,1fr); }
+      .testi-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav, .nav--scrolled { padding-left: 20px; padding-right: 20px; }
+      .nav__links { display: none; }
+      .nav__ham { display: flex; }
+      /* QR scan scene — match the desktop composition (phone + QR + cone),
+         scaled to fit the phone; the phone zooms back to full size after the scan */
+      /* clip only horizontally (contain the phone-zoom scene) but let the
+         phone's drop-shadow bleed downward, so no hard divider line shows
+         before the next section — keeps the uniform borderless background */
+      .sec-qr { overflow-x: clip; }
+      .qr-inner { grid-template-columns: minmax(0, 1fr); }
+      .phone-wrap { justify-self: center; transform-origin: center center;
+        animation: phoneZoomMobile 20s ease-in-out infinite; animation-play-state: paused; }
+      .phone-wrap.visible { animation-play-state: running; }
+      .qr-scan { display: flex; animation: qrScanFadeMobile 20s ease-in-out infinite; animation-play-state: paused; }
+      .phone-wrap.visible .qr-scan { animation-play-state: running; }
+      .phone { animation-name: phoneTurnMobile; }
+      .qr-steps { grid-template-columns: 1fr; grid-template-rows: auto; grid-auto-flow: row; gap: 20px; }
+      .qr-step { gap: 14px; }
+      .qr-step__n { font-size: 30px; min-width: 36px; }
+      .qr-step__title { font-size: 16px; }
+      /* mobile: heading + text on top, circular photo below, cards full-width */
+      .about-grid { display: flex; flex-direction: column; gap: 22px; }
+      .about-body { order: 1; }
+      .about-visual { order: 2; align-items: center; }
+      .about-img-wrap { flex: none; width: 168px; height: 198px; min-height: 0; padding: 6px; margin: 0 auto; }
+      .about-img-wrap img { object-position: center 20%; }
+      .about-badge { display: none; }
+      .sec-about > .service-grid { grid-template-columns: 1fr; max-width: 420px; margin-top: 30px; gap: 16px; }
+      .sec-props, .sec-about, .sec-service, .sec-qr, .sec-testi, .sec-contact { padding: 38px 20px; }
+      .sec-stats { padding: 30px 20px; }
+      .qr-inner { gap: 30px; }
+      footer { padding: 36px 20px; flex-direction: column; text-align: center; }
+      .hero { min-height: auto; padding: 90px 0 24px; }
+      .hero__sound { left: 20px; bottom: 28px; }
+      .hero__scroll { display: none; }
+      .hero__h1 { font-size: clamp(50px, 14vw, 80px); margin-bottom: 16px; }
+      .hero__motto { margin-bottom: 14px; }
+      .hero__videostrip { height: clamp(220px, 58vw, 280px); margin-top: 18px; margin-bottom: 16px; }
+      .hero__stats { padding: 0 8px 12px; }
+      .stats-grid { grid-template-columns: repeat(4, 1fr); gap: 6px; align-items: start; }
+      .hero__videostrip .stat__num { font-size: clamp(19px, 6.2vw, 30px); margin-bottom: 4px; }
+      .hero__videostrip .stat__label { font-size: 8px; letter-spacing: 0.3px; line-height: 1.3; }
+      .props-grid { grid-template-columns: 1fr; }
+      .prop-card--feat { grid-column: span 1; min-height: 420px; }
+      .prop-card--sm { min-height: 280px; }
+      .stat__num { font-size: 48px; }
+      .sec-props__header { flex-direction: column; align-items: flex-start; gap: 24px; margin-bottom: 20px; }
+      .sec-props { padding-top: 40px; }
+      .coverflow { height: 400px; }
+      /* compact traffic light on the small mobile card */
+      .cf-item .prop-card__status { top: 12px; left: 12px; padding: 8px 10px; gap: 5px; border-radius: 11px; }
+      .cf-item .ps-row { font-size: 9.5px; gap: 6px; }
+      .cf-item .ps-dot { width: 9px; height: 9px; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .contact-btns { flex-direction: column; align-items: center; }
+      .footer-links { gap: 20px; }
+    }
+    /* ════════════ DARK THEME — site-wide animated background ════════════ */
+    :root {
+      --text:       #F4ECD9;
+      --text-mid:   rgba(244,236,217,0.80);
+      --text-muted: rgba(244,236,217,0.55);
+      --bg-alt:     rgba(255,255,255,0.045);
+      --bg-card:    rgba(255,255,255,0.07);
+      --border:     rgba(201,163,90,0.20);
+      --border-md:  rgba(201,163,90,0.36);
+    }
+    body { background: #322014; }
+
+    .site-bg {
+      position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+      background: linear-gradient(160deg, #402C19 0%, #4E351E 50%, #2F2015 100%);
+    }
+    .site-bg span { position: absolute; border-radius: 50%; will-change: transform; }
+    .site-bg .o1 { width: 55vmax; height: 55vmax; top: -16%; right: -8%; background: radial-gradient(circle, rgba(216,176,98,0.24), rgba(201,163,90,0.08) 42%, transparent 66%); animation: heroDrift1 17s ease-in-out infinite alternate; }
+    .site-bg .o2 { width: 50vmax; height: 50vmax; bottom: -18%; left: -10%; background: radial-gradient(circle, rgba(184,128,48,0.22), transparent 64%); animation: heroDrift2 21s ease-in-out infinite alternate; }
+    .site-bg .o3 { width: 42vmax; height: 42vmax; top: 33%; left: 34%; background: radial-gradient(circle, rgba(201,163,90,0.16), transparent 64%); animation: heroDrift3 25s ease-in-out infinite alternate; }
+    .site-bg__particles { position: absolute; inset: 0; overflow: hidden; }
+    .site-bg__particles i {
+      position: absolute; bottom: -14px; border-radius: 50%;
+      background: var(--gold-light); opacity: 0.6;
+      will-change: transform, opacity; animation: floatUp linear infinite;
+    }
+
+    /* keep all content above the fixed background */
+    .hero, section, footer { position: relative; z-index: 1; }
+
+    /* hero now uses the global background */
+    .hero { background: transparent; }
+    .hero__bg, .hero__glow, .hero__particles, .hero__overlay, .hero__warm { display: none; }
+
+    /* sections transparent so the animated background shows through */
+    .sec-props, .sec-about, .sec-service, .sec-qr, .sec-testi, .sec-contact, footer { background: transparent; }
+
+    /* surfaces → translucent dark */
+    .testi-card, .service-col { background: rgba(255,255,255,0.045); border-color: rgba(201,163,90,0.20); }
+    .service-col { border-top: 3px solid var(--gold); }
+    .feat-icon { background: rgba(255,255,255,0.06); }
+    .stat__num { color: var(--gold-light); }
+    .section-h2--dark { color: var(--text); }
+    .section-eyebrow { color: var(--gold-light); }
+
+    /* nav over the dark background (un-scrolled) */
+    .nav:not(.nav--scrolled) .nav__links a { color: rgba(248,244,238,0.92); }
+    .nav:not(.nav--scrolled) .logo-mark { color: var(--gold-light); }
+    .nav:not(.nav--scrolled) .nav__cta { border-color: var(--gold-light); color: var(--gold-light) !important; }
+    .nav:not(.nav--scrolled) .nav__ham span { background: var(--gold-light); }
+  </style>
+  <link rel="stylesheet" href="theme-light.css?v=5"><!-- theme-light -->
+</head>
+<body>
+  <div class="site-bg" aria-hidden="true">
+    <span class="o1"></span><span class="o2"></span><span class="o3"></span>
+    <div class="site-bg__particles" id="siteParticles"></div>
+  </div>
+  <div class="site-quotes" id="siteQuotes" aria-hidden="true"></div>
+
+  <!-- ===== NAV ===== -->
+  <nav class="nav" id="nav">
+    <a href="index.html" class="logo">
+      <span class="logo-word"><span class="lw-clip"><span class="logo-v">VIEW</span></span><span class="lw-clip"><span class="logo-e">ESTATE</span></span></span>
+    </a>
+    <ul class="nav__links">
+      <li><a href="properties.html">נכסים</a></li>
+      <li><a href="#concept">השיטה שלנו</a></li>
+      <li><a href="#roadmap">התהליך</a></li>
+      <li><a href="about.html">אודות</a></li>
+      <li><a href="#contact" class="nav__cta">דבר עם דורון</a></li>
+    </ul>
+    <button class="nav__ham" id="navHam" aria-label="פתח תפריט">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="nav__mobile" id="mobileMenu">
+    <a href="properties.html" onclick="closeMobile()">נכסים</a>
+    <a href="#concept" onclick="closeMobile()">השיטה שלנו</a>
+    <a href="#roadmap" onclick="closeMobile()">התהליך</a>
+    <a href="about.html" onclick="closeMobile()">אודות</a>
+    <a href="#contact" onclick="closeMobile()">צור קשר</a>
+  </div>
+
+  <main id="main">
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="home">
+    <div class="hero__bg"></div>
+    <div class="hero__overlay"></div>
+    <div class="hero__warm"></div>
+    <div class="hero__glow" aria-hidden="true"><span class="hero__glow-orb"></span></div>
+    <div class="hero__particles" id="heroParticles" aria-hidden="true"></div>
+
+    <div class="hero__content">
+      <svg class="hero__emblem" viewBox="0 0 256 224" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="heroGold" x1="0" y1="0" x2="0.2" y2="1"><stop offset="0" stop-color="#ECD08A"/><stop offset=".5" stop-color="#C9A35A"/><stop offset="1" stop-color="#B58F44"/></linearGradient>
+          <linearGradient id="heroSilver" x1="0" y1="0" x2="0.1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#EDEDED"/><stop offset="1" stop-color="#B9B9B9"/></linearGradient>
+        </defs>
+        <text x="150" y="190" text-anchor="middle" font-family="'Playfair Display', Didot, Georgia, serif" font-weight="700" font-size="180" fill="url(#heroSilver)">E</text>
+        <text x="96" y="157" text-anchor="middle" font-family="'Playfair Display', Didot, Georgia, serif" font-weight="700" font-size="215" fill="url(#heroGold)">V</text>
+      </svg>
+      <h1 class="hero__h1"><span class="h1-gold">נדל"ן</span> <span class="h1-silver">הדור הבא</span></h1>
+
+      <!-- ▼▼ רצועת וידאו רוחבית עם הסטטיסטיקות עליה ▼▼ -->
+      <div class="hero__videostrip">
+        <video id="heroBgVideo" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="videos/bg2-poster.jpg?v=5" aria-hidden="true">
+          <source src="videos/bg2.mp4?v=5" type="video/mp4">
+        </video>
+        <div class="hero__videostrip-scrim" aria-hidden="true"></div>
+        <div class="hero__stats">
+          <div class="stats-grid" id="statsGrid"><!-- נטען דינמית מ-data.js --></div>
+        </div>
+      </div>
+      <!-- ▲▲ סוף רצועת הווידאו ▲▲ -->
+
+      <p class="hero__sub">
+        <span class="hero__tagline"><span class="tl-part">תיווך נכסים</span> · <span class="tl-part">שיווק מתקדם</span> · <span class="tl-part">שירות אישי</span></span>
+      </p>
+      <div class="hero__actions hero__signature">
+        <span class="sig-text">לפרטים נוספים</span>
+      </div>
+      <a href="#concept" class="hero__scroll-cue" aria-label="גלול למטה">
+        <span class="scroll-chev"><svg viewBox="0 0 24 14" aria-hidden="true"><path d="M2 2l10 10L22 2"/></svg></span>
+        <span class="scroll-chev"><svg viewBox="0 0 24 14" aria-hidden="true"><path d="M2 2l10 10L22 2"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== METHOD / QR ===== -->
+  <section class="sec-qr" id="concept">
+    <div class="qr-inner">
+      <div class="reveal">
+        <h2 class="section-h2 section-h2--light">
+          עושים סיור בנכס <em style="color:var(--gold-light)">בלחיצת כפתור</em>
+        </h2>
+        <div class="qr-steps">
+          <div class="qr-step">
+            <div class="qr-step__n">01</div>
+            <div>
+              <div class="qr-step__title">QR code ייחודי לכל נכס</div>
+              <div class="qr-step__desc">קוד ייחודי לנכס שלך שמוביל ישירות לעמוד הנכס הדיגיטלי</div>
+            </div>
+          </div>
+          <div class="qr-step">
+            <div class="qr-step__n">02</div>
+            <div>
+              <div class="qr-step__title">סורקים ← וידאו מיידי</div>
+              <div class="qr-step__desc">עובר האורח סורק ומיד רץ סרטון וידאו מקצועי של הנכס</div>
+            </div>
+          </div>
+          <div class="qr-step">
+            <div class="qr-step__n">03</div>
+            <div>
+              <div class="qr-step__title">גוללים ← תמונות + פרטים</div>
+              <div class="qr-step__desc">גלריית תמונות מקצועית ופרטי הנכס המלאים</div>
+            </div>
+          </div>
+          <div class="qr-step">
+            <div class="qr-step__n">04</div>
+            <div>
+              <div class="qr-step__title">לחיצה ← WhatsApp ישיר</div>
+              <div class="qr-step__desc">רוכש פוטנציאלי יוצר קשר ישירות ובקלות</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phone-wrap reveal delay-2">
+        <div class="qr-scan" aria-hidden="true">
+          <span class="scan-cone"><svg viewBox="0 0 118 222" preserveAspectRatio="none"><line class="cone-edge" x1="-12" y1="10" x2="136" y2="60" pathLength="100"/><line class="cone-edge" x1="-12" y1="10" x2="274" y2="60" pathLength="100"/><g class="cone-beam"><line class="cone-sweepline" x1="-12" y1="10" x2="136" y2="130"><animate attributeName="y2" values="64;194;64" dur="2.8s" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" repeatCount="indefinite"/></line><line class="cone-sweepline" x1="-12" y1="10" x2="274" y2="130"><animate attributeName="y2" values="64;194;64" dur="2.8s" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" repeatCount="indefinite"/></line><line class="cone-scanline" x1="136" y1="130" x2="274" y2="130"><animate attributeName="y1" values="64;194;64" dur="2.8s" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" repeatCount="indefinite"/><animate attributeName="y2" values="64;194;64" dur="2.8s" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" repeatCount="indefinite"/></line></g><circle class="scan-cone__dot" cx="-12" cy="10" r="3"/></svg></span>
+          <div class="qr-card" id="qrCard">
+            <span class="qr-bracket qr-bracket--tl"></span>
+            <span class="qr-bracket qr-bracket--tr"></span>
+            <span class="qr-bracket qr-bracket--bl"></span>
+            <span class="qr-bracket qr-bracket--br"></span>
+            <span class="qr-scanline"></span>
+          </div>
+          <div class="qr-scan__label">סרקו אותי</div>
+        </div>
+        <div class="phone" aria-hidden="true">
+          <div class="phone__screen">
+            <div class="phone__media">
+              <video class="phone-vid" autoplay muted loop playsinline webkit-playsinline preload="auto"
+                     poster="videos/sample-tour8-poster.jpg" src="videos/sample-tour8-phone.mp4"></video>
+              <div class="phone__topbar">
+                <span class="phone__logo"><b>VIEW</b>ESTATE</span>
+                <span class="phone__back">← כל הנכסים</span>
+              </div>
+              <span class="phone__fs">
+                <svg viewBox="0 0 24 24" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+                צפייה במסך מלא
+              </span>
+            </div>
+            <div class="phone__info">
+              <span class="phone__status phone__status--neg">במשא ומתן</span>
+              <div class="phone__prop-name">דירת 4 חדרים, ניסים אלוני 4</div>
+              <div class="phone__prop-meta">4 חדרים · 120 מ"ר · ראש העין</div>
+              <div class="phone__price">2,500,000 ₪</div>
+            </div>
+            <div class="phone__specs">
+              <div class="phone__spec"><b>4</b><span>חדרים</span></div>
+              <div class="phone__spec"><b>120</b><span>מ"ר</span></div>
+              <div class="phone__spec"><b>12</b><span>מ"ר מרפסת</span></div>
+              <div class="phone__spec"><b>2</b><span>חניות</span></div>
+            </div>
+            <div class="phone__body">
+              <div class="phone__sec-label">גלריית תמונות</div>
+              <div class="phone__gallery">
+                <img src="images/sample-1.webp" alt="" loading="lazy" decoding="async">
+                <img src="images/sample-2.webp" alt="" loading="lazy" decoding="async">
+                <img src="images/sample-3.webp" alt="" loading="lazy" decoding="async">
+              </div>
+            </div>
+            <div class="phone__cta">
+              <button class="phone__wa">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/>
+                  <path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.944-1.418A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/>
+                </svg>
+                שלח הודעה לדורון
+              </button>
+              <span class="phone__call">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+            </div>
+
+            <div class="phone__tour" aria-hidden="true">
+              <div class="phone__tour-rot">
+                <video class="phone-vid" muted playsinline webkit-playsinline preload="auto" poster="videos/sample-tour8-poster.jpg" src="videos/sample-tour8-phone.mp4"></video>
+                <span class="phone__tour-skip">דלג לדף הנכס</span>
+              </div>
+            </div>
+            <div class="phone__rot" aria-hidden="true"><svg viewBox="0 0 40 64"><rect x="4" y="2" width="32" height="60" rx="7"/><line x1="16" y1="8" x2="24" y2="8"/><circle cx="20" cy="55" r="2"/></svg><span>סובבו את הטלפון<br>לצפייה מלאה</span></div>
+            <div class="phone__scan" aria-hidden="true">
+              <div class="phone__scan-cam">
+                <div class="phone__scan-qr" id="phoneScanQR"></div>
+                <span class="phone__scan-corner tl"></span>
+                <span class="phone__scan-corner tr"></span>
+                <span class="phone__scan-corner bl"></span>
+                <span class="phone__scan-corner br"></span>
+                <span class="phone__scan-line"></span>
+              </div>
+              <div class="phone__scan-hint">סורק קוד…</div>
+            </div>
+            <div class="phone__scan-pop" aria-hidden="true">
+              <span class="phone__scan-pop__ico">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              </span>
+              <div class="phone__scan-pop__txt">
+                <div class="phone__scan-pop__t">דירת 4 חדרים, ניסים אלוני 4</div>
+                <div class="phone__scan-pop__u">viewestate.co.il/property</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROPERTIES ===== -->
+  <section class="sec-props" id="properties">
+    <div class="sec-props__header reveal">
+      <div>
+        <p class="section-eyebrow section-eyebrow--light">נכסים נבחרים</p>
+        <h2 class="section-h2 section-h2--light">הנכסים בשיווק<br><span class="wm-v">VIEW</span><span class="wm-e">ESTATE</span></h2>
+      </div>
+    </div>
+
+    <div class="coverflow reveal delay-1" id="coverflow">
+      <button class="cf-nav cf-nav--prev" id="cfPrev" aria-label="הנכס הקודם">‹</button>
+      <div class="cf-stage" id="cfStage"><!-- נטען דינמית מ-data.js --></div>
+      <button class="cf-nav cf-nav--next" id="cfNext" aria-label="הנכס הבא">›</button>
+    </div>
+    <div class="cf-dots" id="cfDots" role="tablist" aria-label="ניווט נכסים"></div>
+  </section>
+
+  <!-- ===== ABOUT + SERVICE (merged) ===== -->
+  <!-- ===== ROADMAP ===== -->
+  <section class="sec-roadmap" id="roadmap">
+    <div class="roadmap-head reveal">
+      <p class="section-eyebrow section-eyebrow--light">השלבים הבאים</p>
+      <h2 class="section-h2 section-h2--light">מהשיחה הראשונה<br>ועד המכירה</h2>
+      <div class="gold-bar"></div>
+    </div>
+    <div class="roadmap">
+      <svg class="roadmap__road-v" viewBox="0 0 46 1000" preserveAspectRatio="none" aria-hidden="true">
+        <path class="rmv-edge"    d="M23,0 C36,80 36,170 23,250 C10,330 10,420 23,500 C36,580 36,670 23,750 C10,830 10,920 23,1000" fill="none" stroke="rgba(201,163,90,0.55)" stroke-width="13" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+        <path class="rmv-surface" d="M23,0 C36,80 36,170 23,250 C10,330 10,420 23,500 C36,580 36,670 23,750 C10,830 10,920 23,1000" fill="none" stroke="#1b120a" stroke-width="10" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+        <path class="rmv-line"    d="M23,0 C36,80 36,170 23,250 C10,330 10,420 23,500 C36,580 36,670 23,750 C10,830 10,920 23,1000" fill="none" stroke="#E8D5A8" stroke-width="2" stroke-linecap="round" stroke-dasharray="11 10" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <svg class="roadmap__path" viewBox="0 0 1000 132" preserveAspectRatio="none" aria-hidden="true">
+        <!-- gold edges -->
+        <path class="rm-road-edge" d="M92,93 C194,93 194,39 296,39 C398,39 398,93 500,93 C602,93 602,39 704,39 C806,39 806,93 908,93"
+              fill="none" stroke="rgba(201,163,90,0.55)" stroke-width="22" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+        <!-- asphalt surface -->
+        <path class="rm-road-surface" d="M92,93 C194,93 194,39 296,39 C398,39 398,93 500,93 C602,93 602,39 704,39 C806,39 806,93 908,93"
+              fill="none" stroke="#1b120a" stroke-width="18" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+        <!-- dashed centre line (lane marking) -->
+        <path class="rm-road-line" d="M92,93 C194,93 194,39 296,39 C398,39 398,93 500,93 C602,93 602,39 704,39 C806,39 806,93 908,93"
+              fill="none" stroke="#E8D5A8" stroke-width="2.5" stroke-linecap="round"
+              stroke-dasharray="15 13" vector-effect="non-scaling-stroke"/>
+      </svg>
+
+      <div class="rm-step reveal">
+        <div class="rm-step__node">
+          <span class="rm-step__num">01</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <div class="rm-step__body">
+          <h3 class="rm-step__title">משאירים הודעה</h3>
+          <p class="rm-step__desc">אתם משאירים הודעה, אנחנו בודקים התאמה לנכס וחותמים חוזה בלעדיות.</p>
+        </div>
+      </div>
+
+      <div class="rm-step reveal delay-1">
+        <div class="rm-step__node">
+          <span class="rm-step__num">02</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        </div>
+        <div class="rm-step__body">
+          <h3 class="rm-step__title">יום צילומים</h3>
+          <p class="rm-step__desc">מגיעים לנכס ליום צילומים מקצועי — וידאו ותמונות באיכות גבוהה.</p>
+        </div>
+      </div>
+
+      <div class="rm-step reveal delay-2">
+        <div class="rm-step__node">
+          <span class="rm-step__num">03</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+        </div>
+        <div class="rm-step__body">
+          <h3 class="rm-step__title">דף נכס ושיווק</h3>
+          <p class="rm-step__desc">פותחים לנכס דף נחיתה דיגיטלי ייחודי ומתחילים בקמפיין שיווק חכם וממוקד.</p>
+        </div>
+      </div>
+
+      <div class="rm-step reveal delay-3">
+        <div class="rm-step__node">
+          <span class="rm-step__num">04</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
+        </div>
+        <div class="rm-step__body">
+          <h3 class="rm-step__title">ניהול משא ומתן</h3>
+          <p class="rm-step__desc">מנהלים משא ומתן עם הרוכשים הפוטנציאליים כדי להשיג את המחיר הטוב ביותר עבור הנכס.</p>
+        </div>
+      </div>
+
+      <div class="rm-step reveal delay-4">
+        <div class="rm-step__node">
+          <span class="rm-step__num">05</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="3" x2="5" y2="21"/><rect x="5" y="4" width="14" height="10"/><rect x="5" y="4" width="4.67" height="3.33" style="fill:var(--gold-light)"/><rect x="14.33" y="4" width="4.67" height="3.33" style="fill:var(--gold-light)"/><rect x="9.67" y="7.33" width="4.67" height="3.33" style="fill:var(--gold-light)"/><rect x="5" y="10.67" width="4.67" height="3.33" style="fill:var(--gold-light)"/><rect x="14.33" y="10.67" width="4.67" height="3.33" style="fill:var(--gold-light)"/></svg>
+        </div>
+        <div class="rm-step__body">
+          <h3 class="rm-step__title">הנכס נמכר</h3>
+          <p class="rm-step__desc">הנכס נמכר במחיר המקסימלי עבור הלקוח.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="sec-contact" id="contact">
+    <p class="section-eyebrow section-eyebrow--light">צור קשר</p>
+    <h2 class="section-h2 section-h2--light reveal" style="margin-bottom:0">מוכן לצעד הבא?</h2>
+    <div class="gold-bar reveal"></div>
+    <p class="contact-sub reveal">
+      השאר לנו הודעה לבדיקת התאמה לנכס שלך
+    </p>
+    <form class="lead-form reveal" id="leadForm">
+      <div class="lead-field">
+        <label for="lf-name">שם מלא</label>
+        <input type="text" id="lf-name" name="name" autocomplete="name" placeholder="השם שלך" required>
+      </div>
+      <div class="lead-field">
+        <label for="lf-phone">טלפון</label>
+        <input type="tel" id="lf-phone" name="tel" autocomplete="tel" placeholder="050-0000000" required>
+      </div>
+      <div class="lead-field lead-field--full">
+        <label for="lf-interest">במה אוכל לעזור?</label>
+        <select id="lf-interest">
+          <option value="מוכר נכס">מוכר נכס</option>
+          <option value="קונה נכס">קונה נכס</option>
+        </select>
+      </div>
+      <div class="lead-field lead-field--full">
+        <label for="lf-msg">הודעה (אופציונלי)</label>
+        <textarea id="lf-msg" placeholder="ספרו לי קצת יותר..."></textarea>
+      </div>
+      <button type="submit" class="lead-submit">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.944-1.418A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+        שלח/י לדורון בוואטסאפ
+      </button>
+      <p class="lead-privacy">
+        בשליחת הטופס, הפרטים שמילאת נשלחים ל-WhatsApp של דורון לצורך חזרה אליך.
+        למידע נוסף ראה/י <a href="privacy.html">מדיניות פרטיות</a>.
+      </p>
+    </form>
+  </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <a href="index.html" class="footer-logo">
+      <span class="wm-v">VIEW</span><span class="wm-e">ESTATE</span>
+    </a>
+    <p class="footer-copy">© 2026 ViewEstate · דורון · viewestate.co.il</p>
+    <nav class="footer-links" aria-label="קישורי תחתית">
+      <a href="properties.html">נכסים</a>
+      <a href="about.html">אודות</a>
+      <a href="#contact">צור קשר</a>
+      <a href="accessibility.html">הצהרת נגישות</a>
+      <a href="privacy.html">מדיניות פרטיות</a>
+    </nav>
+    <p class="footer-disclaimer">
+      האתר נמצא בהקמה. הנכסים, הפרטים והתכנים המוצגים בו הם להמחשה בלבד,
+      אינם מהווים מידע עדכני או מחייב, ואין לראות בהם הצעה לרכישה או למכירה.
+    </p>
+  </footer>
+
+  <script src="data.js?v=15"></script>
+  <button class="to-top" id="toTop" aria-label="חזרה לראש הדף" title="חזרה לראש הדף">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+  </button>
+
+  <script src="accessibility.js?v=2" defer></script>
+  <script>
+    /* ═══════════ DYNAMIC RENDER FROM data.js ═══════════ */
+    const DATA = window.VIEWESTATE_DATA || { agent: {}, stats: [], testimonials: [], properties: [] };
+    const AGENT = DATA.agent || {};
+
+    /* ---- data-driven hero background video (supports CDN HLS .m3u8) ---- */
+    (function heroVideoFromData() {
+      const v = document.getElementById('heroBgVideo');
+      const src = (DATA.heroVideo || '').trim();
+      if (!v || !src) return;
+      if (DATA.heroPoster) v.setAttribute('poster', DATA.heroPoster.trim());
+      const isHls = /\.m3u8(\?|$)/i.test(src);
+      if (isHls && !v.canPlayType('application/vnd.apple.mpegurl')) {
+        // non-Safari: load hls.js on demand
+        const s = document.createElement('script');
+        s.src = 'https://cdn.jsdelivr.net/npm/hls.js@1';
+        s.onload = function () {
+          if (window.Hls && window.Hls.isSupported()) {
+            const hls = new window.Hls({ capLevelToPlayerSize: true });
+            hls.loadSource(src); hls.attachMedia(v); v.play().catch(() => {});
+          }
+        };
+        document.head.appendChild(s);
+      } else {
+        v.innerHTML = '<source src="' + src + (isHls ? '" type="application/vnd.apple.mpegurl">' : '">');
+        v.load(); v.play().catch(() => {});
+      }
+    })();
+
+    /* ---- iOS-safe autoplay: iPhone blocks autoplay under Low Power Mode / strict
+       policies even for muted video. Force the right props, retry, and as a last
+       resort kick playback off on the first user interaction. ---- */
+    (function heroVideoIosAutoplay() {
+      const v = document.getElementById('heroBgVideo');
+      if (!v) return;
+      v.muted = true;            // must be a property, not just the attribute, on iOS
+      v.defaultMuted = true;
+      v.playsInline = true;
+      const tryPlay = () => { const p = v.play(); if (p) p.catch(() => {}); };
+      /* every visit starts the clip at a random point; from there it plays on
+         and loops normally */
+      let seekedSrc = '';
+      const randomStart = () => {
+        const d = v.duration;
+        if (!isFinite(d) || d < 4 || seekedSrc === v.currentSrc) return;
+        seekedSrc = v.currentSrc;
+        try { v.currentTime = Math.random() * (d - 3); } catch (e) {}
+      };
+      if (v.readyState >= 1) randomStart();
+      v.addEventListener('loadedmetadata', randomStart);
+      tryPlay();
+      v.addEventListener('loadedmetadata', tryPlay);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) tryPlay(); });   /* browsers pause it while the tab is in the background */
+      v.addEventListener('canplay', tryPlay);
+      const kick = () => {
+        tryPlay();
+        if (!v.paused) {
+          ['touchstart', 'click', 'scroll'].forEach(e => window.removeEventListener(e, kick));
+        }
+      };
+      ['touchstart', 'click', 'scroll'].forEach(e =>
+        window.addEventListener(e, kick, { passive: true }));
+    })();
+
+    /* ---- QR-section phone mockup videos: same iPhone-safe autoplay treatment
+       (muted as a property, inline, retry when the section comes into view
+       and on the first touch/scroll — Low Power Mode blocks plain autoplay) ---- */
+    /* tour clip inside the turned phone: hold on its first frame until the
+       phone has finished turning (29% of the 20s cycle), then play from the start */
+    (function phoneTourSync() {
+      const tour = document.querySelector('.phone__tour');
+      const v = tour && tour.querySelector('video');
+      if (!v) return;
+      v.removeAttribute('autoplay'); v.loop = false;
+      const CYCLE = 20000, START = 0.30 * CYCLE, END = 0.76 * CYCLE;
+      const tick = () => {
+        const a = tour.getAnimations()[0];
+        if (a && a.playState === 'running' && a.currentTime != null) {
+          const t = a.currentTime % CYCLE;
+          const inWin = t >= START && t < END;
+          if (inWin && v.paused && !v.dataset.played) {
+            v.dataset.played = '1';
+            v.muted = true; v.playsInline = true;
+            try { v.currentTime = 0; } catch (e) {}
+            const p = v.play(); if (p) p.catch(() => {});
+          } else if (!inWin && v.dataset.played) {
+            delete v.dataset.played;
+            v.pause();
+            try { v.currentTime = 0; } catch (e) {}
+          }
+        }
+      };
+      setInterval(tick, 150);
+    })();
+
+    (function phoneMockVideos() {
+      const vids = document.querySelectorAll('.phone__media .phone-vid');
+      if (!vids.length) return;
+      const playAll = () => vids.forEach(v => {
+        v.muted = true; v.defaultMuted = true; v.playsInline = true;
+        if (v.paused) { const p = v.play(); if (p) p.catch(() => {}); }
+      });
+      playAll();
+      vids.forEach(v => v.addEventListener('canplay', playAll, { once: true }));
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) playAll(); })
+          .observe(document.querySelector('.phone-wrap'));
+      }
+      const kick = () => {
+        playAll();
+        if ([...vids].every(v => !v.paused)) ['touchstart', 'click', 'scroll'].forEach(e => window.removeEventListener(e, kick));
+      };
+      ['touchstart', 'click', 'scroll'].forEach(e => window.addEventListener(e, kick, { passive: true }));
+    })();
+
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function fmtPrice(n) {
+      if (n == null || n === '') return '';
+      const num = Number(n);
+      return isNaN(num) ? esc(n) : num.toLocaleString('en-US') + ' ₪';
+    }
+    function waLink(text) {
+      return 'https://wa.me/' + (AGENT.whatsapp || '') + '?text=' + encodeURIComponent(text);
+    }
+    function saleStatusInfo(s) {
+      switch (s) {
+        case 'negotiation': return { label: 'במשא ומתן', cls: 'st-neg' };
+        case 'sold':        return { label: 'נמכר',      cls: 'st-sold' };
+        case 'sale':
+        default:            return { label: 'למכירה',    cls: 'st-sale' };
+      }
+    }
+
+    /* -- properties grid (featured first) -- */
+    (function renderProps() {
+      const stage = document.getElementById('cfStage');
+      if (!stage) return;
+      const props = (DATA.properties || []).slice();
+      stage.innerHTML = props.map((p, i) => {
+        const heroImg = (p.gallery && p.gallery[0]) || p.poster || '';
+        const info = [fmtPrice(p.price), p.rooms ? p.rooms + ' חדרים' : '', p.area ? p.area + ' מ"ר' : '',
+                      p.floor ? 'קומה ' + p.floor : ''].filter(Boolean).map(s => s.replace(/ /g, ' ')).join('  ·  ');
+        /* carousel cards always show a photo from the property's gallery */
+        const media = `<img class="prop-card__media" src="${esc(heroImg)}" alt="${esc(p.name)}" loading="lazy" decoding="async">`;
+        const ss = saleStatusInfo(p.saleStatus);
+        const label = [esc(p.name), esc(p.type || ''), esc(p.city || ''), ss.label, info].filter(Boolean).join(', ');
+        return `
+          <div class="cf-item" data-idx="${i}"><a class="prop-card${p.saleStatus === 'sold' ? ' prop-card--sold' : ''}" href="property.html?id=${encodeURIComponent(p.id)}" aria-label="פתח דף נכס: ${label}">
+            ${media}
+            <div class="prop-card__shade"></div>
+            <span class="st-ribbon ${ss.cls}"><svg class="st-ribbon__bg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,-10 100,32 100,90 0,48"/></svg><b>${ss.label}</b><svg class="st-logo" viewBox="0 0 256 224" aria-hidden="true"><defs><linearGradient id="veLogoG" x1="0" y1="0" x2="0.2" y2="1"><stop offset="0" stop-color="#ECD08A"/><stop offset=".5" stop-color="#C9A35A"/><stop offset="1" stop-color="#B58F44"/></linearGradient><linearGradient id="veLogoS" x1="0" y1="0" x2="0.1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#EDEDED"/><stop offset="1" stop-color="#B9B9B9"/></linearGradient></defs><text x="150" y="190" text-anchor="middle" font-family="\'Playfair Display\',Didot,Georgia,serif" font-weight="700" font-size="180" fill="url(#veLogoS)" stroke="rgba(40,22,8,.45)" stroke-width="6" paint-order="stroke">E</text><text x="96" y="157" text-anchor="middle" font-family="\'Playfair Display\',Didot,Georgia,serif" font-weight="700" font-size="215" fill="url(#veLogoG)" stroke="rgba(40,22,8,.45)" stroke-width="6" paint-order="stroke">V</text></svg></span>
+            ${p.video ? '<div class="prop-card__video-tag" aria-hidden="true">▶ &nbsp;וידאו</div>' : ''}
+            <div class="prop-card__play-cue" aria-hidden="true"><div class="play-tri"></div></div>
+            <div class="prop-card__body">
+              <p class="prop-card__type">${esc(p.type || '')}${p.city ? ' · ' + esc(p.city) : ''}</p>
+              <h3 class="prop-card__name">${esc(p.name)}</h3>
+            </div>
+          </a></div>`;
+      }).join('');
+
+      /* ── coverflow controller ── */
+      const items = [...stage.querySelectorAll('.cf-item')];
+      const n = items.length;
+      if (!n) return;
+      /* start centred on the showcase listing (the one with the real tour video) */
+      const CENTER_ID = 'herzliya-gold';
+      let active = Math.max(0, (DATA.properties || []).findIndex(p => p.id === CENTER_ID));
+      const dotsBox = document.getElementById('cfDots');
+      dotsBox.innerHTML = items.map((_, i) => '<button role="tab" aria-label="נכס ' + (i + 1) + '"></button>').join('');
+      const dots = [...dotsBox.children];
+
+      function layout() {
+        const vw = Math.min(window.innerWidth, (window.screen && window.screen.width) || 9999);
+        const sm = vw < 760;
+        document.documentElement.classList.toggle('vw-sm', sm);
+        const SP = sm ? 165 : 380, DZ = sm ? 150 : 215, RY = sm ? 34 : 46, SC = sm ? 0.72 : 0.82;
+        const CW = sm ? 268 : 360, CH = sm ? 372 : 470;
+        items.forEach((it, i) => {
+          /* pin the card size from JS (screen.width based) so it can't fall back
+             to the desktop size if the CSS media query misfires on iOS */
+          it.style.width = CW + 'px'; it.style.height = CH + 'px';
+          it.style.margin = (-CH / 2) + 'px 0 0 ' + (-CW / 2) + 'px';
+          /* pin the body to an explicit px width too — an absolute length can't
+             shrink-wrap the way left:0;right:0 does inside iOS Safari's 3D context */
+          const body = it.querySelector('.prop-card__body');
+          if (body) body.style.width = CW + 'px';
+          let off = i - active;
+          if (off >  n / 2) off -= n;
+          if (off < -n / 2) off += n;
+          const abs = Math.abs(off);
+          const sign = off === 0 ? 0 : (off > 0 ? 1 : -1);
+          const x  = off * SP;
+          const z  = -abs * DZ;
+          const ry = -sign * RY;
+          const sc = abs === 0 ? 1 : SC;
+          it.style.transform = 'translateX(' + x + 'px) translateZ(' + z + 'px) rotateY(' + ry + 'deg) scale(' + sc + ')';
+          it.style.opacity = abs > 2 ? '0' : (abs === 0 ? '1' : (sm ? '0.45' : '0.6'));
+          it.style.zIndex = String(100 - abs);
+          it.style.pointerEvents = abs > 2 ? 'none' : 'auto';
+          it.classList.toggle('is-active', abs === 0);
+          const vid = it.querySelector('video');
+          if (vid) { if (abs === 0) { vid.play().catch(() => {}); } else { vid.pause(); } }
+        });
+        dots.forEach((d, i) => d.classList.toggle('is-on', i === active));
+      }
+      function setActive(i) { active = ((i % n) + n) % n; layout(); }
+      function go(d) { setActive(active + d); }
+
+      items.forEach((it, i) => it.addEventListener('click', e => { if (i !== active) { e.preventDefault(); setActive(i); } }));
+      dots.forEach((d, i) => d.addEventListener('click', () => setActive(i)));
+      const prev = document.getElementById('cfPrev'), next = document.getElementById('cfNext');
+      if (prev) prev.addEventListener('click', () => go(-1));
+      if (next) next.addEventListener('click', () => go(1));
+
+      /* no auto-rotation for now — visitors move between listings with the arrows / swipe */
+
+      let sx = null;
+      stage.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+      stage.addEventListener('touchend', e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) go(dx > 0 ? -1 : 1); sx = null; }, { passive: true });
+      window.addEventListener('resize', layout, { passive: true });
+
+      layout();
+    })();
+
+    /* -- stats -- */
+    (function renderStats() {
+      const grid = document.getElementById('statsGrid');
+      if (!grid) return;
+      grid.innerHTML = (DATA.stats || []).map((s, i) => `
+        <div class="reveal${i ? ' delay-' + i : ''}">
+          <div class="stat__num">${esc(s.num)}</div>
+          <div class="stat__label">${esc(s.label)}</div>
+        </div>`).join('');
+    })();
+
+    /* -- lead form → whatsapp -- */
+    (function wireLeadForm() {
+      const form = document.getElementById('leadForm');
+      if (!form) return;
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('lf-name').value.trim();
+        const phone = document.getElementById('lf-phone').value.trim();
+        const interest = document.getElementById('lf-interest').value;
+        const msg = document.getElementById('lf-msg').value.trim();
+        const lines = [
+          `שלום ${AGENT.name || ''}, פנייה דרך אתר ViewEstate:`,
+          ``,
+          `*שם:* ${name}`,
+          `*טלפון:* ${phone}`,
+          `*עניין:* ${interest}`,
+          msg ? `*הודעה:* ${msg}` : ''
+        ].filter(Boolean);
+        window.open(waLink(lines.join('\n')), '_blank');
+      });
+    })();
+
+    // ── NAV scroll ──
+    const nav = document.getElementById('nav');
+    const toTop = document.getElementById('toTop');
+    const onScroll = () => {
+      const y = window.scrollY;
+      nav.classList.toggle('nav--scrolled', y > 80);
+      toTop.classList.toggle('show', y > 600);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // ── Hero floating particles ──
+    (function () {
+      const box = document.getElementById('siteParticles');
+      if (!box) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      let html = '';
+      for (let i = 0; i < 12; i++) {
+        const size = (Math.random() * 3 + 1.5).toFixed(1);
+        const left = (Math.random() * 100).toFixed(1);
+        const dur = (Math.random() * 12 + 11).toFixed(1);
+        const delay = (Math.random() * -24).toFixed(1);
+        const dx = Math.round(Math.random() * 80 - 40);
+        html += '<i style="left:' + left + '%;width:' + size + 'px;height:' + size + 'px;--dx:' + dx + 'px;animation-duration:' + dur + 's;animation-delay:' + delay + 's"></i>';
+      }
+      box.innerHTML = html;
+    })();
+
+    // ── Scattered quotes down both margins of the whole site ──
+    (function () {
+      const box = document.getElementById('siteQuotes');
+      if (!box) return;
+      const QUOTES = [
+        'דבקות במטרה', 'כוח רצון', 'אמונה', 'שאיפה', 'התמדה', 'חזון',
+        'מתייאש אינו מנצח אף פעם · ומנצח אינו מתייאש לעולם',
+        'חכמה אמיתית בולטת בדרך כלל מבעד צניעות ושתיקה',
+        'אמור לעולם מה אתה הולך לעשות אולם תחילה הראה זאת',
+        'איכות השירות, כמות השירות ורוח השירות'
+      ];
+      // הציטוט הזה לא יופיע בראש האתר — רק אקראית בהמשך העמוד כמו השאר
+      const TOP_QUOTES = QUOTES.filter(q => q !== 'מתייאש אינו מנצח אף פעם · ומנצח אינו מתייאש לעולם');
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const rnd = (a, b) => a + Math.random() * (b - a);
+      const SHORT_QUOTES = QUOTES.filter(q => q.length <= 16);
+      // שקית ערבוב: כל ציטוט מוגרל פעם אחת לפני שחוזר — פריסה אחידה בלי כפילויות באותו אזור
+      function bagFrom(pool) {
+        let bag = [];
+        return function () {
+          if (!bag.length) {
+            bag = pool.slice();
+            for (let i = bag.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; const t = bag[i]; bag[i] = bag[j]; bag[j] = t; }
+          }
+          return bag.pop();
+        };
+      }
+      function build() {
+        const mobile = window.innerWidth < 760;
+        const H = document.documentElement.scrollHeight;
+        box.style.height = H + 'px';
+        let html = '';
+        const drawTop = bagFrom(mobile ? SHORT_QUOTES : TOP_QUOTES);
+        const drawAll = bagFrom(mobile ? SHORT_QUOTES : QUOTES);
+        function add(y, onLeft, draw) {
+          const q = draw();
+          const long = q.length > 16;
+          const edge = (mobile ? rnd(0.5, 3) : rnd(1.2, 4)).toFixed(2);
+          const rot = rnd(-9, 9).toFixed(1);
+          const dur = rnd(7, 12).toFixed(1);
+          const delay = (-rnd(0, 6)).toFixed(1);
+          const cls = long ? 'hq hq--blk' : 'hq';
+          const pos = onLeft ? 'left:' + edge + '%' : 'right:' + edge + '%';
+          const mw = long ? 'max-width:165px;' : '';
+          const sz = mobile ? 'font-size:10.5px;color:rgba(212,176,104,0.42);' : '';
+          const anim = reduce ? '' : '--fdur:' + dur + 's;animation-delay:' + delay + 's,0.8s;';
+          html += '<span class="' + cls + '" style="top:' + Math.round(y) + 'px;' + pos + ';--rot:' + rot + 'deg;' + mw + sz + anim + '">' + q + '</span>';
+        }
+        // quotes only in the top part of the hero — above the video strip
+        const vs = document.querySelector('.hero__videostrip');
+        const cutoff = vs
+          ? Math.max(220, Math.round(vs.getBoundingClientRect().top + window.scrollY - 24))
+          : Math.round(window.innerHeight * 0.5);
+        const topA = mobile ? 140 : 128, topB = mobile ? 216 : 193;
+        for (let y = rnd(60, 120); y < cutoff; y += rnd(topA, topB)) {
+          add(y, true, drawTop);
+          add(y + rnd(40, 110), false, drawTop);
+        }
+        box.innerHTML = html;
+      }
+      build();
+      let t;
+      window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(build, 350); }, { passive: true });
+      window.addEventListener('load', () => setTimeout(build, 400));
+    })();
+
+    // ── Decorative QR code (concept illustration) ──
+    function buildQR(el, seedVal) {
+      if (!el) return;
+      const N = 25, cell = 4;
+      const isFinder = (r, c) => (r < 7 && c < 7) || (r < 7 && c >= N - 7) || (r >= N - 7 && c < 7);
+      let seed = seedVal || 0x5eed;
+      const bit = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return (seed >> 18) & 1; };
+      let rects = '';
+      for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+        if (isFinder(r, c)) continue;
+        if (bit()) rects += '<rect x="' + (c * cell) + '" y="' + (r * cell) + '" width="' + cell + '" height="' + cell + '"/>';
+      }
+      const fp = (ox, oy) =>
+        '<rect x="' + ox + '" y="' + oy + '" width="' + (7 * cell) + '" height="' + (7 * cell) + '" rx="2"/>' +
+        '<rect x="' + (ox + cell) + '" y="' + (oy + cell) + '" width="' + (5 * cell) + '" height="' + (5 * cell) + '" rx="1.5" fill="#F4ECD9"/>' +
+        '<rect x="' + (ox + 2 * cell) + '" y="' + (oy + 2 * cell) + '" width="' + (3 * cell) + '" height="' + (3 * cell) + '" rx="1"/>';
+      const S = N * cell;
+      el.insertAdjacentHTML('afterbegin',
+        '<svg viewBox="0 0 ' + S + ' ' + S + '" fill="#1C1008" shape-rendering="crispEdges">' +
+        rects + fp(0, 0) + fp((N - 7) * cell, 0) + fp(0, (N - 7) * cell) + '</svg>');
+    }
+    buildQR(document.getElementById('qrCard'));
+    buildQR(document.getElementById('phoneScanQR'), 0x1d3a);
+
+    // ── Mobile menu (small dropdown, toggles on the hamburger) ──
+    const navHamBtn = document.getElementById('navHam');
+    const mobileMenuEl = document.getElementById('mobileMenu');
+    navHamBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      mobileMenuEl.classList.toggle('open');
+    });
+    function closeMobile() { mobileMenuEl.classList.remove('open'); }
+    document.addEventListener('click', (e) => {
+      if (mobileMenuEl.classList.contains('open') &&
+          !mobileMenuEl.contains(e.target) && !navHamBtn.contains(e.target)) {
+        closeMobile();
+      }
+    });
+
+    // (Hero is now a static branded background — no video, so no sound
+    //  toggle or scroll-pause logic is needed here.)
+
+    // ── Scroll reveal ──
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          revealObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+    // roadmap road-line drift: kick in only when the roadmap scrolls into view
+    const roadmapEl = document.querySelector('.roadmap');
+    if (roadmapEl) revealObs.observe(roadmapEl);
+
+    // ── Property card stagger ──
+    const gridEl = document.querySelector('.props-grid');
+    if (gridEl) {
+      gridEl.querySelectorAll('.prop-card').forEach(c => {
+        c.style.opacity = '0';
+        c.style.transform = 'translateY(28px)';
+        c.style.transition = 'opacity 0.85s ease, transform 0.85s ease';
+      });
+      new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.querySelectorAll('.prop-card').forEach((c, i) => {
+              setTimeout(() => {
+                c.style.opacity = '1';
+                c.style.transform = 'translateY(0)';
+              }, i * 160);
+            });
+          }
+        });
+      }, { threshold: 0.08 }).observe(gridEl);
+    }
+  </script>
+<script src="theme-light.js?v=4"></script><!-- theme-light -->
+</body>
+</html>

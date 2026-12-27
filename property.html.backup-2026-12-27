@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <link rel="preload" href="https://viewestate.co.il/videos/sample-tour8-poster.jpg" as="image" fetchpriority="high">
+  <link rel="preload" href="https://viewestate.co.il/videos/sample-tour8.mp4" as="video" type="video/mp4" media="(max-width: 900px), (pointer: coarse)">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>נכס | ViewEstate</title>
+  <meta name="description" content="נכס למכירה · ViewEstate">
+
+  <!-- Open Graph – important for QR share previews (updated dynamically) -->
+  <meta property="og:title"       id="ogTitle" content="ViewEstate">
+  <meta property="og:description" id="ogDesc"  content="נכס למכירה · ViewEstate">
+  <meta property="og:image"       id="ogImg"   content="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=85">
+  <meta property="og:type"        content="website">
+  <meta name="theme-color"        content="#1C1008">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@300;400;500;600;700;900&family=Heebo:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@300;400;500;600;700;900&family=Heebo:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet"></noscript>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:          #F8F4EE;
+      --bg-alt:      #EDE8DF;
+      --bg-card:     #E5DFCE;
+      --bg-dark:     #1C1008;
+      --gold:        #9A7230;
+      --gold-light:  #C9A35A;
+      --gold-pale:   #E8D5A8;
+      --text:        #1C1008;
+      --text-mid:    #56382A;
+      --text-muted:  #785B42;
+      --border:      rgba(154,114,48,0.18);
+      --border-md:   rgba(154,114,48,0.30);
+      --sans:        'Noto Serif Hebrew', 'David', Georgia, serif;
+      --serif:       'Noto Serif Hebrew', Georgia, serif;
+      --ease:        cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    html { -webkit-font-smoothing: antialiased; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); font-weight: 300; overflow-x: hidden; }
+    a { text-decoration: none; color: inherit; }
+    img, video { display: block; }
+    button { font-family: var(--sans); cursor: pointer; border: none; }
+
+    /* ═══════════════════════════════════════
+       VIDEO HERO — full screen, video first
+    ═══════════════════════════════════════ */
+    .vh {
+      position: relative;
+      background: var(--bg-dark);
+    }
+    .vh__media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 80vh;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .vh__video {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    .vh__shade {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(
+        to bottom,
+        rgba(20,10,4,0.50)  0%,
+        rgba(20,10,4,0.0)   34%,
+        rgba(20,10,4,0.0)  100%
+      );
+    }
+
+    /* ── Top bar ── */
+    .vh__topbar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 10;
+    }
+
+    .logo-sm {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      direction: ltr;
+    }
+
+    /* wordmark colours = the VE logo: gold V gradient + silver E gradient */
+    .logo-sm .v, .logo-sm .e { -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .logo-sm .v { color: #C2A24E; background-image: linear-gradient(170deg, #D9BE78 0%, #C2A24E 50%, #9C7A30 100%); }
+    .logo-sm .e { color: #EDEDED; background-image: linear-gradient(170deg, #FFFFFF 0%, #EDEDED 55%, #B9B9B9 100%); }
+
+    .back-link {
+      font-size: 13px;
+      color: rgba(248,244,238,0.78);
+      background: rgba(20,10,4,0.28);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(248,244,238,0.14);
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 2px;
+      transition: border-color 0.3s, color 0.3s;
+    }
+
+    .back-link:hover { border-color: rgba(248,244,238,0.4); color: white; }
+
+    .vh__topbar-actions { display: flex; align-items: center; gap: 8px; }
+    .vh__lang {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: rgba(248,244,238,0.82);
+      background: rgba(20,10,4,0.28);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(248,244,238,0.14);
+      padding: 8px 12px;
+      border-radius: 2px;
+      min-width: 40px;
+      transition: border-color 0.3s, color 0.3s;
+    }
+    .vh__lang:hover { border-color: var(--gold-light); color: var(--gold-light); }
+
+    /* ── Sound button ── */
+    .vh__sound {
+      position: absolute;
+      top: 72px;
+      left: 18px;
+      z-index: 10;
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      background: rgba(20,10,4,0.38);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(248,244,238,0.18);
+      color: rgba(248,244,238,0.85);
+      font-size: 19px;
+      display: flex; align-items: center; justify-content: center;
+      transition: border-color 0.3s;
+    }
+
+    .vh__sound:hover { border-color: var(--gold-light); }
+    .vh__sound.hidden { display: none; }
+    .vh__sound.need-tap { animation: sndPulse 1.6s ease-in-out infinite; border-color: var(--gold-light); }
+    @keyframes sndPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(212,175,95,.55); } 50% { box-shadow: 0 0 0 10px rgba(212,175,95,0); } }
+    .vh__sound svg {
+      width: 20px; height: 20px;
+      stroke: currentColor; stroke-width: 1.7;
+      stroke-linecap: round; stroke-linejoin: round;
+      fill: none; display: block;
+    }
+
+    /* ── Fullscreen button ── */
+    .vh__fs {
+      position: absolute;
+      bottom: 14px; right: 14px;
+      z-index: 10;
+      height: 46px; padding: 0 18px 0 16px; gap: 8px;
+      border-radius: 23px;
+      font: 600 14px/1 inherit; font-family: inherit; letter-spacing: .3px; white-space: nowrap;
+      background: rgba(20,10,4,0.38);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(248,244,238,0.18);
+      color: rgba(248,244,238,0.85);
+      display: flex; align-items: center; justify-content: center;
+      transition: border-color 0.3s;
+    }
+    .vh__fs:hover { border-color: var(--gold-light); }
+    .vh__fs svg {
+      flex: none;
+      width: 20px; height: 20px;
+      stroke: currentColor; stroke-width: 1.7;
+      stroke-linecap: round; stroke-linejoin: round;
+      fill: none; display: block;
+    }
+
+    /* ── 4K / HD quality toggle, bottom-left so it stays clear of .vh__fs ── */
+    .vh__q {
+      position: absolute;
+      bottom: 14px; left: 14px;
+      z-index: 10;
+      height: 46px; min-width: 58px; padding: 0 16px;
+      border-radius: 23px;
+      font: 600 14px/1 inherit; font-family: inherit; letter-spacing: .3px; white-space: nowrap;
+      background: rgba(20,10,4,0.38);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(248,244,238,0.18);
+      color: rgba(248,244,238,0.85);
+      display: flex; align-items: center; justify-content: center;
+      transition: border-color 0.3s, opacity 0.2s;
+    }
+    .vh__q:hover { border-color: var(--gold-light); }
+    .vh__q.is-on { border-color: var(--gold-light); color: #F8F4EE; }
+    .vh__q.is-loading { opacity: 0.65; }
+
+    /* ── Bottom info ── */
+    .vh__info {
+      position: relative;
+      background: var(--bg-dark);
+      padding: 18px 24px 20px;
+      z-index: 10;
+    }
+
+    .vh__badge {
+      display: inline-block;
+      background: #1F9D4D;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      padding: 5px 14px;
+      border-radius: 3px;
+      margin-bottom: 10px;
+    }
+    .vh__badge.st-sale { background: #1F9D4D; }
+    .vh__badge.st-neg  { background: #E08A1E; }
+    .vh__badge.st-sold { background: #C0392B; }
+
+    .vh__title {
+      font-family: var(--serif);
+      font-size: clamp(28px, 7vw, 52px);
+      color: #FAF6F0;
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .vh__meta {
+      font-size: 15px;
+      color: rgba(248,244,238,0.82);
+      font-weight: 300;
+      margin-bottom: 10px;
+    }
+
+    .vh__price {
+      font-family: var(--serif);
+      font-size: clamp(24px, 5vw, 36px);
+      color: #FAF6F0;
+      font-weight: 700;
+    }
+
+    /* ── Scroll cue ── */
+    .vh__cue {
+      position: absolute;
+      bottom: 136px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      animation: cueFloat 2.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .vh__cue-label {
+      font-size: 10px;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: rgba(248,244,238,0.42);
+    }
+
+    .vh__cue-arrow {
+      width: 20px; height: 20px;
+      border-left: none;
+      border-top: none;
+      border-right: 2px solid rgba(248,244,238,0.35);
+      border-bottom: 2px solid rgba(248,244,238,0.35);
+      transform: rotate(45deg);
+    }
+
+    @keyframes cueFloat {
+      0%, 100% { opacity: 0.85; transform: translateX(-50%) translateY(0); }
+      55%       { opacity: 0.35; transform: translateX(-50%) translateY(7px); }
+    }
+
+    /* ═══════════════════════════════════════
+       SPECS STRIP
+    ═══════════════════════════════════════ */
+    .specs-strip {
+      background: var(--bg-dark);
+      display: flex;
+      overflow-x: auto;
+      scrollbar-width: none;
+      border-bottom: 1px solid rgba(154,114,48,0.18);
+    }
+
+    .specs-strip::-webkit-scrollbar { display: none; }
+
+    /* compact: icon beside the number, label underneath */
+    .spec-item {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 4px;
+      text-align: center;
+      border-left: 1px solid rgba(154,114,48,0.12);
+      display: grid;
+      grid-template-columns: auto auto;
+      justify-content: center;
+      align-items: center;
+      column-gap: 6px;
+      row-gap: 1px;
+    }
+
+    .spec-item:first-child { border-left: none; }
+
+    .spec-icon {
+      color: var(--gold-light);
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .spec-icon svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+      stroke: currentColor;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+
+    .spec-val {
+      font-size: 16px; line-height: 1.2;
+      font-weight: 700;
+      color: #FAF6F0;
+      font-family: var(--serif);
+    }
+
+    .spec-lbl {
+      grid-column: 1 / -1;
+      font-size: 10px;
+      color: rgba(248,244,238,0.72);
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+
+    /* ═══════════════════════════════════════
+       MAIN CONTENT
+    ═══════════════════════════════════════ */
+    .page-content {
+      padding-bottom: 92px; /* clearance for sticky CTA */
+    }
+
+    /* ── Gallery ── */
+    .sec-gallery {
+      padding: 18px 16px 28px;
+      background: var(--bg);
+    }
+
+    .sec-gallery h2 {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+      padding: 0 6px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3px;
+    }
+
+    .g-item {
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--bg-card);
+      position: relative;
+      padding: 0;
+      width: 100%;
+      font: inherit;
+      display: block;
+    }
+
+    .g-item:first-child { grid-column: span 2; aspect-ratio: 16/9; }
+    .g-item:not(:first-child) { aspect-ratio: 4/3; }
+
+    .g-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s var(--ease);
+    }
+
+    .g-item:hover img { transform: scale(1.04); }
+
+    .g-item__overlay {
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0);
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.3s;
+    }
+
+    .g-item:hover .g-item__overlay { background: rgba(0,0,0,0.12); }
+
+    .g-item__zoom {
+      opacity: 0;
+      color: white;
+      font-size: 22px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+      transition: opacity 0.3s;
+    }
+
+    .g-item:hover .g-item__zoom { opacity: 1; }
+
+    /* ── Description ── */
+    .sec-desc {
+      padding: 36px 24px;
+      background: var(--bg-alt);
+    }
+
+    .sec-desc h2 {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .sec-desc p {
+      font-size: 16px;
+      line-height: 1.9;
+      color: var(--text-mid);
+    }
+
+    .sec-desc p + p { margin-top: 14px; }
+
+    /* ── Specs table ── */
+    .sec-specs {
+      padding: 36px 24px;
+      background: var(--bg);
+    }
+
+    .sec-specs h2 {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      color: var(--text);
+    }
+
+    .specs-tbl {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .spec-row {
+      background: var(--bg);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .spec-row__key { font-size: 11px; color: var(--text-muted); letter-spacing: 1px; }
+    .spec-row__val { font-size: 16px; font-weight: 600; color: var(--text); }
+
+    /* ── Agent card ── */
+    .sec-agent {
+      padding: 32px 24px;
+      background: var(--bg-alt);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .agent-photo {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--gold);
+      flex-shrink: 0;
+    }
+
+    .agent-name { font-family: var(--serif); font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+    .agent-role { font-size: 13px; color: var(--text-muted); margin-bottom: 6px; }
+    .agent-brand { font-size: 12px; color: var(--gold); font-weight: 600; }
+
+    /* ── Lead form ── */
+    .sec-lead {
+      padding: 44px 24px;
+      background: var(--bg-dark);
+    }
+
+    .sec-lead__head { text-align: center; margin-bottom: 28px; }
+    .sec-lead__eyebrow { font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold-light); font-weight: 600; margin-bottom: 10px; }
+    .sec-lead h2 { font-family: var(--serif); font-size: clamp(24px,5vw,34px); font-weight: 700; color: #FAF6F0; line-height: 1.2; }
+    .sec-lead__sub { font-size: 14px; color: rgba(248,244,238,0.78); margin-top: 10px; }
+
+    .lead-form { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .lead-field { display: flex; flex-direction: column; gap: 6px; }
+    .lead-field label { font-size: 12px; color: rgba(248,244,238,0.78); letter-spacing: 0.5px; }
+    .lead-field input,
+    .lead-field textarea,
+    .lead-field select {
+      background: rgba(248,244,238,0.06);
+      border: 1px solid rgba(248,244,238,0.18);
+      color: #FAF6F0;
+      padding: 13px 14px;
+      font-family: var(--sans);
+      font-size: 15px;
+      border-radius: 3px;
+      transition: border-color 0.3s;
+    }
+    .lead-field input::placeholder, .lead-field textarea::placeholder { color: rgba(248,244,238,0.32); }
+    .lead-field input:focus, .lead-field textarea:focus, .lead-field select:focus { outline: none; border-color: var(--gold-light); }
+    .lead-field textarea { resize: vertical; min-height: 80px; }
+    .lead-field select option { background: var(--bg-dark); color: #FAF6F0; }
+
+    .lead-submit {
+      background: #25D366;
+      color: white;
+      padding: 16px;
+      font-size: 16px;
+      font-weight: 700;
+      border-radius: 4px;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      transition: background 0.3s, transform 0.3s;
+      margin-top: 6px;
+    }
+    .lead-submit:hover { background: #1ebe5d; transform: translateY(-2px); }
+    .lead-note { text-align: center; font-size: 12px; color: rgba(248,244,238,0.62); margin-top: 4px; }
+
+    .prop-footer {
+      background: #160C05;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .prop-footer__links { display: flex; align-items: center; justify-content: center; gap: 28px; flex-wrap: wrap; }
+    .prop-footer a { font-size: 13px; color: rgba(248,244,238,0.7); transition: color 0.3s; }
+    .prop-footer a:hover { color: var(--gold-light); }
+    .prop-footer__disclaimer {
+      text-align: center;
+      font-size: 11.5px;
+      line-height: 1.7;
+      color: rgba(248,244,238,0.34);
+      max-width: 680px;
+      margin: 0;
+    }
+
+    /* ═══════════════════════════════════════
+       STICKY CTA BAR — mobile-first WhatsApp
+    ═══════════════════════════════════════ */
+    .cta-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 12px 16px;
+      padding-bottom: max(12px, env(safe-area-inset-bottom));
+      background: rgba(248,244,238,0.97);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-md);
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .cta-wa {
+      flex: 1;
+      background: #25D366;
+      color: white;
+      padding: 15px;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: var(--sans);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: background 0.3s;
+    }
+
+    .cta-wa:hover { background: #1ebe5d; }
+
+    .cta-call {
+      width: 52px; height: 52px;
+      background: var(--bg-alt);
+      border: 2px solid var(--border-md);
+      color: var(--text);
+      font-size: 20px;
+      border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none;
+      transition: border-color 0.3s;
+    }
+
+    .cta-call:hover { border-color: var(--gold); }
+    .cta-call svg {
+      width: 22px; height: 22px;
+      stroke: var(--gold); stroke-width: 1.7;
+      stroke-linecap: round; stroke-linejoin: round;
+      fill: none; display: block;
+    }
+
+    /* ═══════════════════════════════════════
+       LIGHTBOX
+    ═══════════════════════════════════════ */
+    .lightbox {
+      position: fixed; inset: 0;
+      background: #000;
+      z-index: 100001;               /* above the sticky CTA and accessibility button */
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .lightbox.open { display: flex; }
+
+    /* photo fills the whole screen (whole photo visible, no cropping) */
+    .lightbox__img {
+      width: 100%; height: 100%;
+      object-fit: contain;
+    }
+    /* landscape photo + phone held upright: turn the viewer sideways (like the
+       video tour) so the photo runs along the long edge — iPhone can't hide
+       Safari's bars, so this is what makes it fill the screen there */
+    @media (orientation: portrait) {
+      .lightbox.is-wide {
+        inset: auto; top: 50%; left: 50%;
+        width: 100vh; width: 100dvh; height: 100vw;
+        transform: translate(-50%, -50%) rotate(90deg);
+      }
+    }
+    html.lb-open, html.lb-open body { overflow: hidden; }
+    html.lb-open #a11y-fab, html.lb-open .cta-bar { display: none !important; }
+
+    .lightbox__close {
+      position: absolute; z-index: 2;
+      top: max(14px, env(safe-area-inset-top)); left: 14px;
+      background: rgba(0,0,0,0.35); border: none; border-radius: 50%;
+      color: rgba(255,255,255,0.75);
+      font-size: 30px;
+      cursor: pointer;
+      padding: 6px;
+      line-height: 1;
+      transition: color 0.3s;
+    }
+
+    .lightbox__close:hover { color: white; }
+
+    .lightbox__counter {
+      position: absolute; z-index: 2;
+      bottom: max(16px, env(safe-area-inset-bottom)); left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.45);
+      font-size: 13px;
+      letter-spacing: 2px;
+    }
+
+    .lightbox__prev,
+    .lightbox__next {
+      position: absolute; z-index: 2;
+      top: 50%; transform: translateY(-50%);
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: white;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .lightbox__prev { right: 16px; }
+    .lightbox__next { left: 16px; }
+    .lightbox__prev:hover, .lightbox__next:hover { background: rgba(255,255,255,0.18); }
+
+    /* ═══════════════════════════════════════
+       NOT FOUND STATE
+    ═══════════════════════════════════════ */
+    .notfound {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      background: var(--bg-dark);
+    }
+    .notfound .logo-sm { font-size: 26px; margin-bottom: 24px; }
+    .notfound h1 { font-family: var(--serif); font-size: 28px; color: #FAF6F0; margin-bottom: 12px; }
+    .notfound p { color: rgba(248,244,238,0.55); margin-bottom: 28px; }
+    .notfound a {
+      border: 1px solid var(--gold-light);
+      color: var(--gold-light);
+      padding: 13px 32px;
+      font-size: 14px;
+      border-radius: 2px;
+      transition: background 0.3s, color 0.3s;
+    }
+    .notfound a:hover { background: var(--gold-light); color: var(--bg-dark); }
+
+    /* ═══════════════════════════════════════
+       DESKTOP ENHANCEMENTS
+    ═══════════════════════════════════════ */
+    @media (min-width: 640px) {
+      .vh__info { padding: 48px 48px; }
+      .specs-strip { padding: 0 48px; }
+    }
+
+    @media (min-width: 768px) {
+      .sec-gallery { padding: 48px; }
+      .sec-desc, .sec-specs, .sec-agent, .sec-lead { padding-left: 48px; padding-right: 48px; }
+      .cta-bar { padding: 16px 48px; padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+
+      .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+      .g-item:first-child { grid-column: span 3; aspect-ratio: 21/9; }
+      .g-item:not(:first-child) { aspect-ratio: 16/10; }
+
+      .specs-tbl { grid-template-columns: repeat(3,1fr); }
+
+      .lightbox__prev { right: 32px; }
+      .lightbox__next { left: 32px; }
+    }
+
+    @media (min-width: 1024px) {
+      .sec-gallery { padding: 64px; }
+      .sec-desc, .sec-specs, .sec-agent, .sec-lead { padding-left: 64px; padding-right: 64px; }
+      .cta-bar { padding: 20px 64px; }
+      .vh__info { padding: 56px 64px; }
+    }
+
+    /* ════════════ DARK THEME — site-wide animated background ════════════ */
+    :root {
+      --text:       #F4ECD9;
+      --text-mid:   rgba(244,236,217,0.80);
+      --text-muted: rgba(244,236,217,0.55);
+      --bg-alt:     rgba(255,255,255,0.05);
+      --bg-card:    rgba(255,255,255,0.07);
+      --border:     rgba(201,163,90,0.22);
+      --border-md:  rgba(201,163,90,0.36);
+    }
+    body { background: #322014; }
+    .site-bg {
+      position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+      background: linear-gradient(160deg, #402C19 0%, #4E351E 50%, #2F2015 100%);
+    }
+    .site-bg span { position: absolute; border-radius: 50%; will-change: transform; }
+    .site-bg .o1 { width: 60vmax; height: 60vmax; top: -18%; right: -10%; background: radial-gradient(circle, rgba(216,176,98,0.22), transparent 64%); animation: heroDrift1 18s ease-in-out infinite alternate; }
+    .site-bg .o2 { width: 52vmax; height: 52vmax; bottom: -20%; left: -12%; background: radial-gradient(circle, rgba(184,128,48,0.20), transparent 64%); animation: heroDrift2 23s ease-in-out infinite alternate; }
+    @keyframes heroDrift1 { 0% { transform: translate3d(0,0,0) scale(1); } 100% { transform: translate3d(-20%,16%,0) scale(1.22); } }
+    @keyframes heroDrift2 { 0% { transform: translate3d(0,0,0) scale(1); } 100% { transform: translate3d(22%,-16%,0) scale(1.26); } }
+
+    #app { position: relative; z-index: 1; }
+    .specs-strip, .sec-gallery, .sec-desc, .sec-specs, .sec-agent, .sec-lead, .prop-footer, .vh__info { background: transparent; }
+    .specs-tbl { background: rgba(201,163,90,0.18); border-color: rgba(201,163,90,0.22); }
+    .spec-row { background: rgba(255,255,255,0.04); }
+    .sec-agent { border-top-color: rgba(201,163,90,0.20); }
+    .agent-brand { color: var(--gold-light); }
+    .cta-bar { background: rgba(20,10,4,0.92) !important; border-top-color: rgba(201,163,90,0.30); backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+    .cta-call { background: rgba(255,255,255,0.06); border-color: rgba(201,163,90,0.4); color: var(--gold-light); }
+    /* ── Tap-for-sound prompt (shown when the browser blocked autoplay with sound) ── */
+    .vh__tapsnd {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+      z-index: 11; display: none; align-items: center; gap: 10px;
+      height: 52px; padding: 0 22px; border-radius: 26px;
+      font: 600 16px/1 inherit; font-family: inherit; white-space: nowrap;
+      background: rgba(20,10,4,0.55);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--gold-light); color: #F8F4EE;
+      animation: sndPulse 1.6s ease-in-out infinite;
+    }
+    .vh__tapsnd.show { display: flex; }
+    .vh__tapsnd svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+
+    /* ── Start screen: poster + big "watch the tour" button (sound needs a tap) ── */
+    .vh__start {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+      z-index: 12; display: none; flex-direction: column; align-items: center; gap: 12px;
+      background: none; color: #F8F4EE; font: 600 17px/1.2 inherit; font-family: inherit;
+      text-shadow: 0 2px 10px rgba(0,0,0,.6); white-space: nowrap;
+    }
+    .vh__start-ico {
+      width: 78px; height: 78px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(20,10,4,0.45);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid var(--gold-light);
+      animation: sndPulse 1.8s ease-in-out infinite;
+    }
+    .vh__start-ico svg { fill: #F8F4EE; margin-left: 4px; }
+    .vh__start .lbl-go, .vh__start .lbl-wait { background: rgba(20,10,4,0.55); padding: 7px 16px; border-radius: 18px; }
+    .vh__start .lbl-wait { display: none; }
+    .vh__media.is-starting .vh__start .lbl-go { display: none; }
+    .vh__media.is-starting .vh__start .lbl-wait { display: inline; }
+    .vh__media.is-starting .vh__start-ico svg { display: none; }
+    .vh__media.is-starting .vh__start-ico {
+      animation: none; border-color: rgba(212,175,95,.25); border-top-color: var(--gold-light);
+      border-width: 3px; animation: tourSpin .9s linear infinite;
+    }
+    @keyframes tourSpin { to { transform: rotate(360deg); } }
+    .vh__media.is-waiting .vh__start { display: flex; }
+    .vh__media.is-waiting .vh__sound,
+    .vh__media.is-waiting .vh__tapsnd { display: none !important; }
+    .vh__media.is-waiting::after {
+      content: ''; position: absolute; inset: 0; z-index: 2;
+      background: radial-gradient(circle at 50% 50%, rgba(0,0,0,.15), rgba(0,0,0,.45));
+      pointer-events: none;
+    }
+
+    /* ── "turn your phone" hint: a phone that turns sideways (portrait only) ── */
+    .vh__rotate {
+      position: fixed; z-index: 10000; left: 50%; top: max(28px, env(safe-area-inset-top));
+      transform: translateX(-50%);
+      display: none; align-items: center; gap: 10px;
+      padding: 10px 18px 10px 14px; border-radius: 30px;
+      background: rgba(20,10,4,0.62);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(212,175,95,0.45);
+      color: #F8F4EE; font-size: 14px; font-weight: 600; white-space: nowrap;
+      pointer-events: none;
+    }
+    .vh__rotate svg { flex: none; fill: none; stroke: var(--gold-light); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .vh__rotate-phone circle { fill: var(--gold-light); stroke: none; }
+    .vh__rotate-phone { animation: phoneTurn 2.6s cubic-bezier(.6,0,.3,1) infinite; transform-origin: 50% 50%; }
+    .vh__rotate-arrow { width: 20px; height: 20px; opacity: .85; animation: arrowNudge 2.6s ease-in-out infinite; }
+    @keyframes phoneTurn {
+      0%, 18%   { transform: rotate(0deg); }
+      48%, 82%  { transform: rotate(-90deg); }
+      100%      { transform: rotate(0deg); }
+    }
+    @keyframes arrowNudge {
+      0%, 18%   { transform: rotate(0deg); opacity: .85; }
+      48%       { transform: rotate(-60deg); opacity: .3; }
+      82%, 100% { transform: rotate(0deg); opacity: .85; }
+    }
+    @media (orientation: portrait) {
+      html.vh-theater .vh__rotate.on { display: flex; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .vh__rotate-phone, .vh__rotate-arrow { animation: none; }
+    }
+
+    /* ── Opening screen: black, a big phone turning sideways, then the video ── */
+    .rot-intro {
+      position: fixed; inset: 0; z-index: 10001; background: #000;
+      display: none; flex-direction: column; align-items: center; justify-content: center; gap: 26px;
+      color: #F8F4EE; font-size: 18px; font-weight: 600; text-align: center; padding: 0 24px;
+      transition: opacity .6s ease;
+    }
+    .rot-intro.on { display: flex; }
+    .rot-intro.out { opacity: 0; pointer-events: none; }
+    .rot-intro svg { fill: none; stroke: var(--gold-light); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .rot-intro__phone { width: 78px; height: 124px; animation: phoneTurn 2.6s cubic-bezier(.6,0,.3,1) infinite; transform-origin: 50% 50%; }
+    .rot-intro__phone circle { fill: var(--gold-light); stroke: none; }
+    @media (prefers-reduced-motion: reduce) { .rot-intro__phone { animation: none; } }
+
+    /* ── Theater (full screen, landscape) ── */
+    html.vh-theater, html.vh-theater body { overflow: hidden; }
+    html.vh-theater #a11y-fab, html.vh-theater .cta-bar { display: none !important; }
+    .vh__media.is-theater {
+      position: fixed; z-index: 9999;
+      top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh;
+      max-height: none; aspect-ratio: auto;
+    }
+    .vh__media.is-theater .vh__video { object-fit: cover; }   /* fill edge to edge — no black bars */
+    .vh__media.is-theater .vh__topbar,
+    .vh__media.is-theater .vh__shade { display: none; }
+    .vh__fs .fs-close { display: none; }
+    .vh__media.is-theater .vh__fs .fs-open { display: none; }
+    .vh__media.is-theater .vh__fs .fs-close { display: inline; }
+    /* phone held upright → turn the player sideways so the video fills the long edge */
+    @media (orientation: portrait) {
+      .vh__media.is-theater {
+        top: 50%; left: 50%;
+        width: 100vh; width: 100dvh; height: 100vw;
+        transform: translate(-50%, -50%) rotate(90deg);
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="theme-light.css?v=5"><!-- theme-light -->
+</head>
+<body>
+  <div class="site-bg" aria-hidden="true"><span class="o1"></span><span class="o2"></span></div>
+
+  <!-- Rendered dynamically from data.js based on ?id= -->
+  <div id="app"></div>
+  <script>
+    /* Start the hero video before data.js and the chat scripts download. */
+    (function () {
+      var id = new URLSearchParams(location.search).get('id');
+      if (id !== 'herzliya-gold') return;
+      var app = document.getElementById('app');
+      if (!app || document.getElementById('propVid')) return;
+      var mobile = matchMedia('(max-width: 900px), (pointer: coarse)').matches;
+      var v = document.createElement('video');
+      v.id = 'propVid';
+      v.className = 'vh__video';
+      v.autoplay = true;
+      v.muted = true;
+      v.defaultMuted = true;
+      v.playsInline = true;
+      v.preload = 'auto';
+      v.poster = 'https://viewestate.co.il/videos/sample-tour8-poster.jpg';
+      v.setAttribute('autoplay', '');
+      v.setAttribute('muted', '');
+      v.setAttribute('playsinline', '');
+      v.setAttribute('preload', 'auto');
+      var desktopSrc = 'videos/sample-tour8.mp4';
+      if (!mobile) {
+        var probe = document.createElement('video');
+        if (probe.canPlayType('video/mp4; codecs="hvc1.1.6.L153.B0, mp4a.40.2"') === 'probably') desktopSrc = 'videos/sample-tour8-4k.mp4';
+        else if (probe.canPlayType('video/webm; codecs="vp9, opus"')) desktopSrc = 'videos/sample-tour8-4k.webm';
+      }
+      v.src = mobile ? 'https://viewestate.co.il/videos/sample-tour8.mp4' : desktopSrc;
+      var media = document.createElement('div');
+      media.className = 'vh__media';
+      var hero = document.createElement('div');
+      hero.className = 'vh';
+      media.appendChild(v);
+      hero.appendChild(media);
+      app.appendChild(hero);
+      var pr = v.play();
+      if (pr && pr.catch) pr.catch(function () {});
+    })();
+  </script>
+
+  <!-- ═══════════════════ LIGHTBOX ═══════════════════ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="תצוגת גלריה">
+    <button class="lightbox__close" onclick="closeLB()" aria-label="סגור תצוגת תמונה">✕</button>
+    <button class="lightbox__prev" onclick="shiftLB(1)" aria-label="התמונה הקודמת">›</button>
+    <button class="lightbox__next" onclick="shiftLB(-1)" aria-label="התמונה הבאה">‹</button>
+    <img class="lightbox__img" id="lbImg" src="" alt="">
+    <div class="lightbox__counter" id="lbCounter"></div>
+  </div>
+
+  <script src="data.js?v=15"></script>
+  <script>
+    /* ---------- helpers ---------- */
+    const DATA = window.VIEWESTATE_DATA || { agent: {}, properties: [] };
+    const AGENT = DATA.agent || {};
+
+    /* ---------- i18n ---------- */
+    let LANG = (function () {
+      const q = new URLSearchParams(location.search).get('lang');
+      if (q === 'en' || q === 'he') return q;
+      return localStorage.getItem('ve_lang') || 'he';
+    })();
+    const STR = {
+      he: {
+        dir: 'rtl', langBtn: 'EN',
+        back: '← כל הנכסים', cuePhotos: 'תמונות',
+        l_rooms: 'חדרים', l_area: 'מ"ר', l_floor: 'קומה', l_balcony: 'מ"ר מרפסת', l_parking: 'חניות', l_year: 'שנת בנייה',
+        h_gallery: 'גלריית תמונות', h_desc: 'תיאור הנכס', h_area: 'על האזור', h_specs: 'פרטי הנכס',
+        noDesc: 'אין תיאור זמין.',
+        t_price: 'מחיר', t_city: 'עיר', t_neighborhood: 'שכונה', t_area: 'שטח', t_rooms: 'חדרים', t_floor: 'קומה', t_balcony: 'מרפסת', t_parking: 'חניה', t_storage: 'מחסן', t_elevator: 'מעלית', t_year: 'שנת בנייה', t_condition: 'מצב',
+        lead_eyebrow: 'השאירו פרטים', lead_h: 'מתעניינים בנכס הזה?', lead_sub: 'מלאו פרטים ונחזור אליכם — או שלחו ישירות בוואטסאפ',
+        f_name: 'שם מלא', f_name_ph: 'השם שלך', f_phone: 'טלפון', f_phone_ph: '050-0000000', f_interest: 'תחום עניין', f_msg: 'הודעה (אופציונלי)', f_msg_ph: 'משהו שתרצו להוסיף?',
+        opt_buy: 'אני מתעניין/ת לקנות', opt_info: 'רוצה לקבל פרטים נוספים', opt_visit: 'לתאם צפייה בנכס', opt_general: 'פנייה כללית',
+        foot_acc: 'הצהרת נגישות', foot_privacy: 'מדיניות פרטיות',
+        u_sqm: 'מ"ר', u_rooms: 'חדרים', u_floorOf: 'מתוך', u_spots: 'מקומות',
+        ss_sale: 'למכירה', ss_neg: 'במשא ומתן', ss_sold: 'נמכר',
+        notfound_h: 'הנכס לא נמצא', notfound_p: 'ייתכן שהנכס הוסר או שהקישור שגוי.', notfound_a: '← חזרה לכל הנכסים',
+        aria_sound: 'הפעל צליל', aria_call: 'התקשר', aria_lang: 'switch to English', aria_fs: 'הגדל למסך מלא', fs_label: 'צפייה במסך מלא', tap_sound: 'הקישו להפעלת קול', fs_close: 'דלג לדף הנכס', tour_start: 'צפו בסיור בנכס', rotate_hint: 'סובבו את הטלפון לצפייה מלאה', tour_wait: 'הסיור מתחיל…',
+        foot_disclaimer: 'האתר נמצא בהקמה. הנכסים והפרטים המוצגים הם להמחשה בלבד, אינם מהווים מידע עדכני או מחייב, ואין לראות בהם הצעה לרכישה או למכירה.'
+      },
+      en: {
+        dir: 'ltr', langBtn: 'עב',
+        back: '← All properties', cuePhotos: 'Photos',
+        l_rooms: 'Rooms', l_area: 'm²', l_floor: 'Floor', l_balcony: 'Balcony m²', l_parking: 'Parking', l_year: 'Year',
+        h_gallery: 'Photo Gallery', h_desc: 'Description', h_area: 'About the Area', h_specs: 'Property Details',
+        noDesc: 'No description available.',
+        t_price: 'Price', t_city: 'City', t_neighborhood: 'Neighborhood', t_area: 'Area', t_rooms: 'Rooms', t_floor: 'Floor', t_balcony: 'Balcony', t_parking: 'Parking', t_storage: 'Storage', t_elevator: 'Elevator', t_year: 'Year built', t_condition: 'Condition',
+        lead_eyebrow: 'Leave your details', lead_h: 'Interested in this property?', lead_sub: "Fill in your details and we'll get back to you — or message directly on WhatsApp",
+        f_name: 'Full name', f_name_ph: 'Your name', f_phone: 'Phone', f_phone_ph: '050-0000000', f_interest: 'Interest', f_msg: 'Message (optional)', f_msg_ph: 'Anything to add?',
+        opt_buy: "I'm interested in buying", opt_info: 'I want more details', opt_visit: 'Schedule a viewing', opt_general: 'General inquiry',
+        foot_acc: 'Accessibility statement', foot_privacy: 'Privacy Policy',
+        u_sqm: 'm²', u_rooms: 'rooms', u_floorOf: 'of', u_spots: 'spots',
+        ss_sale: 'For Sale', ss_neg: 'Under Offer', ss_sold: 'Sold',
+        notfound_h: 'Property not found', notfound_p: 'The property may have been removed or the link is incorrect.', notfound_a: '← Back to all properties',
+        aria_sound: 'Play sound', aria_call: 'Call', aria_lang: 'מעבר לעברית', aria_fs: 'Fullscreen', fs_label: 'Full screen', tap_sound: 'Tap for sound', fs_close: 'Skip to listing', tour_start: 'Watch the tour', rotate_hint: 'Turn your phone sideways', tour_wait: 'Starting…',
+        foot_disclaimer: 'This site is under construction. All properties and details shown are for illustration only — they are not current or binding information and do not constitute an offer to buy or sell.'
+      }
+    };
+    function t(k) { return (STR[LANG] && STR[LANG][k] != null) ? STR[LANG][k] : STR.he[k]; }
+    function pick(o, base) {
+      if (!o) return '';
+      if (LANG === 'en' && o[base + '_en'] != null && o[base + '_en'] !== '') return o[base + '_en'];
+      return o[base] != null ? o[base] : '';
+    }
+    function ynt(v) {
+      if (LANG !== 'en') return v;
+      if (v === 'כן') return 'Yes';
+      if (v === 'לא') return 'No';
+      return v;
+    }
+    function applyDir() {
+      document.documentElement.lang = LANG;
+      document.documentElement.dir = t('dir');
+    }
+    function toggleLang() {
+      LANG = (LANG === 'he') ? 'en' : 'he';
+      localStorage.setItem('ve_lang', LANG);
+      paint();
+    }
+
+    /* gallery/lightbox state (declared early so wireUp can assign on first paint) */
+    let srcs = [], current = 0;
+
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function fmtPrice(n) {
+      if (n == null || n === '') return '';
+      const num = Number(n);
+      if (isNaN(num)) return esc(n);
+      return num.toLocaleString('en-US') + ' ₪';
+    }
+    function getParam(name) {
+      return new URLSearchParams(location.search).get(name);
+    }
+    function findProperty(id) {
+      const list = DATA.properties || [];
+      if (id) return list.find(p => p.id === id) || null;
+      return list.find(p => p.featured) || list[0] || null;
+    }
+    function waLink(text) {
+      return 'https://wa.me/' + (AGENT.whatsapp || '') + '?text=' + encodeURIComponent(text);
+    }
+    function saleStatusInfo(s) {
+      switch (s) {
+        case 'negotiation': return { label: t('ss_neg'),  cls: 'st-neg' };
+        case 'sold':        return { label: t('ss_sold'), cls: 'st-sold' };
+        case 'sale':
+        default:            return { label: t('ss_sale'), cls: 'st-sale' };
+      }
+    }
+
+    const SND_OFF = '<svg viewBox="0 0 24 24" width="20" height="20"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg>';
+    const SND_ON  = '<svg viewBox="0 0 24 24" width="20" height="20"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.4 6.4a9 9 0 0 1 0 11.3"/></svg>';
+
+    function wants4k() {
+      const c = navigator.connection;   /* Android/Chrome report this; iPhone doesn't (→ 4K) */
+      const slow = c && (c.saveData || /(^|-)2g|3g/.test(c.effectiveType || ''));
+      return !slow;
+    }
+
+    /* ---------- render ---------- */
+    const prop = findProperty(getParam('id'));
+    const app = document.getElementById('app');
+    window.__veEarlyVid = document.getElementById('propVid');
+    if (window.__veEarlyVid && window.__veEarlyVid.parentNode) window.__veEarlyVid.parentNode.removeChild(window.__veEarlyVid);
+
+    function paint() {
+      applyDir();
+      if (!prop) {
+        app.innerHTML = `
+          <div class="notfound">
+            <div class="logo-sm"><span class="v">VIEW</span><span class="e">ESTATE</span></div>
+            <h1>${t('notfound_h')}</h1>
+            <p>${t('notfound_p')}</p>
+            <a href="index.html">${t('notfound_a')}</a>
+          </div>`;
+        scheduleDeferredLoads(null);
+      } else {
+        renderProperty(prop);
+      }
+    }
+    paint();
+
+    function renderProperty(p) {
+      /* meta / SEO */
+      const nm = pick(p, 'name');
+      const metaLine = [
+        p.rooms ? p.rooms + ' ' + t('u_rooms') : '',
+        p.area  ? p.area  + ' ' + t('u_sqm')   : '',
+        p.floor ? t('t_floor') + ' ' + p.floor : '',
+        pick(p, 'city')
+      ].filter(Boolean).join('  ·  ');
+      document.title = nm + ' | ViewEstate';
+      const heroImg = (p.gallery && p.gallery[0]) || p.poster || '';
+      setMeta('ogTitle', nm + ' | ViewEstate');
+      setMeta('ogDesc', metaLine + ' · ' + fmtPrice(p.price));
+      setMeta('ogImg', heroImg);
+      document.querySelector('meta[name="description"]').setAttribute('content', metaLine + ' · ' + fmtPrice(p.price));
+
+      /* specs strip — only show non-empty */
+      const ICONS = {
+        rooms:   '<svg viewBox="0 0 24 24" width="24" height="24"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M2 18h20"/><path d="M12 4v6"/></svg>',
+        area:    '<svg viewBox="0 0 24 24" width="24" height="24"><path d="M3 8V5a2 2 0 0 1 2-2h3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M21 16v3a2 2 0 0 1-2 2h-3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M8 16 16 8"/><path d="M16 13v3h-3"/><path d="M8 11V8h3"/></svg>',
+        floor:   '<svg viewBox="0 0 24 24" width="24" height="24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>',
+        balcony: '<svg viewBox="0 0 24 24" width="24" height="24"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>',
+        parking: '<svg viewBox="0 0 24 24" width="24" height="24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>',
+        year:    '<svg viewBox="0 0 24 24" width="24" height="24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 2v4"/><path d="M16 2v4"/></svg>'
+      };
+      const stripDefs = [
+        { icon: ICONS.rooms,   val: p.rooms,   lbl: t('l_rooms') },
+        { icon: ICONS.area,    val: p.area,    lbl: t('l_area') },
+        { icon: ICONS.floor,   val: p.floor,   lbl: t('l_floor') },
+        { icon: ICONS.balcony, val: p.balcony, lbl: t('l_balcony') },
+        { icon: ICONS.parking, val: p.parking, lbl: t('l_parking') },
+        { icon: ICONS.year,    val: p.year,    lbl: t('l_year') }
+      ].filter(s => s.val !== '' && s.val != null && s.val !== 0);
+      const stripHtml = stripDefs.map(s => `
+        <div class="spec-item">
+          <span class="spec-icon">${s.icon}</span>
+          <span class="spec-val">${esc(s.val)}</span>
+          <span class="spec-lbl">${esc(s.lbl)}</span>
+        </div>`).join('');
+
+      /* gallery */
+      const gallery = (p.gallery && p.gallery.length) ? p.gallery : (p.poster ? [p.poster] : []);
+      const galleryHtml = gallery.map((src, i) => `
+        <button type="button" class="g-item" data-idx="${i}" aria-label="${esc(nm)} — ${i + 1}/${gallery.length}">
+          <img${p.video ? ` data-src="${esc(src)}"` : ` src="${esc(src)}"`} alt="${esc(nm)} — ${i + 1}" loading="lazy" decoding="async" fetchpriority="low">
+          <div class="g-item__overlay" aria-hidden="true"><span class="g-item__zoom">⊕</span></div>
+        </button>`).join('');
+
+      /* description — split on newlines into paragraphs */
+      const descHtml = String(pick(p, 'description') || '').split(/\n+/).filter(Boolean)
+        .map(par => `<p>${esc(par)}</p>`).join('') || `<p>${esc(t('noDesc'))}</p>`;
+
+      /* about-the-area — optional section */
+      const areaRaw = pick(p, 'areaInfo');
+      const areaHtml = areaRaw
+        ? String(areaRaw).split(/\n+/).filter(Boolean).map(par => `<p>${esc(par)}</p>`).join('')
+        : '';
+
+      /* specs table — only non-empty rows */
+      const floorTxt = p.floor ? (p.floorsTotal ? p.floor + ' ' + t('u_floorOf') + ' ' + p.floorsTotal : String(p.floor)) : '';
+      const rows = [
+        [t('t_price'), fmtPrice(p.price)],
+        [t('t_city'), pick(p, 'city')],
+        [t('t_neighborhood'), pick(p, 'neighborhood')],
+        [t('t_area'), p.area ? p.area + ' ' + t('u_sqm') : ''],
+        [t('t_rooms'), p.rooms ? p.rooms + ' ' + t('u_rooms') : ''],
+        [t('t_floor'), floorTxt],
+        [t('t_balcony'), p.balcony ? p.balcony + ' ' + t('u_sqm') : ''],
+        [t('t_parking'), p.parking ? p.parking + ' ' + t('u_spots') : ''],
+        [t('t_storage'), ynt(p.storage)],
+        [t('t_elevator'), ynt(p.elevator)],
+        [t('t_year'), p.year],
+        [t('t_condition'), pick(p, 'condition')]
+      ].filter(r => r[1] !== '' && r[1] != null);
+      const tableHtml = rows.map(r => `
+        <div class="spec-row">
+          <span class="spec-row__key">${esc(r[0])}</span>
+          <span class="spec-row__val">${esc(r[1])}</span>
+        </div>`).join('');
+
+      /* hero media — video if available, else image */
+      const vidSources = (function () {
+        /* mp4 FIRST so iOS Safari always picks a format it can play
+           (an unsupported first <source> can break autoplay on iPhone) */
+        let s = `<source src="${esc(p.video)}" type="video/mp4">`;
+        if (/^videos\/.*\.mp4$/i.test(p.video || '')) {
+          s += `<source src="${esc(p.video.replace(/\.mp4$/i, '.webm'))}" type="video/webm">`;
+          /* 4K for everyone except slow / data-saver connections.
+             Convention: "<name>-4k.mp4" (HEVC — iPhone, Safari, most devices)
+             and "<name>-4k.webm" (VP9 — Chrome/Android/Firefox) next to the
+             1080p mp4; a missing file just falls through to the next source. */
+          if (wants4k() && !matchMedia('(max-width: 900px), (pointer: coarse)').matches) {
+            const t = document.createElement('video');
+            const k4 = [];
+            if (t.canPlayType('video/mp4; codecs="hvc1.1.6.L153.B0, mp4a.40.2"') === 'probably')
+              k4.push(`<source src="${esc(p.video.replace(/\.mp4$/i, '-4k.mp4'))}" type='video/mp4; codecs="hvc1.1.6.L153.B0, mp4a.40.2"'>`);
+            if (t.canPlayType('video/webm; codecs="vp9, opus"'))
+              k4.push(`<source src="${esc(p.video.replace(/\.mp4$/i, '-4k.webm'))}" type="video/webm">`);
+            s = k4.join('') + s;
+          }
+        }
+        return s;
+      })();
+      const heroMedia = p.video
+        ? `<video class="vh__video" id="propVid" autoplay muted playsinline preload="auto" poster="${esc((p.poster === 'videos/sample-tour8-poster.jpg') ? 'https://viewestate.co.il/videos/sample-tour8-poster.jpg' : (p.poster || heroImg))}">${vidSources}</video>`
+        : `<img class="vh__video" src="${esc(p.poster || heroImg)}" alt="${esc(nm)}">`;
+
+      /* whatsapp prefilled */
+      const agentNm = pick(AGENT, 'name') || '';
+      const waText = (LANG === 'en')
+        ? `Hello ${agentNm}, I saw the property "${nm}" on the ViewEstate site and would love to hear more.`
+        : `שלום ${agentNm}, ראיתי את הנכס "${nm}" באתר ViewEstate ואשמח לשמוע פרטים.`;
+      const waHref = waLink(waText);
+
+      app.innerHTML = `
+      <div class="vh">
+        <div class="vh__media">
+          ${heroMedia}
+          <div class="vh__shade"></div>
+          ${p.video ? '<button class="vh__sound" id="soundBtn" onclick="toggleSound()" aria-label="' + esc(t('aria_sound')) + '"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z\"/><line x1=\"22\" x2=\"16\" y1=\"9\" y2=\"15\"/><line x1=\"16\" x2=\"22\" y1=\"9\" y2=\"15\"/></svg></button>' : ''}
+          ${p.video ? '<button class="vh__fs" onclick="goFullscreen()" aria-label="' + esc(t('aria_fs')) + '"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 3H5a2 2 0 0 0-2 2v3\"/><path d="M21 8V5a2 2 0 0 0-2-2h-3\"/><path d="M3 16v3a2 2 0 0 0 2 2h3\"/><path d="M16 21h3a2 2 0 0 0 2-2v-3\"/></svg><span class="fs-open">' + esc(t('fs_label')) + '</span><span class="fs-close">' + esc(t('fs_close')) + '</span></button>' : ''}
+          ${p.video ? '<button class="vh__q" id="qualityBtn" type="button" onclick="toggleQuality()" aria-label="4K">4K</button>' : ''}
+          ${p.video ? '<button class="vh__tapsnd" id="tapSnd" type="button">' + SND_ON + '<span>' + esc(t('tap_sound')) + '</span></button>' : ''}
+        </div>
+        <div class="vh__info">
+          ${(function(){ var ss = saleStatusInfo(p.saleStatus); return `<div class="vh__badge ${ss.cls}">${ss.label}</div>`; })()}
+          <h1 class="vh__title">${esc(nm)}</h1>
+          <p class="vh__meta">${esc(metaLine)}</p>
+          <div class="vh__price">${fmtPrice(p.price)}</div>
+        </div>
+      </div>
+
+      <div class="specs-strip">${stripHtml}</div>
+
+      <main class="page-content">
+        <div class="sec-gallery">
+          <h2>${t('h_gallery')}</h2>
+          <div class="gallery-grid" id="gallery">${galleryHtml}</div>
+        </div>
+
+        <div class="sec-desc">
+          <h2>${t('h_desc')}</h2>
+          ${descHtml}
+        </div>
+        ${areaHtml ? `
+        <div class="sec-desc sec-area">
+          <h2>${t('h_area')}</h2>
+          ${areaHtml}
+        </div>` : ''}
+
+        <div class="sec-specs">
+          <h2>${t('h_specs')}</h2>
+          <div class="specs-tbl">${tableHtml}</div>
+        </div>
+
+        <div class="sec-agent">
+          <img class="agent-photo"${p.video ? ` data-src="${esc(AGENT.photo || '')}"` : ` src="${esc(AGENT.photo || '')}"`} alt="${esc(agentNm)}" loading="lazy" decoding="async" fetchpriority="low">
+          <div>
+            <div class="agent-name">${esc(agentNm)}</div>
+            <div class="agent-role">${esc(pick(AGENT, 'role'))}</div>
+            <div class="agent-brand"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg> ${esc(AGENT.brand || 'ViewEstate')} · ${esc(AGENT.site || '')}</div>
+          </div>
+        </div>
+
+        <div class="sec-lead">
+          <div class="sec-lead__head">
+            <div class="sec-lead__eyebrow">${t('lead_eyebrow')}</div>
+            <h2>${t('lead_h')}</h2>
+            <p class="sec-lead__sub">${t('lead_sub')}</p>
+          </div>
+          <form class="lead-form" id="leadForm">
+            <div class="lead-field">
+              <label for="lf-name">${t('f_name')}</label>
+              <input type="text" id="lf-name" name="name" autocomplete="name" placeholder="${esc(t('f_name_ph'))}" required>
+            </div>
+            <div class="lead-field">
+              <label for="lf-phone">${t('f_phone')}</label>
+              <input type="tel" id="lf-phone" name="tel" autocomplete="tel" placeholder="${esc(t('f_phone_ph'))}" required>
+            </div>
+            <div class="lead-field">
+              <label for="lf-interest">${t('f_interest')}</label>
+              <select id="lf-interest">
+                <option>${t('opt_buy')}</option>
+                <option>${t('opt_info')}</option>
+                <option>${t('opt_visit')}</option>
+                <option>${t('opt_general')}</option>
+              </select>
+            </div>
+            <div class="lead-field">
+              <label for="lf-msg">${t('f_msg')}</label>
+              <textarea id="lf-msg" placeholder="${esc(t('f_msg_ph'))}"></textarea>
+            </div>
+            <button type="submit" class="lead-submit">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.944-1.418A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+              ${LANG === 'en' ? 'Send to ' + esc(agentNm) + ' on WhatsApp' : 'שלח/י ל' + esc(agentNm) + ' בוואטסאפ'}
+            </button>
+            <p class="lead-note">${LANG === 'en' ? "Your details go directly to " + esc(agentNm) + "'s WhatsApp" : 'הפרטים נשלחים ישירות לוואטסאפ של ' + esc(agentNm)}</p>
+          </form>
+        </div>
+
+        <footer class="prop-footer">
+          <div class="prop-footer__links">
+            <a href="index.html">${t('back')}</a>
+            <a href="accessibility.html">${t('foot_acc')}</a>
+            <a href="privacy.html">${t('foot_privacy')}</a>
+          </div>
+          <p class="prop-footer__disclaimer">${t('foot_disclaimer')}</p>
+        </footer>
+      </main>
+
+      <div class="cta-bar">
+        <a href="${waHref}" class="cta-wa" target="_blank" rel="noopener">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.944-1.418A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+          ${LANG === 'en' ? 'Message ' + esc(agentNm) : 'שלח הודעה ל' + esc(agentNm)}
+        </a>
+        <a href="tel:+${esc(AGENT.whatsapp || '')}" class="cta-call" aria-label="${esc(t('aria_call'))}"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg></a>
+      </div>`;
+
+      var earlyVid = window.__veEarlyVid;
+      if (earlyVid && p.video) {
+        var freshVid = document.getElementById('propVid');
+        if (freshVid && freshVid !== earlyVid) freshVid.replaceWith(earlyVid);
+      }
+      wireUp(p);
+    }
+
+    function setMeta(id, content) {
+      const el = document.getElementById(id);
+      if (el) el.setAttribute('content', content);
+    }
+
+    /* ---------- interactions ---------- */
+    function syncSoundBtn() {
+      const vid = document.getElementById('propVid');
+      const btn = document.getElementById('soundBtn');
+      const tap = document.getElementById('tapSnd');
+      if (!vid) return;
+      if (btn) {
+        btn.innerHTML = vid.muted ? SND_OFF : SND_ON;
+        btn.setAttribute('aria-pressed', vid.muted ? 'false' : 'true');
+        btn.setAttribute('aria-label', vid.muted ? t('aria_sound') : (LANG === 'en' ? 'Mute sound' : 'השתק צליל'));
+      }
+      if (!vid.muted) {
+        if (btn) btn.classList.remove('need-tap');
+        if (tap) tap.classList.remove('show');
+      }
+    }
+    function toggleSound() {
+      const vid = document.getElementById('propVid');
+      if (!vid) return;
+      vid.muted = !vid.muted;
+      if (!vid.muted) vid.play().catch(() => {});
+      syncSoundBtn();
+    }
+
+    /* Full screen = "theater": the player covers the whole screen and, when the
+       phone is held upright, is rotated 90° (CSS) so the video runs along the
+       long edge. On Android we also enter real fullscreen and lock landscape;
+       iPhone has no orientation lock, so the CSS rotation does the job there. */
+    function goFullscreen(auto) {
+      const vid = document.getElementById('propVid');
+      const box = vid && vid.closest('.vh__media');
+      if (!box) return;
+      if (box.classList.contains('is-theater')) { exitTheater(); return; }
+      box.classList.add('is-theater');
+      document.documentElement.classList.add('vh-theater');
+      if (auto === true) { box.classList.add('is-waiting'); return; }   /* on load: show the start screen, wait for a tap */
+      vid.muted = false;
+      vid.removeAttribute('muted');
+      playTour(vid);
+      enterRealFullscreen(box);
+    }
+    /* a tap is a user gesture: now the browser lets us play WITH sound and go truly full screen */
+    function playTour(vid) {
+      vid.muted = false; vid.removeAttribute('muted');
+      const pr = vid.play();
+      if (pr && pr.catch) pr.catch(() => {   /* rare: still refused — play muted, offer "tap for sound" */
+        vid.muted = true; vid.play().catch(() => {});
+        document.getElementById('tapSnd')?.classList.add('show');
+        syncSoundBtn();
+      });
+      syncSoundBtn();
+    }
+    /* After the tap, give the visitor ~2s to turn the phone before the tour
+       starts, so nothing is missed. The tap itself "unlocks" sound (play+pause
+       inside the gesture — required on iPhone), then we start for real. */
+    var startTimer = 0;
+    function startTour() {
+      const vid = document.getElementById('propVid');
+      const box = vid && vid.closest('.vh__media');
+      if (!box || box.classList.contains('is-starting')) return;
+      box.classList.add('is-starting');
+      enterRealFullscreen(box);
+      vid.muted = false; vid.removeAttribute('muted');
+      const pr = vid.play();
+      vid.pause();
+      if (pr && pr.catch) pr.catch(() => {});
+      clearTimeout(startTimer);
+      startTimer = setTimeout(() => {
+        box.classList.remove('is-waiting', 'is-starting');
+        try { vid.currentTime = 0; } catch (e) {}
+        playTour(vid);
+      }, 2000);
+    }
+    function enterRealFullscreen(box) {
+      const req = box.requestFullscreen || box.webkitRequestFullscreen;
+      if (!req) return;
+      try {
+        const pr = req.call(box, { navigationUI: 'hide' });
+        const lock = () => { try { const o = screen.orientation; if (o && o.lock) o.lock('landscape').catch(() => {}); } catch (e) {} };
+        if (pr && pr.then) pr.then(lock).catch(() => {}); else lock();
+      } catch (e) {}
+    }
+    var rotTimer = 0;
+    function showRotateHint(thenHide) {
+      const h = document.getElementById('rotHint');
+      if (!h) return;
+      h.classList.add('on');
+      clearTimeout(rotTimer);
+      if (thenHide) rotTimer = setTimeout(() => h.classList.remove('on'), 3000);
+    }
+    function hideRotateHint() { clearTimeout(rotTimer); document.getElementById('rotHint')?.classList.remove('on'); }
+    /* phones with rotation lock on don't rotate the page, so also watch the
+       device's tilt (works on Android without asking; iPhone doesn't report it) */
+    window.addEventListener('deviceorientation', e => {
+      if (e.gamma != null && Math.abs(e.gamma) > 55 && Math.abs(e.beta || 0) < 45) hideRotateHint();
+    });
+    window.addEventListener('orientationchange', hideRotateHint);
+    var tourDone = false;   /* the opening full-screen tour has finished or was skipped */
+    function exitTheater() {
+      const box = document.querySelector('.vh__media.is-theater');
+      if (box) {
+        box.classList.remove('is-theater', 'is-waiting', 'is-starting');
+        clearTimeout(startTimer);
+        tourDone = true;
+        document.getElementById('tapSnd')?.classList.remove('show');
+        const vid = document.getElementById('propVid');   /* tour is over — stop on the property page */
+        if (vid) { vid.pause(); try { vid.currentTime = 0; } catch (e) {} }
+        /* skip past the video: land on the title + price, with the photos right below */
+        setTimeout(() => {
+          const g = document.querySelector('.vh__info');
+          if (g) window.scrollTo({ top: g.getBoundingClientRect().top + window.scrollY, behavior: 'smooth' });
+        }, 350);
+      }
+      document.documentElement.classList.remove('vh-theater');
+      document.getElementById('rotHint')?.classList.remove('on');
+      try { screen.orientation && screen.orientation.unlock && screen.orientation.unlock(); } catch (e) {}
+      if (document.fullscreenElement || document.webkitFullscreenElement) {
+        (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      }
+    }
+    ['fullscreenchange', 'webkitfullscreenchange'].forEach(n => document.addEventListener(n, () => {
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) exitTheater();   /* Android back / system exit */
+    }));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') exitTheater(); });
+
+    /* Opening screen on phones held upright: black, a phone turning sideways,
+       then it fades away to the start screen (poster + "watch the tour" tap).
+       Leaves early if the phone is turned or the screen is tapped. */
+    function showRotIntro() {
+      const el = document.getElementById('rotIntro');
+      if (!el || !matchMedia('(orientation: portrait)').matches) return;
+      el.classList.add('on');
+      let done = false;
+      const close = () => {
+        if (done) return; done = true;
+        el.classList.add('out');
+        setTimeout(() => el.classList.remove('on', 'out'), 650);
+      };
+      setTimeout(close, 3000);
+      el.addEventListener('click', close);
+      window.addEventListener('orientationchange', () => setTimeout(close, 400), { once: true });
+      matchMedia('(orientation: landscape)').addEventListener?.('change', e => { if (e.matches) setTimeout(close, 400); });
+    }
+
+
+    function releaseDeferredImages() {
+      document.querySelectorAll('img[data-src]').forEach(function (img) {
+        if (!img.getAttribute('src')) img.setAttribute('src', img.getAttribute('data-src'));
+      });
+    }
+    function loadDeferredScripts() {
+      if (window.__veDeferredScripts) return;
+      window.__veDeferredScripts = true;
+      var files = ['chat-agent.js?v=1', 'chat-widget.js?v=1', 'tracking.js?v=1'];
+      (function next(i) {
+        if (i >= files.length) return;
+        var s = document.createElement('script');
+        s.src = files[i];
+        s.onload = function () {
+          if (files[i].indexOf('tracking.js') === 0 && document.readyState !== 'loading') {
+            document.dispatchEvent(new Event('DOMContentLoaded'));
+          }
+          next(i + 1);
+        };
+        s.onerror = function () { next(i + 1); };
+        document.body.appendChild(s);
+      })(0);
+    }
+    function scheduleDeferredLoads(vid) {
+      var done = false;
+      var finish = function () {
+        if (done) return;
+        done = true;
+        releaseDeferredImages();
+        loadDeferredScripts();
+      };
+      if (vid) vid.addEventListener('playing', finish, { once: true });
+      setTimeout(finish, 2800);
+      if (!vid) finish();
+    }
+
+
+    function isMobileQuality() {
+      return matchMedia('(max-width: 900px), (pointer: coarse)').matches;
+    }
+    function qualityBase(vid) {
+      var src = (vid && (vid.currentSrc || vid.getAttribute('src'))) || '';
+      var m = src.match(/videos\/([^/?#]+?)(?:-phone|-4k)?\.(?:mp4|webm)/i);
+      return m ? m[1] : 'sample-tour8';
+    }
+    function currentQuality(vid) {
+      var src = (vid && (vid.currentSrc || vid.src || '')) || '';
+      if (/-phone\.mp4/i.test(src)) return 'phone';
+      if (/-4k\.(mp4|webm)/i.test(src)) return '4k';
+      return 'hd';
+    }
+    function highQualityUrl(base) {
+      var probe = document.createElement('video');
+      if (probe.canPlayType('video/mp4; codecs="hvc1.1.6.L153.B0, mp4a.40.2"') === 'probably') return 'videos/' + base + '-4k.mp4';
+      if (probe.canPlayType('video/webm; codecs="vp9, opus"')) return 'videos/' + base + '-4k.webm';
+      return 'videos/' + base + '.mp4';
+    }
+    function syncQualityBtn(vid) {
+      var btn = document.getElementById('qualityBtn');
+      if (!btn || !vid) return;
+      var q = currentQuality(vid);
+      var mobile = isMobileQuality();
+      btn.classList.toggle('is-on', q === '4k');
+      if (q === '4k') {
+        btn.textContent = '4K';
+        btn.setAttribute('aria-label', mobile ? '4K, tap for fast quality' : '4K, tap for HD');
+      } else if (mobile) {
+        btn.textContent = '4K';
+        btn.setAttribute('aria-label', 'Switch to 4K');
+      } else {
+        btn.textContent = 'HD';
+        btn.setAttribute('aria-label', 'HD, tap for 4K');
+      }
+    }
+    function swapQuality(vid, url, btn) {
+      var time = vid.currentTime || 0;
+      var muted = vid.muted;
+      var paused = vid.paused;
+      if (btn) { btn.classList.add('is-loading'); btn.textContent = '4K…'; }
+      vid.querySelectorAll('source').forEach(function (s) { s.remove(); });
+      var done = false;
+      var finish = function () {
+        if (done) return;
+        done = true;
+        try { if (Math.abs((vid.currentTime || 0) - time) > 0.35) vid.currentTime = time; } catch (e) {}
+        vid.muted = muted;
+        if (!paused) {
+          var pr = vid.play();
+          if (pr && pr.catch) pr.catch(function () {});
+        }
+        if (btn) btn.classList.remove('is-loading');
+        syncQualityBtn(vid);
+      };
+      vid.addEventListener('loadedmetadata', function () {
+        try { vid.currentTime = time; } catch (e) {}
+        vid.muted = muted;
+      }, { once: true });
+      vid.addEventListener('canplay', finish, { once: true });
+      vid.addEventListener('error', function () {
+        if (btn) btn.classList.remove('is-loading');
+        syncQualityBtn(vid);
+      }, { once: true });
+      vid.src = url;
+      vid.load();
+      setTimeout(finish, 8000);
+    }
+    function toggleQuality() {
+      var vid = document.getElementById('propVid');
+      var btn = document.getElementById('qualityBtn');
+      if (!vid || (btn && btn.classList.contains('is-loading'))) return;
+      var base = qualityBase(vid);
+      var q = currentQuality(vid);
+      var mobile = isMobileQuality();
+      var next;
+      if (mobile) next = (q === '4k') ? ('https://viewestate.co.il/videos/' + base + '.mp4') : highQualityUrl(base);
+      else next = (q === '4k') ? ('videos/' + base + '.mp4') : highQualityUrl(base);
+      swapQuality(vid, next, btn);
+    }
+
+    function wireUp(p) {
+      /* The page opens on a full-screen start screen (poster + "watch the tour").
+         Browsers never allow sound before the visitor taps, so the tap starts the
+         video with sound and real fullscreen; when it ends we drop to the listing. */
+      const vid = document.getElementById('propVid');
+      if (vid) {
+        vid.playsInline = true;
+        vid.muted = true;
+        vid.defaultMuted = true;
+        vid.preload = 'auto';
+        vid.setAttribute('muted', '');
+        vid.setAttribute('playsinline', '');
+        vid.setAttribute('preload', 'auto');
+        const playAttempt = vid.play();
+        if (playAttempt && playAttempt.catch) playAttempt.catch(() => {});
+        vid.addEventListener('click', () => { if (vid.closest('.is-waiting')) startTour(); });
+        vid.addEventListener('ended', exitTheater);
+        vid.addEventListener('playing', () => { if (!vid.closest('.is-starting')) hideRotateHint(); });
+        document.getElementById('tapSnd')?.addEventListener('click', () => {
+          vid.muted = false; vid.play().catch(() => {});
+          document.getElementById('tapSnd').classList.remove('show');
+          syncSoundBtn();
+        });
+        syncSoundBtn();
+        if (!vid.__veVolumeSync) {
+          vid.__veVolumeSync = true;
+          vid.addEventListener('volumechange', syncSoundBtn);
+        }
+        syncQualityBtn(vid);
+      }
+      scheduleDeferredLoads(vid);
+
+      /* hide scroll cue on first scroll */
+      const cue = document.querySelector('.vh__cue');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 40 && cue) { cue.style.opacity = '0'; cue.style.transition = 'opacity 0.6s ease'; }
+      }, { passive: true, once: true });
+
+      /* lightbox */
+      const items = document.querySelectorAll('.g-item');
+      srcs = [...items].map(i => { const img = i.querySelector('img'); return img.getAttribute('src') || img.getAttribute('data-src') || ''; });
+      items.forEach(item => item.addEventListener('click', () => openLB(parseInt(item.dataset.idx))));
+
+      /* lead form → whatsapp */
+      const form = document.getElementById('leadForm');
+      if (form) {
+        form.addEventListener('submit', e => {
+          e.preventDefault();
+          const name = document.getElementById('lf-name').value.trim();
+          const phone = document.getElementById('lf-phone').value.trim();
+          const interest = document.getElementById('lf-interest').value;
+          const msg = document.getElementById('lf-msg').value.trim();
+          const agentNm = pick(AGENT, 'name') || '';
+          const pNm = pick(p, 'name');
+          const lines = (LANG === 'en')
+            ? [
+                `Hello ${agentNm}, inquiry via the ViewEstate site:`,
+                ``,
+                `*Property:* ${pNm}`,
+                `*Name:* ${name}`,
+                `*Phone:* ${phone}`,
+                `*Interest:* ${interest}`,
+                msg ? `*Message:* ${msg}` : ''
+              ]
+            : [
+                `שלום ${agentNm}, פנייה דרך אתר ViewEstate:`,
+                ``,
+                `*נכס:* ${pNm}`,
+                `*שם:* ${name}`,
+                `*טלפון:* ${phone}`,
+                `*עניין:* ${interest}`,
+                msg ? `*הודעה:* ${msg}` : ''
+              ];
+          window.open(waLink(lines.join('\n')), '_blank');
+        });
+      }
+    }
+
+    function openLB(idx) {
+      current = idx;
+      const img = document.getElementById('lbImg');
+      const setWide = () => document.getElementById('lightbox').classList.toggle('is-wide', img.naturalWidth > img.naturalHeight);
+      img.onload = setWide;
+      img.src = srcs[idx];
+      if (img.complete && img.naturalWidth) setWide();
+      document.getElementById('lbCounter').textContent = `${idx + 1} / ${srcs.length}`;
+      const box = document.getElementById('lightbox');
+      const wasOpen = box.classList.contains('open');
+      box.classList.add('open');
+      document.documentElement.classList.add('lb-open');
+      /* real fullscreen where the browser allows it (Android/desktop; iPhone keeps the overlay) */
+      if (!wasOpen && !document.fullscreenElement) {
+        const req = box.requestFullscreen || box.webkitRequestFullscreen;
+        if (req) {
+          try {
+            const pr = req.call(box, { navigationUI: 'hide' });
+            /* Android: in real fullscreen, lock to landscape for wide photos */
+            const lock = () => { try { if (box.classList.contains('is-wide') && screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {}); } catch (e) {} };
+            if (pr && pr.then) pr.then(lock).catch(() => {});
+          } catch (e) {}
+        }
+      }
+    }
+    function closeLB() {
+      document.getElementById('lightbox').classList.remove('open', 'is-wide');
+      document.documentElement.classList.remove('lb-open');
+      try { screen.orientation && screen.orientation.unlock && screen.orientation.unlock(); } catch (e) {}
+      if (document.fullscreenElement === document.getElementById('lightbox') || document.webkitFullscreenElement === document.getElementById('lightbox')) {
+        (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      }
+    }
+    /* leaving fullscreen with the system back button / Esc also closes the photo */
+    ['fullscreenchange', 'webkitfullscreenchange'].forEach(n => document.addEventListener(n, () => {
+      if (!document.fullscreenElement && !document.webkitFullscreenElement && document.getElementById('lightbox').classList.contains('open')) closeLB();
+    }));
+    function shiftLB(dir) {
+      if (!srcs.length) return;
+      current = (current + dir + srcs.length) % srcs.length;
+      openLB(current);
+    }
+
+    document.getElementById('lightbox').addEventListener('click', function (e) { if (e.target === this) closeLB(); });
+    document.getElementById('lbImg').addEventListener('click', e => e.stopPropagation());
+    document.addEventListener('keydown', e => {
+      if (!document.getElementById('lightbox').classList.contains('open')) return;
+      if (e.key === 'Escape') closeLB();
+      if (e.key === 'ArrowRight') shiftLB(-1);
+      if (e.key === 'ArrowLeft')  shiftLB(1);
+    });
+
+    /* touch swipe for lightbox */
+    let lbTouchX = null;
+    const lb = document.getElementById('lightbox');
+    /* when the viewer is turned sideways, a swipe along the photo is a vertical finger move */
+    const lbTurned = () => lb.classList.contains('is-wide') && matchMedia('(orientation: portrait)').matches;
+    lb.addEventListener('touchstart', e => { lbTouchX = lbTurned() ? e.touches[0].clientY : e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', e => {
+      if (lbTouchX === null) return;
+      const diff = lbTouchX - (lbTurned() ? e.changedTouches[0].clientY : e.changedTouches[0].clientX);
+      if (Math.abs(diff) > 40) shiftLB(diff > 0 ? 1 : -1);
+      lbTouchX = null;
+    }, { passive: true });
+  </script>
+  <script src="accessibility.js?v=2" defer></script>
+<script src="theme-light.js?v=4"></script><!-- theme-light -->
+</body>
+</html>
