@@ -80,32 +80,74 @@
   <div id="recent"></div>
 </div>
 <script>
+/* Optional live endpoint. Leave the YOUR_SUBDOMAIN placeholder to stay in local mode.
+   window.VE_ANALYTICS_ENDPOINT = "https://viewestate-analytics.YOUR_SUBDOMAIN.workers.dev";
+   Overrides: ?endpoint=https://... or localStorage "ve_analytics_endpoint". */
 (function(){
-  var KEY="ve_events", EP=window.VE_ANALYTICS_ENDPOINT||"";
-  function loadLocal(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return[]}}
+  var KEY="ve_events";
+  function usable(ep){
+    ep = (ep || "").trim();
+    if (!ep || ep.indexOf("YOUR_SUBDOMAIN") !== -1) return "";
+    return ep.replace(/\/+$/, "");
+  }
+  function resolveEndpoint(){
+    var q = "";
+    try { q = new URLSearchParams(location.search).get("endpoint") || ""; } catch (e) {}
+    var stored = "";
+    try { stored = localStorage.getItem("ve_analytics_endpoint") || ""; } catch (e) {}
+    return usable(q) || usable(window.VE_ANALYTICS_ENDPOINT) || usable(stored);
+  }
+  var EP = resolveEndpoint();
+  function loadLocal(){try{var v=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(v)?v:[]}catch(e){return[]}}
+  function propOf(e){
+    return (e && (e.property_id || (e.data && e.data.prop))) || "כללי";
+  }
+  function timeOf(e){
+    return (e && (e.timestamp || e.t)) || "";
+  }
+  function dedupe(events){
+    var seen = {};
+    var out = [];
+    events.forEach(function(e){
+      if (!e || typeof e !== "object") return;
+      var key = [e.anon || "", e.event || "", timeOf(e), propOf(e), e.channel || ""].join("|");
+      if (seen[key]) return;
+      seen[key] = 1;
+      out.push(e);
+    });
+    return out;
+  }
   function agg(events){
-    var s={pageview:0,qr_scan:0,video_play:0,form_open:0,lead:0,gallery_open:0,cta_click:0);
-    var byProp={}, byDevice={mobile:0,desktop:0}, leadsByProp={}, viewsByProp={}
+    var s={pageview:0,qr_scan:0,video_play:0,form_open:0,lead:0,gallery_open:0,cta_click:0};
+    var byProp={}, byDevice={mobile:0,desktop:0}, leadsByProp={}, viewsByProp={};
     events.forEach(function(e){
       s[e.event]=(s[e.event]||0)+1;
       byDevice[e.device]=(byDevice[e.device]||0)+1;
-      var pid=(e.data&&e.data.prop)||"כללי";
+      var pid=propOf(e);
       if(e.event==="pageview"){viewsByProp[pid]=(viewsByProp[pid]||0)+1}
       if(e.event==="lead"){leadsByProp[pid]=(leadsByProp[pid]||0)+1}
       if(["pageview","qr_scan","video_play","form_open","lead"].indexOf(e.event)>=0){
-        if(!byProp[pid])byProp[pid]=Object.assign({pageview:0,qr_scan:0,video_play:0,form_open:0,lead:0},e);
+        if(!byProp[pid])byProp[pid]={pageview:0,qr_scan:0,video_play:0,form_open:0,lead:0};
         byProp[pid][e.event]=(byProp[pid][e.event]||0)+1;
       }
     });
-    var uniq=new Set(events.map(function(e){return e.anon})).size;
+    var uniq=new Set(events.map(function(e){return e.anon}).filter(Boolean)).size;
     return{s:s,byProp:byProp,byDevice:byDevice,uniq:uniq,leadsByProp:leadsByProp,viewsByProp:viewsByProp,total:events.length}
   }
   function pct(a,b){return b?Math.round(a/b*100):0}
-  function render(events){
+  function esc(v){
+    return String(v == null ? "" : v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  function render(events, mode){
     var a=agg(events);
-    document.getElementById("modeBanner").innerHTML = EP
-      ? "<strong>מצב מקוון:</strong> האירועים נשלחים לשרת. הנתונים כאן הם מן הדפדפן המקומי בלבד — ללוח בקרה מלא חבר endpoint."
-      : "<strong>מצב מקומי:</strong> אין endpoint מוגדר. האירועים נשמרים רק בדפדפן הזה — מתאים לבדיקה, לא לייצור. להפעלה אמיתית צריך שירות אנליטיקה קל (למשל Cloudflare Worker בחינם).";
+    var banner = document.getElementById("modeBanner");
+    if (mode === "live") {
+      banner.innerHTML = "<strong>מצב מקוון:</strong> הנתונים נטענים משרת Cloudflare Worker ומשולבים עם האירועים השמורים בדפדפן.";
+    } else if (mode === "fallback") {
+      banner.innerHTML = "<strong>מצב מקומי:</strong> לא ניתן לטעון את שרת האנליטיקה. מוצגים האירועים השמורים בדפדפן הזה בלבד.";
+    } else {
+      banner.innerHTML = "<strong>מצב מקומי:</strong> אין endpoint מוגדר. האירועים נשמרים רק בדפדפן הזה — מתאים לבדיקה, לא לייצור. להפעלה אמיתית צריך שירות אנליטיקה קל (למשל Cloudflare Worker בחינם).";
+    }
     var cards=[
       ["כניסות לדפים",a.s.pageview,"סה\"כ צפיות בכל הדפים"],
       ["מבקרים ייחודיים",a.uniq,"לפי מזהה אנונימי"],
@@ -122,7 +164,7 @@
     var rows=Object.keys(a.byProp).map(function(pid){
       var p=a.byProp[pid];
       var c=pct(p.lead,p.pageview);
-      return "<tr><td>"+pid+"</td><td>"+p.pageview+"</td><td>"+p.qr_scan+"</td><td>"+p.video_play+"</td><td>"+p.form_open+"</td><td>"+p.lead+"</td><td class=\"pct "+(c>=5?"green":"")+"\">"+c+"%</td></tr>";
+      return "<tr><td>"+esc(pid)+"</td><td>"+p.pageview+"</td><td>"+p.qr_scan+"</td><td>"+p.video_play+"</td><td>"+p.form_open+"</td><td>"+p.lead+"</td><td class=\"pct "+(c>=5?"green":"")+"\">"+c+"%</td></tr>";
     }).join("");
     document.getElementById("propTable").innerHTML = rows
       ? "<table><tr><th>נכס</th><th>כניסות</th><th>QR</th><th>וידאו</th><th>טופס</th><th>לידים</th><th>המרה</th></tr>"+rows+"</table>"
@@ -133,13 +175,33 @@
     var recent=events.slice(-15).reverse();
     document.getElementById("recent").innerHTML = recent.length
       ? "<table><tr><th>זמן</th><th>אירוע</th><th>נכס</th><th>מכשיר</th></tr>"+recent.map(function(e){
-          var d=new Date(e.t);var t=d.toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"})+" "+d.toLocaleDateString("he-IL");
-          return "<tr><td>"+t+"</td><td>"+e.event+"</td><td>"+((e.data&&e.data.prop)||"—")+"</td><td>"+e.device+"</td></tr>";
+          var d=new Date(timeOf(e));
+          var t=isNaN(d.getTime()) ? "—" : d.toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"})+" "+d.toLocaleDateString("he-IL");
+          return "<tr><td>"+t+"</td><td>"+esc(e.event)+"</td><td>"+esc(propOf(e)==="כללי" ? "—" : propOf(e))+"</td><td>"+esc(e.device || "—")+"</td></tr>";
         }).join("")+"</table>"
       : "<div class=\"empty\">אין אירועים עדיין — סרוק QR או פתח דף נכס</div>";
   }
-  render(loadLocal());
-  setInterval(function(){render(loadLocal())},5000);
+  function eventsUrl(ep){
+    return /\/events$/.test(ep) ? ep : ep + "/events";
+  }
+  function refresh(){
+    var local = loadLocal();
+    if (!EP) {
+      render(local, "local");
+      return;
+    }
+    fetch(eventsUrl(EP), { method: "GET" }).then(function(res){
+      if (!res.ok) throw new Error("bad status");
+      return res.json();
+    }).then(function(payload){
+      var remote = Array.isArray(payload) ? payload : (payload && Array.isArray(payload.events) ? payload.events : []);
+      render(dedupe(remote.concat(local)), "live");
+    }).catch(function(){
+      render(local, "fallback");
+    });
+  }
+  refresh();
+  setInterval(refresh, 5000);
 })();
 </script>
 </body>

@@ -1144,6 +1144,10 @@
 
   <script src="data.js?v=15"></script>
   <script>
+    /* Analytics endpoint placeholder. Replace YOUR_SUBDOMAIN with the real workers.dev subdomain.
+       tracking.js ignores this URL while it still contains YOUR_SUBDOMAIN. */
+    window.VE_ANALYTICS_ENDPOINT = "https://viewestate-analytics.YOUR_SUBDOMAIN.workers.dev";
+
     /* ---------- helpers ---------- */
     const DATA = window.VIEWESTATE_DATA || { agent: {}, properties: [] };
     const AGENT = DATA.agent || {};
