@@ -196,6 +196,26 @@
       fill: none; display: block;
     }
 
+    /* ── 4K / HD quality toggle, bottom-left so it stays clear of .vh__fs ── */
+    .vh__q {
+      position: absolute;
+      bottom: 14px; left: 14px;
+      z-index: 10;
+      height: 46px; min-width: 58px; padding: 0 16px;
+      border-radius: 23px;
+      font: 600 14px/1 inherit; font-family: inherit; letter-spacing: .3px; white-space: nowrap;
+      background: rgba(20,10,4,0.38);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(248,244,238,0.18);
+      color: rgba(248,244,238,0.85);
+      display: flex; align-items: center; justify-content: center;
+      transition: border-color 0.3s, opacity 0.2s;
+    }
+    .vh__q:hover { border-color: var(--gold-light); }
+    .vh__q.is-on { border-color: var(--gold-light); color: #F8F4EE; }
+    .vh__q.is-loading { opacity: 0.65; }
+
     /* ── Bottom info ── */
     .vh__info {
       position: relative;
@@ -919,7 +939,13 @@
       v.setAttribute('muted', '');
       v.setAttribute('playsinline', '');
       v.setAttribute('preload', 'auto');
-      v.src = mobile ? 'https://viewestate.co.il/videos/sample-tour8-phone.mp4' : 'videos/sample-tour8.mp4';
+      var desktopSrc = 'videos/sample-tour8.mp4';
+      if (!mobile) {
+        var probe = document.createElement('video');
+        if (probe.canPlayType('video/mp4; codecs="hvc1.1.6.L153.B0, mp4a.40.2"') === 'probably') desktopSrc = 'videos/sample-tour8-4k.mp4';
+        else if (probe.canPlayType('video/webm; codecs="vp9, opus"')) desktopSrc = 'videos/sample-tour8-4k.webm';
+      }
+      v.src = mobile ? 'https://viewestate.co.il/videos/sample-tour8-phone.mp4' : desktopSrc;
       var media = document.createElement('div');
       media.className = 'vh__media';
       var hero = document.createElement('div');
@@ -1211,6 +1237,7 @@
           </div>
           ${p.video ? '<button class="vh__sound" id="soundBtn" onclick="toggleSound()" aria-label="' + esc(t('aria_sound')) + '"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z\"/><line x1=\"22\" x2=\"16\" y1=\"9\" y2=\"15\"/><line x1=\"16\" x2=\"22\" y1=\"9\" y2=\"15\"/></svg></button>' : ''}
           ${p.video ? '<button class="vh__fs" onclick="goFullscreen()" aria-label="' + esc(t('aria_fs')) + '"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 3H5a2 2 0 0 0-2 2v3\"/><path d="M21 8V5a2 2 0 0 0-2-2h-3\"/><path d="M3 16v3a2 2 0 0 0 2 2h3\"/><path d="M16 21h3a2 2 0 0 0 2-2v-3\"/></svg><span class="fs-open">' + esc(t('fs_label')) + '</span><span class="fs-close">' + esc(t('fs_close')) + '</span></button>' : ''}
+          ${p.video ? '<button class="vh__q" id="qualityBtn" type="button" onclick="toggleQuality()" aria-label="4K">4K</button>' : ''}
           ${p.video ? '<button class="vh__tapsnd" id="tapSnd" type="button">' + SND_ON + '<span>' + esc(t('tap_sound')) + '</span></button>' : ''}
         </div>
         <div class="vh__info">
@@ -1495,6 +1522,89 @@
       if (!vid) finish();
     }
 
+
+    function isMobileQuality() {
+      return matchMedia('(max-width: 900px), (pointer: coarse)').matches;
+    }
+    function qualityBase(vid) {
+      var src = (vid && (vid.currentSrc || vid.getAttribute('src'))) || '';
+      var m = src.match(/videos\/([^/?#]+?)(?:-phone|-4k)?\.(?:mp4|webm)/i);
+      return m ? m[1] : 'sample-tour8';
+    }
+    function currentQuality(vid) {
+      var src = (vid && (vid.currentSrc || vid.src || '')) || '';
+      if (/-phone\.mp4/i.test(src)) return 'phone';
+      if (/-4k\.(mp4|webm)/i.test(src)) return '4k';
+      return 'hd';
+    }
+    function highQualityUrl(base) {
+      var probe = document.createElement('video');
+      if (probe.canPlayType('video/mp4; codecs="hvc1.1.6.L153.B0, mp4a.40.2"') === 'probably') return 'videos/' + base + '-4k.mp4';
+      if (probe.canPlayType('video/webm; codecs="vp9, opus"')) return 'videos/' + base + '-4k.webm';
+      return 'videos/' + base + '.mp4';
+    }
+    function syncQualityBtn(vid) {
+      var btn = document.getElementById('qualityBtn');
+      if (!btn || !vid) return;
+      var q = currentQuality(vid);
+      var mobile = isMobileQuality();
+      btn.classList.toggle('is-on', q === '4k');
+      if (q === '4k') {
+        btn.textContent = '4K';
+        btn.setAttribute('aria-label', mobile ? '4K, tap for fast quality' : '4K, tap for HD');
+      } else if (mobile) {
+        btn.textContent = '4K';
+        btn.setAttribute('aria-label', 'Switch to 4K');
+      } else {
+        btn.textContent = 'HD';
+        btn.setAttribute('aria-label', 'HD, tap for 4K');
+      }
+    }
+    function swapQuality(vid, url, btn) {
+      var time = vid.currentTime || 0;
+      var muted = vid.muted;
+      var paused = vid.paused;
+      if (btn) { btn.classList.add('is-loading'); btn.textContent = '4K…'; }
+      vid.querySelectorAll('source').forEach(function (s) { s.remove(); });
+      var done = false;
+      var finish = function () {
+        if (done) return;
+        done = true;
+        try { if (Math.abs((vid.currentTime || 0) - time) > 0.35) vid.currentTime = time; } catch (e) {}
+        vid.muted = muted;
+        if (!paused) {
+          var pr = vid.play();
+          if (pr && pr.catch) pr.catch(function () {});
+        }
+        if (btn) btn.classList.remove('is-loading');
+        syncQualityBtn(vid);
+      };
+      vid.addEventListener('loadedmetadata', function () {
+        try { vid.currentTime = time; } catch (e) {}
+        vid.muted = muted;
+      }, { once: true });
+      vid.addEventListener('canplay', finish, { once: true });
+      vid.addEventListener('error', function () {
+        if (btn) btn.classList.remove('is-loading');
+        syncQualityBtn(vid);
+      }, { once: true });
+      vid.src = url;
+      vid.load();
+      setTimeout(finish, 8000);
+    }
+    function toggleQuality() {
+      var vid = document.getElementById('propVid');
+      var btn = document.getElementById('qualityBtn');
+      if (!vid || (btn && btn.classList.contains('is-loading'))) return;
+      var base = qualityBase(vid);
+      var q = currentQuality(vid);
+      var mobile = isMobileQuality();
+      var next;
+      if (mobile) next = (q === 'phone') ? highQualityUrl(base) : ('https://viewestate.co.il/videos/' + base + '-phone.mp4');
+      else next = (q === '4k') ? ('videos/' + base + '.mp4') : highQualityUrl(base);
+      swapQuality(vid, next, btn);
+    }
+
     function wireUp(p) {
       /* The page opens on a full-screen start screen (poster + "watch the tour").
          Browsers never allow sound before the visitor taps, so the tap starts the
@@ -1519,6 +1629,7 @@
           syncSoundBtn();
         });
         syncSoundBtn();
+        syncQualityBtn(vid);
       }
       scheduleDeferredLoads(vid);
 
