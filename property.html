@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <link rel="preload" href="https://viewestate.co.il/videos/sample-tour8-poster.jpg" as="image" fetchpriority="high">
-  <link rel="preload" href="https://viewestate.co.il/videos/sample-tour8-phone.mp4" as="video" type="video/mp4" media="(max-width: 900px), (pointer: coarse)">
+  <link rel="preload" href="https://viewestate.co.il/videos/sample-tour8.mp4" as="video" type="video/mp4" media="(max-width: 900px), (pointer: coarse)">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>נכס | ViewEstate</title>
@@ -945,7 +945,7 @@
         if (probe.canPlayType('video/mp4; codecs="hvc1.1.6.L153.B0, mp4a.40.2"') === 'probably') desktopSrc = 'videos/sample-tour8-4k.mp4';
         else if (probe.canPlayType('video/webm; codecs="vp9, opus"')) desktopSrc = 'videos/sample-tour8-4k.webm';
       }
-      v.src = mobile ? 'https://viewestate.co.il/videos/sample-tour8-phone.mp4' : desktopSrc;
+      v.src = mobile ? 'https://viewestate.co.il/videos/sample-tour8.mp4' : desktopSrc;
       var media = document.createElement('div');
       media.className = 'vh__media';
       var hero = document.createElement('div');
@@ -1194,7 +1194,7 @@
              Convention: "<name>-4k.mp4" (HEVC — iPhone, Safari, most devices)
              and "<name>-4k.webm" (VP9 — Chrome/Android/Firefox) next to the
              1080p mp4; a missing file just falls through to the next source. */
-          if (wants4k()) {
+          if (wants4k() && !matchMedia('(max-width: 900px), (pointer: coarse)').matches) {
             const t = document.createElement('video');
             const k4 = [];
             if (t.canPlayType('video/mp4; codecs="hvc1.1.6.L153.B0, mp4a.40.2"') === 'probably')
@@ -1202,12 +1202,6 @@
             if (t.canPlayType('video/webm; codecs="vp9, opus"'))
               k4.push(`<source src="${esc(p.video.replace(/\.mp4$/i, '-4k.webm'))}" type="video/webm">`);
             s = k4.join('') + s;
-          }
-          /* QR scans are phones. The phone encode is ~3.4 MB at ~0.6 Mbps,
-             versus 33–47 MB at ~6–9 Mbps for the 1080p/4K sources, so start
-             with it on small or touch screens. Larger screens keep 4K first. */
-          if (matchMedia('(max-width: 900px), (pointer: coarse)').matches) {
-            s = `<source src="${esc(p.video.replace(/\.mp4$/i, '-phone.mp4').replace(/^videos\//, 'https://viewestate.co.il/videos/'))}" type="video/mp4">` + s;
           }
         }
         return s;
@@ -1599,7 +1593,7 @@
       var q = currentQuality(vid);
       var mobile = isMobileQuality();
       var next;
-      if (mobile) next = (q === 'phone') ? highQualityUrl(base) : ('https://viewestate.co.il/videos/' + base + '-phone.mp4');
+      if (mobile) next = (q === '4k') ? ('https://viewestate.co.il/videos/' + base + '.mp4') : highQualityUrl(base);
       else next = (q === '4k') ? ('videos/' + base + '.mp4') : highQualityUrl(base);
       swapQuality(vid, next, btn);
     }
