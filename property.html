@@ -1145,7 +1145,7 @@
         return s;
       })();
       const heroMedia = p.video
-        ? `<video class="vh__video" id="propVid" playsinline preload="auto" poster="${esc(p.poster || heroImg)}">${vidSources}</video>`
+        ? `<video class="vh__video" id="propVid" autoplay muted playsinline preload="auto" poster="${esc(p.poster || heroImg)}">${vidSources}</video>`
         : `<img class="vh__video" src="${esc(p.poster || heroImg)}" alt="${esc(nm)}">`;
 
       /* whatsapp prefilled */
@@ -1169,10 +1169,8 @@
           </div>
           ${p.video ? '<button class="vh__sound" id="soundBtn" onclick="toggleSound()" aria-label="' + esc(t('aria_sound')) + '"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z\"/><line x1=\"22\" x2=\"16\" y1=\"9\" y2=\"15\"/><line x1=\"16\" x2=\"22\" y1=\"9\" y2=\"15\"/></svg></button>' : ''}
           ${p.video ? '<button class="vh__fs" onclick="goFullscreen()" aria-label="' + esc(t('aria_fs')) + '"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 3H5a2 2 0 0 0-2 2v3\"/><path d="M21 8V5a2 2 0 0 0-2-2h-3\"/><path d="M3 16v3a2 2 0 0 0 2 2h3\"/><path d="M16 21h3a2 2 0 0 0 2-2v-3\"/></svg><span class="fs-open">' + esc(t('fs_label')) + '</span><span class="fs-close">' + esc(t('fs_close')) + '</span></button>' : ''}
-          ${p.video ? '<button class="vh__start" id="tourStart" type="button" onclick="startTour()"><span class="vh__start-ico"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span><span class="lbl-go">' + esc(t('tour_start')) + '</span><span class="lbl-wait">' + esc(t('tour_wait')) + '</span></button>' : ''}
           ${p.video ? '<button class="vh__tapsnd" id="tapSnd" type="button">' + SND_ON + '<span>' + esc(t('tap_sound')) + '</span></button>' : ''}
         </div>
-        ${p.video ? '<div class="rot-intro" id="rotIntro" aria-live="polite"><svg class="rot-intro__phone" viewBox="0 0 40 64"><rect x="4" y="2" width="32" height="60" rx="7"/><line x1="16" y1="8" x2="24" y2="8"/><circle cx="20" cy="55" r="2"/></svg><span>' + esc(t('rotate_hint')) + '</span></div>' : ''}
         <div class="vh__info">
           ${(function(){ var ss = saleStatusInfo(p.saleStatus); return `<div class="vh__badge ${ss.cls}">${ss.label}</div>`; })()}
           <h1 class="vh__title">${esc(nm)}</h1>
@@ -1420,8 +1418,10 @@
       const vid = document.getElementById('propVid');
       if (vid) {
         vid.playsInline = true;
-        goFullscreen(true);
-        showRotIntro();
+        vid.muted = true;
+        vid.setAttribute('muted', '');
+        const playAttempt = vid.play();
+        if (playAttempt && playAttempt.catch) playAttempt.catch(() => {});
         vid.addEventListener('click', () => { if (vid.closest('.is-waiting')) startTour(); });
         vid.addEventListener('ended', exitTheater);
         vid.addEventListener('playing', () => { if (!vid.closest('.is-starting')) hideRotateHint(); });
