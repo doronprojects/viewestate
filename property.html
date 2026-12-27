@@ -1228,13 +1228,6 @@
         <div class="vh__media">
           ${heroMedia}
           <div class="vh__shade"></div>
-          <div class="vh__topbar">
-            <a href="index.html" class="logo-sm"><span class="v">VIEW</span><span class="e">ESTATE</span></a>
-            <div class="vh__topbar-actions">
-              <button class="vh__lang" onclick="toggleLang()" aria-label="${esc(t('aria_lang'))}">${t('langBtn')}</button>
-              <a href="index.html" class="back-link">${t('back')}</a>
-            </div>
-          </div>
           ${p.video ? '<button class="vh__sound" id="soundBtn" onclick="toggleSound()" aria-label="' + esc(t('aria_sound')) + '"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z\"/><line x1=\"22\" x2=\"16\" y1=\"9\" y2=\"15\"/><line x1=\"16\" x2=\"22\" y1=\"9\" y2=\"15\"/></svg></button>' : ''}
           ${p.video ? '<button class="vh__fs" onclick="goFullscreen()" aria-label="' + esc(t('aria_fs')) + '"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 3H5a2 2 0 0 0-2 2v3\"/><path d="M21 8V5a2 2 0 0 0-2-2h-3\"/><path d="M3 16v3a2 2 0 0 0 2 2h3\"/><path d="M16 21h3a2 2 0 0 0 2-2v-3\"/></svg><span class="fs-open">' + esc(t('fs_label')) + '</span><span class="fs-close">' + esc(t('fs_close')) + '</span></button>' : ''}
           ${p.video ? '<button class="vh__q" id="qualityBtn" type="button" onclick="toggleQuality()" aria-label="4K">4K</button>' : ''}
@@ -1353,7 +1346,11 @@
       const btn = document.getElementById('soundBtn');
       const tap = document.getElementById('tapSnd');
       if (!vid) return;
-      if (btn) btn.innerHTML = vid.muted ? SND_OFF : SND_ON;
+      if (btn) {
+        btn.innerHTML = vid.muted ? SND_OFF : SND_ON;
+        btn.setAttribute('aria-pressed', vid.muted ? 'false' : 'true');
+        btn.setAttribute('aria-label', vid.muted ? t('aria_sound') : (LANG === 'en' ? 'Mute sound' : 'השתק צליל'));
+      }
       if (!vid.muted) {
         if (btn) btn.classList.remove('need-tap');
         if (tap) tap.classList.remove('show');
@@ -1379,6 +1376,8 @@
       box.classList.add('is-theater');
       document.documentElement.classList.add('vh-theater');
       if (auto === true) { box.classList.add('is-waiting'); return; }   /* on load: show the start screen, wait for a tap */
+      vid.muted = false;
+      vid.removeAttribute('muted');
       playTour(vid);
       enterRealFullscreen(box);
     }
@@ -1629,6 +1628,10 @@
           syncSoundBtn();
         });
         syncSoundBtn();
+        if (!vid.__veVolumeSync) {
+          vid.__veVolumeSync = true;
+          vid.addEventListener('volumechange', syncSoundBtn);
+        }
         syncQualityBtn(vid);
       }
       scheduleDeferredLoads(vid);
