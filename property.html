@@ -2,6 +2,8 @@
 <html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8">
+  <link rel="preload" href="https://viewestate.co.il/videos/sample-tour8-poster.jpg" as="image" fetchpriority="high">
+  <link rel="preload" href="https://viewestate.co.il/videos/sample-tour8-phone.mp4" as="video" type="video/mp4" media="(max-width: 900px), (pointer: coarse)">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>נכס | ViewEstate</title>
@@ -14,11 +16,10 @@
   <meta property="og:type"        content="website">
   <meta name="theme-color"        content="#1C1008">
 
-  <link rel="preload" href="videos/sample-tour8-poster.jpg" as="image">
-  <link rel="preload" href="videos/sample-tour8-phone.mp4" as="video" type="video/mp4" media="(max-width: 900px), (pointer: coarse)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@300;400;500;600;700;900&family=Heebo:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@300;400;500;600;700;900&family=Heebo:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@300;400;500;600;700;900&family=Heebo:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet"></noscript>
 
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -897,6 +898,39 @@
 
   <!-- Rendered dynamically from data.js based on ?id= -->
   <div id="app"></div>
+  <script>
+    /* Start the hero video before data.js and the chat scripts download. */
+    (function () {
+      var id = new URLSearchParams(location.search).get('id');
+      if (id !== 'herzliya-gold') return;
+      var app = document.getElementById('app');
+      if (!app || document.getElementById('propVid')) return;
+      var mobile = matchMedia('(max-width: 900px), (pointer: coarse)').matches;
+      var v = document.createElement('video');
+      v.id = 'propVid';
+      v.className = 'vh__video';
+      v.autoplay = true;
+      v.muted = true;
+      v.defaultMuted = true;
+      v.playsInline = true;
+      v.preload = 'auto';
+      v.poster = 'https://viewestate.co.il/videos/sample-tour8-poster.jpg';
+      v.setAttribute('autoplay', '');
+      v.setAttribute('muted', '');
+      v.setAttribute('playsinline', '');
+      v.setAttribute('preload', 'auto');
+      v.src = mobile ? 'https://viewestate.co.il/videos/sample-tour8-phone.mp4' : 'videos/sample-tour8.mp4';
+      var media = document.createElement('div');
+      media.className = 'vh__media';
+      var hero = document.createElement('div');
+      hero.className = 'vh';
+      media.appendChild(v);
+      hero.appendChild(media);
+      app.appendChild(hero);
+      var pr = v.play();
+      if (pr && pr.catch) pr.catch(function () {});
+    })();
+  </script>
 
   <!-- ═══════════════════ LIGHTBOX ═══════════════════ -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="תצוגת גלריה">
@@ -908,9 +942,6 @@
   </div>
 
   <script src="data.js?v=15"></script>
-  <script src="chat-agent.js?v=1"></script>
-  <script src="chat-widget.js?v=1"></script>
-  <script src="tracking.js?v=1"></script>
   <script>
     /* ---------- helpers ---------- */
     const DATA = window.VIEWESTATE_DATA || { agent: {}, properties: [] };
@@ -1026,6 +1057,8 @@
     /* ---------- render ---------- */
     const prop = findProperty(getParam('id'));
     const app = document.getElementById('app');
+    window.__veEarlyVid = document.getElementById('propVid');
+    if (window.__veEarlyVid && window.__veEarlyVid.parentNode) window.__veEarlyVid.parentNode.removeChild(window.__veEarlyVid);
 
     function paint() {
       applyDir();
@@ -1037,6 +1070,7 @@
             <p>${t('notfound_p')}</p>
             <a href="index.html">${t('notfound_a')}</a>
           </div>`;
+        scheduleDeferredLoads(null);
       } else {
         renderProperty(prop);
       }
@@ -1087,7 +1121,7 @@
       const gallery = (p.gallery && p.gallery.length) ? p.gallery : (p.poster ? [p.poster] : []);
       const galleryHtml = gallery.map((src, i) => `
         <button type="button" class="g-item" data-idx="${i}" aria-label="${esc(nm)} — ${i + 1}/${gallery.length}">
-          <img src="${esc(src)}" alt="${esc(nm)} — ${i + 1}" loading="lazy">
+          <img${p.video ? ` data-src="${esc(src)}"` : ` src="${esc(src)}"`} alt="${esc(nm)} — ${i + 1}" loading="lazy" decoding="async" fetchpriority="low">
           <div class="g-item__overlay" aria-hidden="true"><span class="g-item__zoom">⊕</span></div>
         </button>`).join('');
 
@@ -1147,13 +1181,13 @@
              versus 33–47 MB at ~6–9 Mbps for the 1080p/4K sources, so start
              with it on small or touch screens. Larger screens keep 4K first. */
           if (matchMedia('(max-width: 900px), (pointer: coarse)').matches) {
-            s = `<source src="${esc(p.video.replace(/\.mp4$/i, '-phone.mp4'))}" type="video/mp4">` + s;
+            s = `<source src="${esc(p.video.replace(/\.mp4$/i, '-phone.mp4').replace(/^videos\//, 'https://viewestate.co.il/videos/'))}" type="video/mp4">` + s;
           }
         }
         return s;
       })();
       const heroMedia = p.video
-        ? `<video class="vh__video" id="propVid" autoplay muted playsinline preload="auto" poster="${esc(p.poster || heroImg)}">${vidSources}</video>`
+        ? `<video class="vh__video" id="propVid" autoplay muted playsinline preload="auto" poster="${esc((p.poster === 'videos/sample-tour8-poster.jpg') ? 'https://viewestate.co.il/videos/sample-tour8-poster.jpg' : (p.poster || heroImg))}">${vidSources}</video>`
         : `<img class="vh__video" src="${esc(p.poster || heroImg)}" alt="${esc(nm)}">`;
 
       /* whatsapp prefilled */
@@ -1211,7 +1245,7 @@
         </div>
 
         <div class="sec-agent">
-          <img class="agent-photo" src="${esc(AGENT.photo || '')}" alt="${esc(agentNm)}">
+          <img class="agent-photo"${p.video ? ` data-src="${esc(AGENT.photo || '')}"` : ` src="${esc(AGENT.photo || '')}"`} alt="${esc(agentNm)}" loading="lazy" decoding="async" fetchpriority="low">
           <div>
             <div class="agent-name">${esc(agentNm)}</div>
             <div class="agent-role">${esc(pick(AGENT, 'role'))}</div>
@@ -1273,6 +1307,11 @@
         <a href="tel:+${esc(AGENT.whatsapp || '')}" class="cta-call" aria-label="${esc(t('aria_call'))}"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg></a>
       </div>`;
 
+      var earlyVid = window.__veEarlyVid;
+      if (earlyVid && p.video) {
+        var freshVid = document.getElementById('propVid');
+        if (freshVid && freshVid !== earlyVid) freshVid.replaceWith(earlyVid);
+      }
       wireUp(p);
     }
 
@@ -1419,6 +1458,43 @@
       matchMedia('(orientation: landscape)').addEventListener?.('change', e => { if (e.matches) setTimeout(close, 400); });
     }
 
+
+    function releaseDeferredImages() {
+      document.querySelectorAll('img[data-src]').forEach(function (img) {
+        if (!img.getAttribute('src')) img.setAttribute('src', img.getAttribute('data-src'));
+      });
+    }
+    function loadDeferredScripts() {
+      if (window.__veDeferredScripts) return;
+      window.__veDeferredScripts = true;
+      var files = ['chat-agent.js?v=1', 'chat-widget.js?v=1', 'tracking.js?v=1'];
+      (function next(i) {
+        if (i >= files.length) return;
+        var s = document.createElement('script');
+        s.src = files[i];
+        s.onload = function () {
+          if (files[i].indexOf('tracking.js') === 0 && document.readyState !== 'loading') {
+            document.dispatchEvent(new Event('DOMContentLoaded'));
+          }
+          next(i + 1);
+        };
+        s.onerror = function () { next(i + 1); };
+        document.body.appendChild(s);
+      })(0);
+    }
+    function scheduleDeferredLoads(vid) {
+      var done = false;
+      var finish = function () {
+        if (done) return;
+        done = true;
+        releaseDeferredImages();
+        loadDeferredScripts();
+      };
+      if (vid) vid.addEventListener('playing', finish, { once: true });
+      setTimeout(finish, 2800);
+      if (!vid) finish();
+    }
+
     function wireUp(p) {
       /* The page opens on a full-screen start screen (poster + "watch the tour").
          Browsers never allow sound before the visitor taps, so the tap starts the
@@ -1444,6 +1520,7 @@
         });
         syncSoundBtn();
       }
+      scheduleDeferredLoads(vid);
 
       /* hide scroll cue on first scroll */
       const cue = document.querySelector('.vh__cue');
@@ -1453,7 +1530,7 @@
 
       /* lightbox */
       const items = document.querySelectorAll('.g-item');
-      srcs = [...items].map(i => i.querySelector('img').src);
+      srcs = [...items].map(i => { const img = i.querySelector('img'); return img.getAttribute('src') || img.getAttribute('data-src') || ''; });
       items.forEach(item => item.addEventListener('click', () => openLB(parseInt(item.dataset.idx))));
 
       /* lead form → whatsapp */
