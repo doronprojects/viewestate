@@ -912,6 +912,179 @@
     }
   </style>
   <link rel="stylesheet" href="theme-light.css?v=5"><!-- theme-light -->
+  <style id="ve-premium-dark">
+    /* Premium dark design upgrade. Loaded after theme-light.css so the warm near-black page wins. */
+    body { background: #1a1814 !important; color: rgba(248, 244, 238, 0.92); }
+    .site-bg {
+      background: #1a1814 !important;
+    }
+    .site-bg .o1, .site-bg .o2, .site-bg .o3 { opacity: 0.28; }
+
+    /* Hero keeps its existing dark treatment */
+    .vh { background: #1C1008; }
+    .vh__media { background: #000; }
+    .vh__info { background: #1C1008; }
+
+    .vh__title {
+      font-size: clamp(36px, 9.4vw, 68px);
+      color: rgba(248, 244, 238, 0.96);
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      overflow-wrap: anywhere;
+    }
+    .vh__meta { color: rgba(248, 244, 238, 0.82); }
+    .vh__price { color: rgba(248, 244, 238, 0.96); }
+
+    .specs-strip {
+      background: #221f1a;
+      border-bottom: 1px solid rgba(201, 163, 90, 0.28);
+    }
+    .spec-val { color: rgba(248, 244, 238, 0.96); }
+    .spec-lbl { color: rgba(248, 244, 238, 0.74); }
+    .spec-icon { color: #C9A35A; }
+
+    .sec-gallery { background: #1a1814; }
+    .sec-desc { background: #221f1a; }
+    .sec-specs { background: #1a1814; }
+    .sec-agent {
+      background: #26221c;
+      border-top: 1px solid rgba(201, 163, 90, 0.28);
+      border-bottom: 1px solid rgba(201, 163, 90, 0.18);
+    }
+    .sec-lead { background: #221f1a; }
+    .prop-footer { background: #16130f; }
+
+    .sec-gallery h2,
+    .sec-desc h2,
+    .sec-specs h2 {
+      color: rgba(248, 244, 238, 0.95);
+      font-size: 24px;
+      letter-spacing: -0.01em;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(201, 163, 90, 0.55);
+      display: inline-block;
+      margin-bottom: 16px;
+    }
+    .sec-lead h2 { color: rgba(248, 244, 238, 0.95); }
+
+    .sec-desc p { color: rgba(248, 244, 238, 0.84); }
+    .spec-row { background: #26221c; }
+    .spec-row__key { color: rgba(232, 213, 168, 0.78); }
+    .spec-row__val { color: rgba(248, 244, 238, 0.96); }
+    .specs-tbl {
+      background: rgba(201, 163, 90, 0.28);
+      border: 1px solid rgba(201, 163, 90, 0.32);
+    }
+
+    .agent-name { color: rgba(248, 244, 238, 0.96); }
+    .agent-role { color: rgba(248, 244, 238, 0.72); }
+    .agent-brand { color: #C9A35A; }
+    .agent-photo { border-color: #9A7230; }
+
+    .g-item {
+      background: #221f1a;
+      border: 1.5px solid #9A7230;
+      overflow: hidden;
+    }
+    .g-item img {
+      transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .g-item:hover img { transform: scale(1.06); }
+
+    .vh__sound,
+    .vh__fs,
+    .vh__q,
+    .vh__tapsnd {
+      border: 1px solid #C9A35A;
+      color: #E8D5A8;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: border-color 0.3s, box-shadow 0.3s, color 0.3s, background 0.3s;
+    }
+    .vh__sound:hover,
+    .vh__fs:hover,
+    .vh__q:hover,
+    .vh__sound:active,
+    .vh__fs:active,
+    .vh__q:active,
+    .vh__q.is-on {
+      border-color: #E8D5A8;
+      color: #F8F4EE;
+      box-shadow: 0 0 16px rgba(201, 163, 90, 0.48);
+    }
+
+    .cta-bar {
+      background: rgba(26, 24, 20, 0.94) !important;
+      border-top: 1px solid rgba(201, 163, 90, 0.34);
+      backdrop-filter: blur(14px) !important;
+      -webkit-backdrop-filter: blur(14px) !important;
+    }
+    .cta-wa,
+    .lead-submit {
+      border: 1px solid #C9A35A;
+      box-shadow: 0 0 0 rgba(201, 163, 90, 0);
+      transition: background 0.3s, box-shadow 0.3s, border-color 0.3s, transform 0.3s;
+    }
+    .cta-wa:hover,
+    .cta-wa:active,
+    .lead-submit:hover,
+    .lead-submit:active {
+      border-color: #E8D5A8;
+      box-shadow: 0 0 18px rgba(201, 163, 90, 0.42);
+    }
+    .cta-call {
+      background: #26221c;
+      border: 1.5px solid #C9A35A;
+      color: #E8D5A8;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .cta-call:hover,
+    .cta-call:active {
+      border-color: #E8D5A8;
+      box-shadow: 0 0 16px rgba(201, 163, 90, 0.48);
+    }
+    .cta-call svg { stroke: #E8D5A8; }
+
+    .lead-field label { color: rgba(248, 244, 238, 0.8); }
+    .lead-field input,
+    .lead-field textarea,
+    .lead-field select {
+      background: rgba(248, 244, 238, 0.06);
+      border-color: rgba(201, 163, 90, 0.38);
+      color: #FAF6F0;
+    }
+    ::placeholder { color: rgba(248, 244, 238, 0.42) !important; }
+
+    .prop-footer a { color: rgba(248, 244, 238, 0.78); }
+    .prop-footer__disclaimer { color: rgba(248, 244, 238, 0.62); }
+
+    .lightbox__close,
+    .lightbox__prev,
+    .lightbox__next {
+      border: 1px solid rgba(201, 163, 90, 0.7);
+      color: #E8D5A8;
+    }
+    .lightbox__close:hover,
+    .lightbox__prev:hover,
+    .lightbox__next:hover {
+      color: #F8F4EE;
+      border-color: #E8D5A8;
+      box-shadow: 0 0 14px rgba(201, 163, 90, 0.4);
+    }
+    .lightbox__counter { color: rgba(248, 244, 238, 0.7); }
+
+    .notfound { background: #1a1814; }
+    .notfound h1 { color: rgba(248, 244, 238, 0.96); }
+    .notfound p { color: rgba(248, 244, 238, 0.72); }
+
+    @media (max-width: 420px) {
+      .vh__title { font-size: clamp(34px, 9.2vw, 42px); }
+      .sec-gallery h2,
+      .sec-desc h2,
+      .sec-specs h2 { font-size: 22px; }
+    }
+  </style>
+
 </head>
 <body>
   <div class="site-bg" aria-hidden="true"><span class="o1"></span><span class="o2"></span></div>
