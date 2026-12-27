@@ -14,6 +14,8 @@
   <meta property="og:type"        content="website">
   <meta name="theme-color"        content="#1C1008">
 
+  <link rel="preload" href="videos/sample-tour8-poster.jpg" as="image">
+  <link rel="preload" href="videos/sample-tour8-phone.mp4" as="video" type="video/mp4" media="(max-width: 900px), (pointer: coarse)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@300;400;500;600;700;900&family=Heebo:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
@@ -1141,6 +1143,12 @@
               k4.push(`<source src="${esc(p.video.replace(/\.mp4$/i, '-4k.webm'))}" type="video/webm">`);
             s = k4.join('') + s;
           }
+          /* QR scans are phones. The phone encode is ~3.4 MB at ~0.6 Mbps,
+             versus 33–47 MB at ~6–9 Mbps for the 1080p/4K sources, so start
+             with it on small or touch screens. Larger screens keep 4K first. */
+          if (matchMedia('(max-width: 900px), (pointer: coarse)').matches) {
+            s = `<source src="${esc(p.video.replace(/\.mp4$/i, '-phone.mp4'))}" type="video/mp4">` + s;
+          }
         }
         return s;
       })();
@@ -1419,7 +1427,11 @@
       if (vid) {
         vid.playsInline = true;
         vid.muted = true;
+        vid.defaultMuted = true;
+        vid.preload = 'auto';
         vid.setAttribute('muted', '');
+        vid.setAttribute('playsinline', '');
+        vid.setAttribute('preload', 'auto');
         const playAttempt = vid.play();
         if (playAttempt && playAttempt.catch) playAttempt.catch(() => {});
         vid.addEventListener('click', () => { if (vid.closest('.is-waiting')) startTour(); });
