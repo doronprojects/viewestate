@@ -2153,6 +2153,80 @@
     .nav:not(.nav--scrolled) .nav__ham span { background: var(--gold-light); }
   </style>
   <link rel="stylesheet" href="theme-light.css?v=5"><!-- theme-light -->
+  <style id="ve-premium-dark">
+    body { background: #1a1814 !important; color: rgba(248, 244, 238, 0.90) !important; }
+    .site-bg { background: #1a1814 !important; }
+    .site-bg .o1, .site-bg .o2, .site-bg .o3 { opacity: 0.32; }
+    ::placeholder { color: rgba(248, 244, 238, 0.42) !important; }
+    .logo-e, .wm-e, .hero__h1 .h1-silver {
+      background-image: linear-gradient(170deg, #FFFFFF 0%, #EDEDED 55%, #B9B9B9 100%) !important;
+      color: #EDEDED !important;
+    }
+    .logo-v, .wm-v, .hero__h1 .h1-gold, .sig-accent {
+      background-image: linear-gradient(170deg, #D9BE78 0%, #C2A24E 50%, #9C7A30 100%) !important;
+      color: #C2A24E !important;
+    }
+  </style>
+  <style id="ve-premium-dark-page">
+    .nav, .nav--scrolled {
+      background: rgba(26, 24, 20, 0.94) !important;
+      box-shadow: 0 1px 0 rgba(201, 163, 90, 0.28) !important;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .nav__ham span, .nav--scrolled .nav__ham span { background: #E8D5A8 !important; }
+    .nav__links a:not(.nav__cta) { color: rgba(248, 244, 238, 0.90) !important; }
+    .nav__cta { border: 1px solid #C9A35A !important; color: #E8D5A8 !important; background: rgba(20, 10, 4, 0.28); }
+    .nav__cta:hover { box-shadow: 0 0 16px rgba(201, 163, 90, 0.45); }
+    .nav__mobile { background: #221f1a; border: 1px solid rgba(201, 163, 90, 0.36); }
+    .nav__mobile a { color: rgba(248, 244, 238, 0.92); }
+
+    .hero { background: #1a1814; }
+    .hero__h1 { color: rgba(248, 244, 238, 0.96); }
+    .hero__sub { color: rgba(248, 244, 238, 0.82); }
+
+    .sec-props, .sec-qr, .sec-roadmap { background: #1a1814; }
+    .sec-about, .sec-service, .sec-testi, .sec-contact { background: #221f1a; }
+    footer { background: #16130f; }
+
+    .section-h2, .section-h2--dark, .section-h2--light { color: rgba(248, 244, 238, 0.95) !important; }
+    .section-eyebrow, .section-eyebrow--light { color: #C9A35A !important; }
+
+    .prop-card, .cf-item .prop-card {
+      background: #26221c;
+      border: 1.5px solid #9A7230;
+      overflow: hidden;
+    }
+    .prop-card__media { overflow: hidden; }
+    .prop-card__media img { transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+    .prop-card:hover .prop-card__media img { transform: scale(1.05); }
+    .prop-card__name { color: rgba(248, 244, 238, 0.96); }
+    .prop-card__info, .prop-card__type { color: rgba(248, 244, 238, 0.74); }
+
+    .about-img-wrap { border: 1.5px solid #9A7230; overflow: hidden; }
+    .about-text, .about-text--accent, .service-col li { color: rgba(248, 244, 238, 0.84); }
+    .service-col, .testi-card { background: #26221c; border: 1px solid rgba(201, 163, 90, 0.32); }
+    .stat__label, .qr-step__desc, .rm-step__desc, .contact-sub { color: rgba(248, 244, 238, 0.76); }
+    .qr-step__title, .rm-step__title { color: rgba(248, 244, 238, 0.94); }
+
+    .btn, .btn-gold, .hero__sound, .cf-nav, .to-top { border-color: #C9A35A; }
+    .btn-gold:hover, .btn-ghost-light:hover, .btn-ghost-dark:hover, .hero__sound:hover, .cf-nav:hover, .to-top:hover {
+      box-shadow: 0 0 16px rgba(201, 163, 90, 0.48);
+    }
+    .btn-wa, .lead-submit { border: 1px solid #C9A35A; }
+    .btn-wa:hover, .lead-submit:hover { box-shadow: 0 0 18px rgba(201, 163, 90, 0.42); }
+
+    .lead-field input, .lead-field textarea, .lead-field select {
+      background: rgba(248, 244, 238, 0.06);
+      border: 1px solid rgba(201, 163, 90, 0.38);
+      color: #FAF6F0;
+    }
+    .lead-field label, .lead-privacy { color: rgba(248, 244, 238, 0.80); }
+    footer, .footer-disclaimer, .footer-links, .footer-copy { color: rgba(248, 244, 238, 0.74); }
+    footer a { color: #E8D5A8; }
+    .qr-card, .phone__scan-qr { background: #fff; }
+  </style>
+
 </head>
 <body>
   <div class="site-bg" aria-hidden="true">
