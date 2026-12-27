@@ -906,6 +906,9 @@
   </div>
 
   <script src="data.js?v=15"></script>
+  <script src="chat-agent.js?v=1"></script>
+  <script src="chat-widget.js?v=1"></script>
+  <script src="tracking.js?v=1"></script>
   <script>
     /* ---------- helpers ---------- */
     const DATA = window.VIEWESTATE_DATA || { agent: {}, properties: [] };
@@ -980,8 +983,8 @@
 
     function esc(s) {
       return String(s == null ? '' : s)
-        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        .replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>')
+        .replace(/"/g, '"').replace(/'/g, '&#39;');
     }
     function fmtPrice(n) {
       if (n == null || n === '') return '';
