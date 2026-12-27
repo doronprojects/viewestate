@@ -1,0 +1,8 @@
+A &quot;
+B &amp;quot;
+C &amp;amp;quot;
+D &#34;
+N &amp;amp;amp;quot;
+O &#38;quot;
+P &amp;amp;lt;
+Q plain
