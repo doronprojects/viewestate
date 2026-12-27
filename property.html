@@ -1106,6 +1106,8 @@
       v.muted = true;
       v.defaultMuted = true;
       v.playsInline = true;
+      v.loop = true;
+      v.setAttribute('loop', '');
       v.preload = 'auto';
       v.poster = 'https://viewestate.co.il/videos/sample-tour8-poster.jpg';
       v.setAttribute('autoplay', '');
@@ -1380,7 +1382,7 @@
         return s;
       })();
       const heroMedia = p.video
-        ? `<video class="vh__video" id="propVid" autoplay muted playsinline preload="auto" poster="${esc((p.poster === 'videos/sample-tour8-poster.jpg') ? 'https://viewestate.co.il/videos/sample-tour8-poster.jpg' : (p.poster || heroImg))}">${vidSources}</video>`
+        ? `<video class="vh__video" id="propVid" autoplay muted loop playsinline preload="auto" poster="${esc((p.poster === 'videos/sample-tour8-poster.jpg') ? 'https://viewestate.co.il/videos/sample-tour8-poster.jpg' : (p.poster || heroImg))}">${vidSources}</video>`
         : `<img class="vh__video" src="${esc(p.poster || heroImg)}" alt="${esc(nm)}">`;
 
       /* whatsapp prefilled */
