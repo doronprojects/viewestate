@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>סטטיסטיקות | ViewEstate</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@300;400;700&family=Heebo:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#F8F4EE;--bg-alt:#EDE8DF;--bg-card:#fff;--bg-dark:#1C1008;--gold:#9A7230;--gold-light:#C9A35A;--text:#1C1008;--text-mid:#56382A;--text-muted:#8A6A50;--border:rgba(154,114,48,.22);--green:#1f9d55;--red:#C0392B}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:'Noto Serif Hebrew',serif;font-weight:300}
+  .top{background:var(--bg-dark);color:#FAF6F0;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;position:sticky;top:0;z-index:50}
+  .logo{font-size:22px;font-weight:700;letter-spacing:3px;direction:ltr}
+  .logo .v{color:var(--gold-light)}.logo .e{color:rgba(248,244,238,.9)}
+  .wrap{max-width:1100px;margin:0 auto;padding:24px}
+  .banner{background:#fef6e0;border:1px solid var(--gold-light);color:var(--text-mid);padding:14px 18px;border-radius:6px;font-size:14px;margin-bottom:20px;line-height:1.7}
+  .banner strong{color:#6B4E1A}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:28px}
+  .card{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:20px 22px}
+  .card .num{font-size:34px;font-weight:700;color:var(--gold);line-height:1.1}
+  .card .lbl{font-size:13px;color:var(--text-muted);margin-top:6px}
+  .card .sub{font-size:12px;color:var(--text-mid);margin-top:4px}
+  h2{font-size:20px;font-weight:700;margin:28px 0 14px}
+  table{width:100%;border-collapse:collapse;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;overflow:hidden;font-size:14px}
+  th,td{padding:12px 14px;text-align:right;border-bottom:1px solid var(--border)}
+  th{background:var(--bg-alt);color:var(--text-muted);font-size:12px;font-weight:600;letter-spacing:.5px}
+  tr:last-child td{border-bottom:none}
+  .pct{font-weight:600}
+  .green{color:var(--green)}.red{color:var(--red)}
+  .empty{text-align:center;padding:50px 20px;color:var(--text-muted)}
+  .bar{height:8px;background:var(--bg-alt);border-radius:4px;overflow:hidden;margin-top:6px}
+  .bar>i{display:block;height:100%;background:var(--gold);border-radius:4px}
+  @media(max-width:640px){table{font-size:12px}th,td{padding:8px 10px}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="logo"><span class="v">VIEW</span><span class="e">ESTATE</span> · סטטיסטיקות</div>
+  <a href="admin.html" style="color:var(--gold-light);font-size:14px">חזרה לניהול ↑</a>
+</div>
+<div class="wrap">
+  <div class="banner" id="modeBanner"></div>
+  <div class="grid" id="cards"></div>
+  <h2>פירוט לפי נכס</h2>
+  <div id="propTable"></div>
+  <h2>אירועים אחרונים</h2>
+  <div id="recent"></div>
+</div>
+<script>
+(function(){
+  var KEY="ve_events", EP=window.VE_ANALYTICS_ENDPOINT||"";
+  function loadLocal(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return[]}}
+  function agg(events){
+    var s={pageview:0,qr_scan:0,video_play:0,form_open:0,lead:0,gallery_open:0,cta_click:0);
+    var byProp={}, byDevice={mobile:0,desktop:0}, leadsByProp={}, viewsByProp={}
+    events.forEach(function(e){
+      s[e.event]=(s[e.event]||0)+1;
+      byDevice[e.device]=(byDevice[e.device]||0)+1;
+      var pid=(e.data&&e.data.prop)||"כללי";
+      if(e.event==="pageview"){viewsByProp[pid]=(viewsByProp[pid]||0)+1}
+      if(e.event==="lead"){leadsByProp[pid]=(leadsByProp[pid]||0)+1}
+      if(["pageview","qr_scan","video_play","form_open","lead"].indexOf(e.event)>=0){
+        if(!byProp[pid])byProp[pid]=Object.assign({pageview:0,qr_scan:0,video_play:0,form_open:0,lead:0},e);
+        byProp[pid][e.event]=(byProp[pid][e.event]||0)+1;
+      }
+    });
+    var uniq=new Set(events.map(function(e){return e.anon})).size;
+    return{s:s,byProp:byProp,byDevice:byDevice,uniq:uniq,leadsByProp:leadsByProp,viewsByProp:viewsByProp,total:events.length}
+  }
+  function pct(a,b){return b?Math.round(a/b*100):0}
+  function render(events){
+    var a=agg(events);
+    document.getElementById("modeBanner").innerHTML = EP
+      ? "<strong>מצב מקוון:</strong> האירועים נשלחים לשרת. הנתונים כאן הם מן הדפדפן המקומי בלבד — ללוח בקרה מלא חבר endpoint."
+      : "<strong>מצב מקומי:</strong> אין endpoint מוגדר. האירועים נשמרים רק בדפדפן הזה — מתאים לבדיקה, לא לייצור. להפעלה אמיתית צריך שירות אנליטיקה קל (למשל Cloudflare Worker בחינם).";
+    var cards=[
+      ["כניסות לדפים",a.s.pageview,"סה\"כ צפיות בכל הדפים"],
+      ["מבקרים ייחודיים",a.uniq,"לפי מזהה אנונימי"],
+      ["סריקות QR",a.s.qr_scan,"כניסות שסומנו כסריקת קוד"],
+      ["השמעות וידאו",a.s.video_play,"לחיצה על השמעת סיור"],
+      ["פתיחות טופס",a.s.form_open,"הגיעו לטופס הלידים"],
+      ["לידים שנשלחו",a.s.lead,"וואטסאפ / יצירת קשר"]
+    ];
+    document.getElementById("cards").innerHTML=cards.map(function(c){
+      return '<div class="card"><div class="num">'+c[1]+'</div><div class="lbl">'+c[0]+'</div><div class="sub">'+c[2]+'</div></div>';
+    }).join("");
+    var conv=pct(a.s.lead,a.s.pageview);
+    var hot=pct(a.s.lead,a.s.form_open);
+    var rows=Object.keys(a.byProp).map(function(pid){
+      var p=a.byProp[pid];
+      var c=pct(p.lead,p.pageview);
+      return "<tr><td>"+pid+"</td><td>"+p.pageview+"</td><td>"+p.qr_scan+"</td><td>"+p.video_play+"</td><td>"+p.form_open+"</td><td>"+p.lead+"</td><td class=\"pct "+(c>=5?"green":"")+"\">"+c+"%</td></tr>";
+    }).join("");
+    document.getElementById("propTable").innerHTML = rows
+      ? "<table><tr><th>נכס</th><th>כניסות</th><th>QR</th><th>וידאו</th><th>טופס</th><th>לידים</th><th>המרה</th></tr>"+rows+"</table>"
+      : "<div class=\"empty\">אין נתונים לפי נכס עדיין</div>";
+    var funnel='<div class="card" style="margin-bottom:14px"><div class="num">'+conv+'%</div><div class="lbl">המרה כוללת — ליד מתוך כניסה</div><div class="bar"><i style="width:'+Math.min(conv*4,100)+'%"></i></div></div>'+
+      '<div class="card"><div class="num">'+hot+'%</div><div class="lbl">לידים חמים — שליחה מתוך פתיחת טופס</div><div class="bar"><i style="width:'+Math.min(hot,100)+'%"></i></div></div>';
+    document.getElementById("propTable").insertAdjacentHTML("afterbegin",funnel);
+    var recent=events.slice(-15).reverse();
+    document.getElementById("recent").innerHTML = recent.length
+      ? "<table><tr><th>זמן</th><th>אירוע</th><th>נכס</th><th>מכשיר</th></tr>"+recent.map(function(e){
+          var d=new Date(e.t);var t=d.toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"})+" "+d.toLocaleDateString("he-IL");
+          return "<tr><td>"+t+"</td><td>"+e.event+"</td><td>"+((e.data&&e.data.prop)||"—")+"</td><td>"+e.device+"</td></tr>";
+        }).join("")+"</table>"
+      : "<div class=\"empty\">אין אירועים עדיין — סרוק QR או פתח דף נכס</div>";
+  }
+  render(loadLocal());
+  setInterval(function(){render(loadLocal())},5000);
+})();
+</script>
+</body>
+</html>
