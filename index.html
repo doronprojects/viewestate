@@ -2225,6 +2225,24 @@
     footer, .footer-disclaimer, .footer-links, .footer-copy { color: rgba(248, 244, 238, 0.74); }
     footer a { color: #E8D5A8; }
     .qr-card, .phone__scan-qr { background: #fff; }
+
+    /* Live property card: video crossfades over the centered card photo */
+    .cf-item .prop-card__live {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      pointer-events: none;
+      z-index: 1;
+      border-radius: 16px;
+    }
+    .cf-item .prop-card__live.is-playing { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) {
+      .cf-item .prop-card__live { transition: none; }
+    }
   </style>
 
 </head>
@@ -2749,7 +2767,7 @@
         const info = [fmtPrice(p.price), p.rooms ? p.rooms + ' חדרים' : '', p.area ? p.area + ' מ"ר' : '',
                       p.floor ? 'קומה ' + p.floor : ''].filter(Boolean).map(s => s.replace(/ /g, ' ')).join('  ·  ');
         /* carousel cards always show a photo from the property's gallery */
-        const media = `<img class="prop-card__media" src="${esc(heroImg)}" alt="${esc(p.name)}" loading="lazy" decoding="async">`;
+        const media = `<img class="prop-card__media" src="${esc(heroImg)}" alt="${esc(p.name)}" loading="lazy" decoding="async">` + (p.video ? `<video class="prop-card__live" muted loop playsinline webkit-playsinline preload="metadata" src="${esc(p.video)}" poster="${esc(p.poster || heroImg)}" aria-hidden="true"></video>` : "");
         const ss = saleStatusInfo(p.saleStatus);
         const label = [esc(p.name), esc(p.type || ''), esc(p.city || ''), ss.label, info].filter(Boolean).join(', ');
         return `
@@ -2807,7 +2825,27 @@
           it.style.pointerEvents = abs > 2 ? 'none' : 'auto';
           it.classList.toggle('is-active', abs === 0);
           const vid = it.querySelector('video');
-          if (vid) { if (abs === 0) { vid.play().catch(() => {}); } else { vid.pause(); } }
+          if (vid) {
+            if (abs === 0) {
+              vid.muted = true;
+              vid.defaultMuted = true;
+              const revealLive = () => {
+                if (!it.classList.contains('is-active')) return;
+                if (vid.readyState >= 2) vid.classList.add('is-playing');
+              };
+              if (!vid.__veLiveBound) {
+                vid.__veLiveBound = true;
+                vid.addEventListener('playing', revealLive);
+                vid.addEventListener('loadeddata', revealLive);
+              }
+              if (vid.readyState >= 2) revealLive();
+              const playAttempt = vid.play();
+              if (playAttempt && playAttempt.then) playAttempt.then(revealLive).catch(() => {});
+            } else {
+              vid.classList.remove('is-playing');
+              vid.pause();
+            }
+          }
         });
         dots.forEach((d, i) => d.classList.toggle('is-on', i === active));
       }
