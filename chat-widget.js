@@ -109,10 +109,16 @@
 
   var root = document.createElement('div');
   root.id = ROOT_ID;
+  function doronCta() {
+    return document.querySelector('a.cta-wa') || document.querySelector('a[href*="wa.me"]');
+  }
+  var useDoronCta = !!doronCta();
+
   root.innerHTML =
+    (useDoronCta ? '' :
     '<button class="ve-btn" type="button" aria-label="צ\'אט">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>' +
-    '</button>' +
+    '</button>') +
     '<div class="ve-panel" role="dialog" aria-label="ViewEstate chat">' +
       '<div class="ve-head">' +
         '<div><h3></h3><span></span></div>' +
@@ -147,7 +153,7 @@
     title.textContent = en ? 'ViewEstate assistant' : 'העוזר של ViewEstate';
     subtitle.textContent = p ? (en && p.name_en ? p.name_en : p.name) : (en ? 'Property' : 'נכס');
     input.placeholder = en ? 'Ask about this property...' : 'שאלה על הנכס...';
-    btn.setAttribute('aria-label', en ? 'Chat' : 'צ\'אט');
+    if (btn) btn.setAttribute('aria-label', en ? 'Chat' : 'צ\'אט');
   }
 
   function addMsg(text, who) {
@@ -186,7 +192,12 @@
       link.scrollIntoView({ behavior: 'smooth', block: 'center' });
       link.classList.add('ve-wa-highlight');
       setTimeout(function () { link.classList.remove('ve-wa-highlight'); }, 2400);
-      link.click();
+      bypassWaIntercept = true;
+      var waUrl = link.href;
+      var popup = null;
+      try { popup = window.open(waUrl, '_blank', 'noopener'); } catch (err) { popup = null; }
+      if (!popup) link.click();
+      bypassWaIntercept = false;
       track('chat_whatsapp_handoff', { property_id: currentProp() && currentProp().id });
       return true;
     }
@@ -239,7 +250,17 @@
     }
   }
 
-  btn.addEventListener('click', function () { toggle(); });
+  if (btn) btn.addEventListener('click', function () { toggle(); });
+
+  var bypassWaIntercept = false;
+  document.addEventListener('click', function (e) {
+    var link = e.target && e.target.closest ? e.target.closest('a.cta-wa, a[href*="wa.me"]') : null;
+    if (!link) return;
+    if (bypassWaIntercept) return;
+    e.preventDefault();
+    e.stopPropagation();
+    toggle(true);
+  }, true);
   closeBtn.addEventListener('click', function () { toggle(false); });
   sendBtn.addEventListener('click', function () {
     var text = (input.value || '').trim();
