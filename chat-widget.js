@@ -38,8 +38,8 @@ const WHATSAPP_PHONE = (typeof window !== 'undefined' && window.VE_WHATSAPP_PHON
 
     /* ── Launcher ── */
     '#' + ROOT_ID + ' .ve-btn {',
-    '  position: fixed; bottom: 24px; right: 24px; z-index: 9998;',
-    '  width: 58px; height: 58px; border-radius: 50%; padding: 0; margin: 0;',
+    '  position: fixed; bottom: 16px; right: 18px; z-index: 9998;',
+    '  width: 52px; height: 52px; border-radius: 50%; padding: 0; margin: 0;',
     '  background: radial-gradient(circle at 32% 26%, #2c2820 0%, #221f1a 46%, #1a1814 100%);',
     '  color: #E8D5A8;',
     '  border: 1.5px solid #C9A35A;',
@@ -78,10 +78,10 @@ const WHATSAPP_PHONE = (typeof window !== 'undefined' && window.VE_WHATSAPP_PHON
 
     /* ── Panel ── */
     '#' + ROOT_ID + ' .ve-panel {',
-    '  position: fixed; bottom: 92px; right: 24px; z-index: 9999;',
-    '  width: min(380px, calc(100vw - 48px));',
-    '  height: min(600px, calc(100dvh - 120px));',
-    '  max-height: min(600px, calc(100dvh - 120px));',
+    '  position: fixed; bottom: 76px; right: 18px; left: auto; z-index: 9999;',
+    '  width: min(300px, calc(100vw - 36px));',
+    '  height: min(312px, 39dvh);',
+    '  max-height: 40dvh;',
     '  background: linear-gradient(180deg, rgba(34,31,26,0.96) 0%, rgba(26,24,20,0.97) 28%);',
     '  -webkit-backdrop-filter: blur(18px) saturate(1.1); backdrop-filter: blur(18px) saturate(1.1);',
     '  color: rgba(248,244,238,0.95);',
@@ -93,12 +93,20 @@ const WHATSAPP_PHONE = (typeof window !== 'undefined' && window.VE_WHATSAPP_PHON
     '  transform-origin: bottom right;',
     '  opacity: 0; visibility: hidden; pointer-events: none;',
     '  transform: translateY(14px) scale(0.94);',
-    '  transition: opacity .34s ' + EASE + ', transform .42s ' + EASE + ', visibility 0s linear .42s;',
+    '  transition: opacity .34s ' + EASE + ', transform .42s ' + EASE + ', width .42s ' + EASE + ', height .42s ' + EASE + ', visibility 0s linear .42s;',
     '}',
     '#' + ROOT_ID + ' .ve-panel.open {',
     '  opacity: 1; visibility: visible; pointer-events: auto;',
     '  transform: translateY(0) scale(1);',
-    '  transition: opacity .34s ' + EASE + ', transform .42s ' + EASE + ', visibility 0s linear 0s;',
+    '  transition: opacity .34s ' + EASE + ', transform .42s ' + EASE + ', width .42s ' + EASE + ', height .42s ' + EASE + ', visibility 0s linear 0s;',
+    '}',
+
+    /* ── Expanded (desktop) ── */
+    '#' + ROOT_ID + ' .ve-panel.is-expanded {',
+    '  bottom: 92px; right: 24px;',
+    '  width: min(420px, calc(100vw - 48px));',
+    '  height: min(620px, calc(100dvh - 120px));',
+    '  max-height: min(620px, calc(100dvh - 120px));',
     '}',
     '#' + ROOT_ID + ' .ve-panel.ltr { direction: ltr; transform-origin: bottom left; }',
 
@@ -139,6 +147,44 @@ const WHATSAPP_PHONE = (typeof window !== 'undefined' && window.VE_WHATSAPP_PHON
     '#' + ROOT_ID + ' .ve-close:hover { background: rgba(201,163,90,0.16); border-color: #E8D5A8; }',
     '#' + ROOT_ID + ' .ve-close:active { transform: scale(0.92); }',
     '#' + ROOT_ID + ' .ve-close:focus-visible { outline: 2px solid #E8D5A8; outline-offset: 2px; }',
+
+    '#' + ROOT_ID + ' .ve-head-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }',
+    '#' + ROOT_ID + ' .ve-expand {',
+    '  flex: 0 0 auto; background: rgba(201,163,90,0.06); border: 1px solid rgba(201,163,90,0.4); color: #E8D5A8;',
+    '  width: 32px; height: 32px; border-radius: 50%; cursor: pointer; padding: 0;',
+    '  display: flex; align-items: center; justify-content: center;',
+    '  transition: background .25s ' + EASE + ', border-color .25s ' + EASE + ', transform .25s ' + EASE + ';',
+    '}',
+    '#' + ROOT_ID + ' .ve-expand svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }',
+    '#' + ROOT_ID + ' .ve-expand .ve-ico-collapse { display: none; }',
+    '#' + ROOT_ID + ' .ve-panel.is-expanded .ve-expand .ve-ico-expand { display: none; }',
+    '#' + ROOT_ID + ' .ve-panel.is-expanded .ve-expand .ve-ico-collapse { display: block; }',
+    '#' + ROOT_ID + ' .ve-expand:hover { background: rgba(201,163,90,0.16); border-color: #E8D5A8; }',
+    '#' + ROOT_ID + ' .ve-expand:active { transform: scale(0.92); }',
+    '#' + ROOT_ID + ' .ve-expand:focus-visible { outline: 2px solid #E8D5A8; outline-offset: 2px; }',
+
+    /* ── Compact mode: tighter internal spacing ── */
+    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) { border-radius: 16px; }',
+    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-head { padding: 6px 10px; gap: 6px; }',
+    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-brand { gap: 8px; }',
+    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-avatar { width: 26px; height: 26px; font-size: 10.5px; }',
+    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-head h3 { font-size: 14.5px; }',
+    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-head span { font-size: 11px; margin-top: 1px; }',
+    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-head-actions { gap: 5px; }',
+    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-close, #' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-expand { width: 26px; height: 26px; }',
+    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-close { font-size: 16px; }',
+    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-expand svg { width: 13px; height: 13px; }',
+    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-msgs { padding: 4px 9px; gap: 5px; }',
+    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-msg { max-width: 94%; padding: 5px 9px; font-size: 12.5px; line-height: 1.42; border-radius: 12px; }',
+    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-chips { gap: 5px; margin-top: 0; }',
+    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-chip { padding: 4px 8px; font-size: 11.5px; }',
+    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-wa-row { padding: 6px 8px 0; }',
+    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-wa { min-height: 32px; padding: 5px 10px; font-size: 12.5px; border-radius: 10px; gap: 7px; }',
+    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-wa svg { width: 16px; height: 16px; }',
+    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-input { padding: 6px 8px 7px; gap: 6px; }',
+    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-wa-row + .ve-input { padding-top: 6px; }',
+    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-input input { padding: 7px 10px; font-size: 12.5px; border-radius: 10px; }',
+    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-input button { width: 34px; border-radius: 10px; }',
 
     /* Messages */
     '#' + ROOT_ID + ' .ve-msgs {',
@@ -226,25 +272,35 @@ const WHATSAPP_PHONE = (typeof window !== 'undefined' && window.VE_WHATSAPP_PHON
 
     /* ── Mobile ── */
     '@media (max-width: 640px) {',
-    '  #' + ROOT_ID + ' .ve-btn { bottom: calc(18px + env(safe-area-inset-bottom)); right: 16px; width: 56px; height: 56px; }',
+    '  #' + ROOT_ID + ' .ve-btn { bottom: calc(12px + env(safe-area-inset-bottom)); right: 14px; width: 52px; height: 52px; }',
+    /* compact corner card, anchored bottom-right */
     '  #' + ROOT_ID + ' .ve-panel {',
-    '    left: 12px; right: 12px; width: auto;',
+    '    left: auto; right: 12px;',
+    '    width: min(290px, calc(100vw - 28px));',
+    '    bottom: calc(70px + env(safe-area-inset-bottom));',
+    '    height: min(308px, 38dvh);',
+    '    max-height: 40dvh;',
+    '  }',
+    /* expanded: near full width, still a floating card */
+    '  #' + ROOT_ID + ' .ve-panel.is-expanded {',
+    '    left: auto; right: 12px;',
+    '    width: calc(100vw - 24px);',
     '    bottom: calc(80px + env(safe-area-inset-bottom));',
-    '    height: min(560px, calc(100dvh - 108px - env(safe-area-inset-bottom)));',
-    '    max-height: min(560px, calc(100dvh - 108px - env(safe-area-inset-bottom)));',
+    '    height: min(600px, calc(100dvh - 104px - env(safe-area-inset-bottom)));',
+    '    max-height: min(600px, calc(100dvh - 104px - env(safe-area-inset-bottom)));',
     '    border-radius: 18px;',
     '  }',
-    '  #' + ROOT_ID + ' .ve-head { padding: 14px 16px; }',
-    '  #' + ROOT_ID + ' .ve-msgs { padding: 16px 14px; }',
-    /* keep the send button clear of the accessibility button on the left edge */
-    '  #' + ROOT_ID + ' .ve-input { padding-left: 58px; }',
-    /* keep the WhatsApp link clear of the accessibility button on the left edge */
-    '  #' + ROOT_ID + ' .ve-wa-row { padding: 10px 14px 0 58px; }',
+    '  #' + ROOT_ID + ' .ve-panel.is-expanded .ve-head { padding: 14px 16px; }',
+    '  #' + ROOT_ID + ' .ve-panel.is-expanded .ve-msgs { padding: 16px 14px; }',
+    /* expanded card reaches the left edge: keep send + WhatsApp clear of the accessibility button */
+    '  #' + ROOT_ID + ' .ve-panel.is-expanded .ve-input { padding-left: 58px; }',
+    '  #' + ROOT_ID + ' .ve-panel.is-expanded .ve-wa-row { padding-left: 58px; }',
     '}',
 
     /* ── Reduced motion ── */
     '@media (prefers-reduced-motion: reduce) {',
     '  #' + ROOT_ID + ' .ve-panel, #' + ROOT_ID + ' .ve-panel.open { transition: none; transform: none; }',
+    '  #' + ROOT_ID + ' .ve-expand { transition: none; }',
     '  #' + ROOT_ID + ' .ve-btn, #' + ROOT_ID + ' .ve-btn::after, #' + ROOT_ID + ' .ve-ico, #' + ROOT_ID + ' .ve-chip, #' + ROOT_ID + ' .ve-close, #' + ROOT_ID + ' .ve-input button, #' + ROOT_ID + ' .ve-wa, #' + ROOT_ID + ' .ve-wa svg { transition: none; }',
     '  #' + ROOT_ID + ' .ve-msg, #' + ROOT_ID + ' .ve-chips { animation: none; }',
     '  #' + ROOT_ID + ' .ve-btn:hover, #' + ROOT_ID + ' .ve-btn:active, #' + ROOT_ID + ' .ve-chip:hover, #' + ROOT_ID + ' .ve-wa:hover, #' + ROOT_ID + ' .ve-wa:active { transform: none; }',
@@ -268,7 +324,13 @@ const WHATSAPP_PHONE = (typeof window !== 'undefined' && window.VE_WHATSAPP_PHON
           '<div class="ve-avatar" aria-hidden="true">VE</div>' +
           '<div class="ve-titles"><h3></h3><span></span></div>' +
         '</div>' +
-        '<button class="ve-close" type="button" aria-label="סגור">×</button>' +
+        '<div class="ve-head-actions">' +
+          '<button class="ve-expand" type="button" aria-label="הרחב צ\'אט" title="הרחב צ\'אט" aria-pressed="false">' +
+            '<svg class="ve-ico-expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>' +
+            '<svg class="ve-ico-collapse" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h6v6"/><path d="M20 10h-6V4"/><path d="M14 10l7-7"/><path d="M3 21l7-7"/></svg>' +
+          '</button>' +
+          '<button class="ve-close" type="button" aria-label="סגור">×</button>' +
+        '</div>' +
       '</div>' +
       '<div class="ve-msgs"></div>' +
       '<div class="ve-wa-row">' +
@@ -287,6 +349,7 @@ const WHATSAPP_PHONE = (typeof window !== 'undefined' && window.VE_WHATSAPP_PHON
   var btn = root.querySelector('.ve-btn');
   var panel = root.querySelector('.ve-panel');
   var closeBtn = root.querySelector('.ve-close');
+  var expandBtn = root.querySelector('.ve-expand');
   var msgs = root.querySelector('.ve-msgs');
   var input = root.querySelector('.ve-input input');
   var sendBtn = root.querySelector('.ve-input button');
@@ -321,6 +384,22 @@ const WHATSAPP_PHONE = (typeof window !== 'undefined' && window.VE_WHATSAPP_PHON
     waLabel.textContent = en ? 'Send a message on WhatsApp' : 'שלח הודעה בוואטסאפ';
   }
 
+  function updateExpandButton() {
+    if (!expandBtn) return;
+    var expanded = panel.classList.contains('is-expanded');
+    var en = isEn();
+    var label = expanded ? (en ? 'Collapse chat' : 'כווץ צ\'אט') : (en ? 'Expand chat' : 'הרחב צ\'אט');
+    expandBtn.setAttribute('aria-label', label);
+    expandBtn.setAttribute('title', label);
+    expandBtn.setAttribute('aria-pressed', expanded ? 'true' : 'false');
+  }
+
+  function setExpanded(expanded) {
+    panel.classList.toggle('is-expanded', !!expanded);
+    updateExpandButton();
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
   function refreshChrome() {
     var p = currentProp();
     var en = isEn();
@@ -331,6 +410,7 @@ const WHATSAPP_PHONE = (typeof window !== 'undefined' && window.VE_WHATSAPP_PHON
     input.placeholder = en ? 'Ask about this property...' : 'שאלה על הנכס...';
     panel.setAttribute('aria-label', en ? 'ViewEstate assistant' : 'העוזר של ViewEstate');
     closeBtn.setAttribute('aria-label', en ? 'Close' : 'סגור');
+    updateExpandButton();
     sendBtn.setAttribute('aria-label', en ? 'Send' : 'שלח');
     if (btn) {
       var open = panel.classList.contains('open');
@@ -383,6 +463,7 @@ const WHATSAPP_PHONE = (typeof window !== 'undefined' && window.VE_WHATSAPP_PHON
     var p = currentProp();
     addMsg(agent.getGreeting ? agent.getGreeting(p) : agent.reply('שלום', p).text, 'bot');
     addChips();
+    msgs.scrollTop = 0;
   }
 
   function toggle(open) {
@@ -394,6 +475,7 @@ const WHATSAPP_PHONE = (typeof window !== 'undefined' && window.VE_WHATSAPP_PHON
       btn.setAttribute('aria-expanded', next ? 'true' : 'false');
     }
     if (next) {
+      setExpanded(false);
       greetIfNeeded();
       refreshChrome();
       try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
@@ -407,6 +489,9 @@ const WHATSAPP_PHONE = (typeof window !== 'undefined' && window.VE_WHATSAPP_PHON
   if (btn) btn.addEventListener('click', function () { toggle(); });
 
   closeBtn.addEventListener('click', function () { toggle(false); });
+  if (expandBtn) expandBtn.addEventListener('click', function () {
+    setExpanded(!panel.classList.contains('is-expanded'));
+  });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && panel.classList.contains('open')) toggle(false);
   });
