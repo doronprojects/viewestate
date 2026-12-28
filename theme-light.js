@@ -2,6 +2,8 @@
 // background to dark-on-light. Anything on a photo, video or dark panel is left as is.
 // Pairs with theme-light.css; remove both to return to the original dark colors.
 (function () {
+  // Pages that ship the light-mode design system (html[data-ve-light]) style themselves.
+  if (document.documentElement.hasAttribute('data-ve-light')) return;
   function rgba(c) {
     var m = c && c.match(/[\d.]+/g);
     if (!m) return null;

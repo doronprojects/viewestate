@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" data-ve-light>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -138,56 +138,240 @@
     @media (max-width:640px){ .form-grid{ grid-template-columns:1fr; } .pcard{ flex-wrap:wrap; } }
   </style>
   <link rel="stylesheet" href="theme-light.css?v=5"><!-- theme-light -->
-  <style id="ve-premium-dark">
-    body { background: #1a1814 !important; color: rgba(248, 244, 238, 0.90) !important; }
-    .site-bg { background: #1a1814 !important; }
-    .site-bg .o1, .site-bg .o2, .site-bg .o3 { opacity: 0.32; }
-    ::placeholder { color: rgba(248, 244, 238, 0.42) !important; }
-    .logo-e, .wm-e, .hero__h1 .h1-silver {
-      background-image: linear-gradient(170deg, #FFFFFF 0%, #EDEDED 55%, #B9B9B9 100%) !important;
-      color: #EDEDED !important;
-    }
-    .logo-v, .wm-v, .hero__h1 .h1-gold, .sig-accent {
-      background-image: linear-gradient(170deg, #D9BE78 0%, #C2A24E 50%, #9C7A30 100%) !important;
-      color: #C2A24E !important;
-    }
-  </style>
-  <style id="ve-premium-dark-page">
-    .wrap { background: #1a1814; }
-    .topbar { background: #16130f; }
-    .section-title, .pcard__name, .modal__title, .guide__title { color: rgba(248, 244, 238, 0.95) !important; }
-    .section-sub, .pcard__meta, .pcard__id, .field label, .field .hint, .tab, .empty, .guide__body p, .guide__body li { color: rgba(248, 244, 238, 0.74) !important; }
-    .tab.active { color: #C9A35A !important; border-bottom-color: #C9A35A; }
-    .tabs { border-bottom-color: rgba(201, 163, 90, 0.32); }
-    .banner { background: #26221c; border: 1px solid rgba(201, 163, 90, 0.45); color: rgba(248, 244, 238, 0.84) !important; }
-    .banner strong { color: #E8D5A8 !important; }
-    .pcard, .repeat-item { background: #221f1a; border: 1.5px solid #9A7230; }
-    .pcard__thumb { border: 1px solid #9A7230; }
-    .field input, .field textarea, .field select {
-      background: #26221c; border: 1px solid rgba(201, 163, 90, 0.42); color: #FAF6F0;
-    }
-    .btn-gold { border: 1px solid #C9A35A; }
-    .btn-gold:hover, .btn-dark:hover, .btn-ghost:hover, .gate button:hover { box-shadow: 0 0 16px rgba(201, 163, 90, 0.45); }
-    .btn-dark, .btn-ghost { border: 1px solid #C9A35A; color: #E8D5A8 !important; }
-    .gate button { border: 1px solid #C9A35A; }
-    .modal__box { background: #221f1a; border: 1px solid rgba(201, 163, 90, 0.40); color: rgba(248, 244, 238, 0.90); }
-    .modal__close { color: #E8D5A8; }
-    .qr-render { background: #fff !important; }
-    .qr-render canvas, .qr-render img, .qr-render svg { background: #fff; }
-    .qr-url { background: #26221c; border: 1px solid rgba(201, 163, 90, 0.36); color: rgba(248, 244, 238, 0.88); }
-    .guide__body code { background: #26221c; color: #E8D5A8; }
-  </style>
+  <style id="ve-light">
+  /* ═══════════════════════════════════════════════════════════════
+     ViewEstate admin — light-mode brokerage CMS design system.
+     White surfaces · charcoal type · single deep-navy accent.
+     Loaded last; replaces the former dark layers.
+     ═══════════════════════════════════════════════════════════════ */
+
+  html[data-ve-light] {
+    --vl-bg: #FFFFFF; --vl-bg-soft: #F7F8FA; --vl-bg-soft-2: #F3F5F8;
+    --vl-line: #E5E7EB; --vl-line-strong: #CBD5E1;
+    --vl-text: #111827; --vl-text-2: #374151; --vl-text-3: #4B5563; --vl-muted: #6B7280;
+    --vl-navy: #0F2B46; --vl-navy-hover: #183E63; --vl-navy-tint: #EEF3F8;
+    --vl-s1: 4px; --vl-s2: 8px; --vl-s3: 12px; --vl-s4: 16px; --vl-s5: 24px; --vl-s6: 32px; --vl-s7: 48px; --vl-s8: 64px; --vl-s9: 80px;
+    --vl-r-sm: 8px; --vl-r-md: 12px; --vl-r-lg: 16px; --vl-r-pill: 999px;
+    --vl-shadow: 0 4px 20px rgba(15, 43, 70, 0.06);
+    --vl-shadow-hover: 0 10px 28px rgba(15, 43, 70, 0.10);
+    --vl-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --vl-fast: 180ms;
+    --vl-font-ui: 'Heebo', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    --vl-font-display: 'Noto Serif Hebrew', 'David', Georgia, serif;
+    --vl-max: 1200px;
+    --vl-gutter: max(20px, calc((100% - var(--vl-max)) / 2));
+    /* remap the page's legacy tokens so nothing falls back to the old warm/dark palette */
+    --bg: #FFFFFF; --bg-alt: #F7F8FA; --bg-card: #F3F5F8; --bg-dark: #FFFFFF;
+    --gold: #0F2B46; --gold-light: #FFFFFF; --gold-pale: #EEF3F8; --gold-dark: #0F2B46;
+    --text: #111827; --text-mid: #374151; --text-muted: #6B7280;
+    --border: #E5E7EB; --border-md: #CBD5E1;
+    --sans: var(--vl-font-ui); --serif: var(--vl-font-display);
+    color-scheme: light;
+  }
+  html[data-ve-light] { --red: #B42318; --green: #067647; }
+  html[data-ve-light] body {
+    background: var(--vl-bg-soft) !important; color: var(--vl-text) !important;
+    font-family: var(--vl-font-ui); font-weight: 400; font-size: 15px; line-height: 1.6;
+  }
+  button, input, select, textarea { font-family: var(--vl-font-ui); }
+  html[data-ve-light] ::placeholder { color: #9CA3AF !important; }
+  ::selection { background: var(--vl-navy-tint); color: var(--vl-navy); }
+  a { color: var(--vl-navy); }
+  a:focus-visible, button:focus-visible, [tabindex]:focus-visible,
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--vl-navy); outline-offset: 2px; }
+
+  /* ── wordmark ── */
+  .gate__logo, .topbar__logo { font-family: var(--vl-font-ui); font-weight: 700; letter-spacing: 0.32em; color: var(--vl-text); }
+  .gate__logo .v, .topbar__logo .v { color: var(--vl-navy); }
+  .gate__logo .e, .topbar__logo .e { color: var(--vl-text); font-weight: 400; }
+
+  /* ── login gate ── */
+  .gate { background: var(--vl-bg-soft); gap: 0; }
+  .gate__card {
+    width: min(400px, 100%); background: var(--vl-bg); border: 1px solid var(--vl-line); border-radius: var(--vl-r-lg);
+    box-shadow: var(--vl-shadow); padding: var(--vl-s7) var(--vl-s6) var(--vl-s6);
+    display: flex; flex-direction: column; align-items: stretch; gap: var(--vl-s4); text-align: center;
+  }
+  .gate__logo { font-size: 18px; margin-bottom: var(--vl-s2); }
+  .gate h1 { font-family: var(--vl-font-display); color: var(--vl-text); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: var(--vl-s2); }
+  .gate input {
+    width: 100%; background: var(--vl-bg); color: var(--vl-text); border: 1px solid var(--vl-line-strong);
+    border-radius: var(--vl-r-sm); padding: 12px 16px; font-size: 16px; text-align: center;
+    transition: border-color var(--vl-fast) var(--vl-ease), box-shadow var(--vl-fast) var(--vl-ease);
+  }
+  .gate input:focus { outline: none; border-color: var(--vl-navy); box-shadow: 0 0 0 3px var(--vl-navy-tint); }
+  .gate button {
+    min-height: 48px; background: var(--vl-navy); color: #FFFFFF; border: 1px solid var(--vl-navy);
+    border-radius: var(--vl-r-pill); font-size: 16px; font-weight: 600; padding: 0 var(--vl-s6);
+    transition: background-color var(--vl-fast) var(--vl-ease), transform var(--vl-fast) var(--vl-ease), box-shadow var(--vl-fast) var(--vl-ease);
+  }
+  .gate button:hover { background: var(--vl-navy-hover); transform: translateY(-1px); box-shadow: 0 6px 16px rgba(15,43,70,0.18); }
+  .gate__err { color: var(--red); font-size: 13px; min-height: 0; height: auto; }
+  .gate__err:empty { display: none; }
+  html[data-ve-light] #a11y-fab { background: var(--vl-navy) !important; color: #FFFFFF !important; border-color: rgba(255,255,255,0.9) !important; box-shadow: 0 6px 18px rgba(15,43,70,0.22) !important; }
+
+  /* ── top bar ── */
+  .topbar {
+    background: rgba(255,255,255,0.96); color: var(--vl-text);
+    border-bottom: 1px solid var(--vl-line); box-shadow: 0 1px 0 rgba(15,43,70,0.02);
+    padding: var(--vl-s3) max(20px, calc((100% - 1120px) / 2)); min-height: 68px;
+    backdrop-filter: saturate(1.4) blur(8px); -webkit-backdrop-filter: saturate(1.4) blur(8px);
+  }
+  .topbar__logo { font-size: 15px; }
+  .topbar__actions { gap: var(--vl-s2); }
+  .wrap { max-width: 1120px; padding: var(--vl-s6) 20px var(--vl-s8); background: transparent; }
+
+  /* ── buttons: primary · secondary · destructive ── */
+  .btn {
+    min-height: 40px; padding: 0 var(--vl-s4); border-radius: var(--vl-r-pill);
+    font-family: var(--vl-font-ui); font-size: 14px; font-weight: 600; line-height: 1;
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--vl-s2);
+    border: 1px solid transparent; text-decoration: none; white-space: nowrap;
+    transition: background-color var(--vl-fast) var(--vl-ease), border-color var(--vl-fast) var(--vl-ease), color var(--vl-fast) var(--vl-ease), box-shadow var(--vl-fast) var(--vl-ease), transform var(--vl-fast) var(--vl-ease);
+  }
+  .btn svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .btn:active { transform: translateY(0) scale(0.98); box-shadow: none; }
+  .btn:disabled { cursor: default; }
+  .btn-gold { background: var(--vl-navy); color: #FFFFFF; border-color: var(--vl-navy); }
+  .btn-gold:hover { background: var(--vl-navy-hover); border-color: var(--vl-navy-hover); color: #FFFFFF; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(15,43,70,0.18); }
+  .btn-dark, .btn-ghost { background: var(--vl-bg); color: var(--vl-text); border-color: var(--vl-line-strong); }
+  .btn-dark:hover, .btn-ghost:hover { background: var(--vl-navy-tint); border-color: var(--vl-navy); color: var(--vl-navy); box-shadow: none; }
+  .btn-ghost:disabled:hover { background: var(--vl-bg); border-color: var(--vl-line-strong); color: var(--vl-text); }
+  .btn-danger { background: var(--vl-bg); color: var(--red); border-color: #FDA29B; }
+  .btn-danger:hover { background: #FEF3F2; color: #912018; border-color: var(--red); }
+  .btn-sm { min-height: 34px; padding: 0 var(--vl-s3); font-size: 13px; }
+  .btn-icon { width: 34px; padding: 0; }
+
+  /* ── tabs: segmented pill bar ── */
+  .tabs {
+    display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; margin-bottom: var(--vl-s6);
+    background: var(--vl-bg-soft-2); border: 1px solid var(--vl-line); border-radius: var(--vl-r-pill);
+    border-bottom: 1px solid var(--vl-line); max-width: 100%;
+  }
+  .tab {
+    min-height: 38px; padding: 0 var(--vl-s4); margin: 0; border: 0; border-radius: var(--vl-r-pill);
+    font-size: 14px; font-weight: 500; color: var(--vl-text-3); background: transparent;
+    transition: background-color var(--vl-fast) var(--vl-ease), color var(--vl-fast) var(--vl-ease);
+  }
+  .tab:hover { color: var(--vl-navy); background: rgba(255,255,255,0.7); }
+  .tab.active { background: var(--vl-navy); color: #FFFFFF; border: 0; box-shadow: 0 2px 8px rgba(15,43,70,0.18); }
+
+  /* ── banner ── */
+  .banner {
+    background: var(--vl-navy-tint); border: 1px solid #D5E0EB; border-inline-start: 3px solid var(--vl-navy);
+    color: var(--vl-text-2); border-radius: var(--vl-r-md); padding: var(--vl-s4) var(--vl-s5);
+    font-size: 14.5px; line-height: 1.7; margin-bottom: var(--vl-s6);
+  }
+  .banner strong { color: var(--vl-navy); font-weight: 600; }
+  .banner code, .guide__body code { background: var(--vl-bg); border: 1px solid var(--vl-line); color: var(--vl-text); padding: 1px 6px; border-radius: 4px; font-size: 13px; }
+
+  /* ── headings ── */
+  .section-title { font-family: var(--vl-font-display); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; color: var(--vl-text); margin-bottom: 4px; }
+  .section-sub { color: var(--vl-muted); font-size: 14px; margin-bottom: var(--vl-s5); }
+
+  /* ── property list cards ── */
+  .plist { gap: var(--vl-s3); }
+  .pcard {
+    background: var(--vl-bg); border: 1px solid var(--vl-line); border-radius: var(--vl-r-md);
+    padding: var(--vl-s4); gap: var(--vl-s4); box-shadow: 0 1px 2px rgba(15,43,70,0.04);
+    transition: box-shadow var(--vl-fast) var(--vl-ease), border-color var(--vl-fast) var(--vl-ease), transform var(--vl-fast) var(--vl-ease);
+  }
+  .pcard:hover { border-color: var(--vl-line-strong); box-shadow: var(--vl-shadow-hover); }
+  .pcard__thumb { width: 88px; height: 66px; border-radius: var(--vl-r-sm); background: var(--vl-bg-soft-2); border: 0; }
+  .pcard__name { font-family: var(--vl-font-display); font-size: 1.125rem; font-weight: 700; color: var(--vl-text); line-height: 1.35; }
+  .pcard__meta { font-size: 14px; color: var(--vl-text-3); margin-top: 2px; }
+  .pcard__id {
+    display: inline-block; margin-top: 6px; font-size: 12px; color: var(--vl-text-3);
+    background: var(--vl-bg-soft-2); border: 1px solid var(--vl-line); border-radius: 6px; padding: 1px 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .star { color: var(--vl-navy); font-size: 14px; }
+  .pcard__actions { gap: 6px; align-items: center; }
+
+  /* ── forms ── */
+  .form-grid { gap: var(--vl-s4) var(--vl-s5); }
+  .field { gap: 6px; }
+  .field label { font-size: 14px; font-weight: 500; color: var(--vl-text-2); }
+  .field .hint { font-size: 12.5px; color: var(--vl-muted); font-weight: 400; }
+  .field input, .field textarea, .field select {
+    background: var(--vl-bg); color: var(--vl-text); border: 1px solid var(--vl-line-strong);
+    border-radius: var(--vl-r-sm); padding: 10px 12px; font-size: 16px; min-height: 44px;
+    transition: border-color var(--vl-fast) var(--vl-ease), box-shadow var(--vl-fast) var(--vl-ease);
+  }
+  .field input[type="file"] { min-height: 0; padding: 8px; background: var(--vl-bg-soft); border-style: dashed; font-size: 14px; }
+  .field input[type="checkbox"] { min-height: 0; width: 18px; height: 18px; accent-color: var(--vl-navy); }
+  .field input:hover, .field textarea:hover, .field select:hover { border-color: #94A3B8; }
+  .field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--vl-navy); box-shadow: 0 0 0 3px var(--vl-navy-tint); }
+  .field textarea { line-height: 1.65; }
+  .form-actions { gap: var(--vl-s2); margin-top: var(--vl-s6); padding-top: var(--vl-s5); border-top: 1px solid var(--vl-line); }
+  .repeat-item {
+    background: var(--vl-bg); border: 1px solid var(--vl-line); border-radius: var(--vl-r-md);
+    padding: var(--vl-s7) var(--vl-s5) var(--vl-s5); margin-bottom: var(--vl-s3); box-shadow: 0 1px 2px rgba(15,43,70,0.04);
+  }
+  .repeat-item .remove { top: var(--vl-s3); left: var(--vl-s3); }
+  .empty { color: var(--vl-muted); background: var(--vl-bg); border: 1px dashed var(--vl-line-strong); border-radius: var(--vl-r-md); padding: var(--vl-s8) var(--vl-s5); }
+
+  /* ── modals ── */
+  .modal { background: rgba(17, 24, 39, 0.45); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
+  .modal__box {
+    background: var(--vl-bg); color: var(--vl-text); border: 1px solid var(--vl-line); border-radius: var(--vl-r-lg);
+    padding: var(--vl-s6); box-shadow: 0 24px 64px rgba(15, 43, 70, 0.18);
+  }
+  .modal__head { margin: calc(var(--vl-s6) * -1) calc(var(--vl-s6) * -1) var(--vl-s5); padding: var(--vl-s5) var(--vl-s6); border-bottom: 1px solid var(--vl-line); }
+  .modal__title { font-family: var(--vl-font-display); font-size: 1.375rem; color: var(--vl-text); }
+  .modal__close {
+    width: 36px; height: 36px; padding: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+    background: transparent; color: var(--vl-text-3); font-size: 0;
+    transition: background-color var(--vl-fast) var(--vl-ease), color var(--vl-fast) var(--vl-ease);
+  }
+  .modal__close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+  .modal__close:hover { background: var(--vl-bg-soft-2); color: var(--vl-text); }
+  .qr-render { background: #FFFFFF !important; border: 1px solid var(--vl-line); border-radius: var(--vl-r-md); padding: var(--vl-s4); }
+  .qr-url { background: var(--vl-bg-soft); border: 1px solid var(--vl-line); color: var(--vl-text-2); border-radius: var(--vl-r-sm); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .qr-actions { gap: var(--vl-s2); }
+
+  /* ── guide ── */
+  .guide__step { border-bottom: 1px solid var(--vl-line); padding: var(--vl-s5) 0; }
+  .guide__num { background: var(--vl-navy-tint); color: var(--vl-navy); border: 1px solid #D5E0EB; font-size: 15px; font-weight: 700; }
+  .guide__title { font-family: var(--vl-font-display); font-size: 1.125rem; color: var(--vl-text); }
+  .guide__body p, .guide__body ol, .guide__body ul, .guide__body li { color: var(--vl-text-2); font-size: 15px; }
+  .guide__body strong { color: var(--vl-navy); font-weight: 600; }
+  .guide-flow { background: var(--vl-navy); color: #FFFFFF; border-radius: var(--vl-r-md); }
+  .guide-flow span { color: #C7D7E8; }
+
+  @media (max-width: 640px) {
+    .topbar { padding: var(--vl-s3) 16px; }
+    .topbar__actions { width: 100%; }
+    .topbar__actions .btn { flex: 1 1 auto; }
+    .wrap { padding: var(--vl-s5) 16px var(--vl-s7); }
+    .tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; border-radius: var(--vl-r-md); }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab { flex: none; }
+    .pcard { align-items: flex-start; }
+    .pcard__body { flex: 1 1 calc(100% - 104px); }
+    .pcard__actions { width: 100%; justify-content: flex-start; padding-top: var(--vl-s3); border-top: 1px solid var(--vl-line); }
+    .modal { padding: 12px; }
+    .modal__box { padding: var(--vl-s5); }
+    .modal__head { margin: calc(var(--vl-s5) * -1) calc(var(--vl-s5) * -1) var(--vl-s5); padding: var(--vl-s4) var(--vl-s5); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn, .pcard, .tab, .gate button { transition: none !important; }
+    .btn:hover, .gate button:hover { transform: none !important; }
+  }
+</style>
 
 </head>
 <body>
 
   <!-- ═══════════ GATE ═══════════ -->
   <div class="gate" id="gate">
-    <div class="gate__logo"><span class="v">VIEW</span><span class="e">ESTATE</span></div>
-    <h1>כניסה לניהול</h1>
-    <input type="password" id="gatePass" placeholder="קוד גישה" autocomplete="off">
-    <div class="gate__err" id="gateErr"></div>
-    <button onclick="tryUnlock()">כניסה</button>
+    <div class="gate__card">
+      <div class="gate__logo"><span class="v">VIEW</span><span class="e">ESTATE</span></div>
+      <h1>כניסה לניהול</h1>
+      <input type="password" id="gatePass" placeholder="קוד גישה" autocomplete="off">
+      <div class="gate__err" id="gateErr"></div>
+      <button onclick="tryUnlock()">כניסה</button>
+    </div>
   </div>
 
   <!-- ═══════════ APP ═══════════ -->
@@ -195,8 +379,8 @@
     <div class="topbar">
       <div class="topbar__logo"><span class="v">VIEW</span><span class="e">ESTATE</span> · ניהול</div>
       <div class="topbar__actions">
-        <a href="index.html" target="_blank" class="btn btn-dark">צפה באתר ↗</a>
-        <button class="btn btn-dark" onclick="exportData()">⬇ ייצא data.js</button>
+        <a href="index.html" target="_blank" class="btn btn-dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>צפה באתר</a>
+        <button class="btn btn-dark" onclick="exportData()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>ייצא data.js</button>
         <button class="btn btn-gold" id="publishBtn" onclick="publishToSite()">↑ פרסם לאתר</button>
       </div>
     </div>
@@ -224,7 +408,7 @@
             <div class="section-title">נכסים</div>
             <div class="section-sub" id="propCount"></div>
           </div>
-          <button class="btn btn-gold" onclick="openPropForm()">+ נכס חדש</button>
+          <button class="btn btn-gold" onclick="openPropForm()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>נכס חדש</button>
         </div>
         <div class="plist" id="plist"></div>
       </div>
@@ -246,12 +430,12 @@
         <div class="section-title" style="margin-top:36px">סטטיסטיקות</div>
         <div class="section-sub">4 מספרים בדף הבית</div>
         <div id="statsEditor"></div>
-        <button class="btn btn-ghost btn-sm" onclick="addStat()">+ הוסף סטטיסטיקה</button>
+        <button class="btn btn-ghost btn-sm" onclick="addStat()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>הוסף סטטיסטיקה</button>
 
         <div class="section-title" style="margin-top:36px">המלצות</div>
         <div class="section-sub">ציטוטים מלקוחות</div>
         <div id="testiEditor"></div>
-        <button class="btn btn-ghost btn-sm" onclick="addTesti()">+ הוסף המלצה</button>
+        <button class="btn btn-ghost btn-sm" onclick="addTesti()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>הוסף המלצה</button>
 
         <div class="form-actions">
           <button class="btn btn-gold" onclick="saveSettings()">שמור פרטים</button>
@@ -400,7 +584,7 @@
     <div class="modal__box">
       <div class="modal__head">
         <div class="modal__title" id="propModalTitle">נכס חדש</div>
-        <button class="modal__close" onclick="closePropForm()">✕</button>
+        <button class="modal__close" onclick="closePropForm()" aria-label="סגור"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
       <form id="propForm" onsubmit="savePropForm(event)">
         <input type="hidden" id="f-origid">
@@ -456,15 +640,15 @@
     <div class="modal__box" style="max-width:440px">
       <div class="modal__head">
         <div class="modal__title">QR ושיתוף</div>
-        <button class="modal__close" onclick="closeQr()">✕</button>
+        <button class="modal__close" onclick="closeQr()" aria-label="סגור"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
       <div class="qr-box">
         <div class="qr-render" id="qrRender"></div>
         <div class="qr-url" id="qrUrl"></div>
         <div class="qr-actions">
-          <button class="btn btn-gold btn-sm" onclick="downloadQr()">⬇ הורד QR (PNG)</button>
+          <button class="btn btn-gold btn-sm" onclick="downloadQr()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>הורד QR (PNG)</button>
           <button class="btn btn-ghost btn-sm" onclick="copyUrl()">העתק קישור</button>
-          <a class="btn btn-ghost btn-sm" id="qrOpen" target="_blank">פתח דף ↗</a>
+          <a class="btn btn-ghost btn-sm" id="qrOpen" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>פתח דף</a>
         </div>
       </div>
     </div>
@@ -564,11 +748,11 @@
             <div class="pcard__id">id: ${esc(p.id)}</div>
           </div>
           <div class="pcard__actions">
-            <button class="btn btn-ghost btn-sm" onclick="moveProp(${i},-1)" ${i===0?'disabled style=opacity:.3':''}>↑</button>
-            <button class="btn btn-ghost btn-sm" onclick="moveProp(${i},1)" ${i===data.properties.length-1?'disabled style=opacity:.3':''}>↓</button>
-            <button class="btn btn-ghost btn-sm" onclick="showQr('${esc(p.id)}')">QR / קישור</button>
-            <button class="btn btn-ghost btn-sm" onclick="openPropForm('${esc(p.id)}')">ערוך</button>
-            <button class="btn btn-danger btn-sm" onclick="deleteProp('${esc(p.id)}')">מחק</button>
+            <button class="btn btn-ghost btn-sm btn-icon" aria-label="הזז למעלה" title="הזז למעלה" onclick="moveProp(${i},-1)" ${i===0?'disabled style=opacity:.3':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+            <button class="btn btn-ghost btn-sm btn-icon" aria-label="הזז למטה" title="הזז למטה" onclick="moveProp(${i},1)" ${i===data.properties.length-1?'disabled style=opacity:.3':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <button class="btn btn-ghost btn-sm" onclick="showQr('${esc(p.id)}')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M21 14v.01"/><path d="M17 21h4v-4"/></svg>QR / קישור</button>
+            <button class="btn btn-ghost btn-sm" onclick="openPropForm('${esc(p.id)}')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>ערוך</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteProp('${esc(p.id)}')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>מחק</button>
           </div>
         </div>`;
       }).join('');
@@ -930,6 +1114,6 @@ window.VIEWESTATE_DATA = `;
     document.getElementById('qrModal').addEventListener('click', function(e){ if(e.target===this) closeQr(); });
   </script>
   <script src="accessibility.js?v=2" defer></script>
-<script src="theme-light.js?v=4"></script><!-- theme-light -->
+<script src="theme-light.js?v=5"></script><!-- theme-light -->
 </body>
 </html>
