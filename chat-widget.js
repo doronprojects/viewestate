@@ -1,6 +1,6 @@
 /* ============================================================
    ViewEstate Chat Widget
-   The single floating chat button and its panel. It is always
+   The single floating chat launcher and its panel. It is always
    rendered, and it never creates a WhatsApp or contact button.
    Lead triage happens inside the panel via chat-agent.js.
    ============================================================ */
@@ -27,79 +27,196 @@
     try { window.veTrack(name, extra || {}); } catch (e) {}
   }
 
+  var EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+
   var css = [
     '#' + ROOT_ID + ' { all: initial; }',
     '#' + ROOT_ID + ' * { box-sizing: border-box; }',
+
+    /* ── Launcher ── */
     '#' + ROOT_ID + ' .ve-btn {',
-    '  position: fixed; bottom: max(20px, env(safe-area-inset-bottom)); right: 16px; z-index: 9998;',
-    '  width: 56px; height: 56px; border-radius: 50%;',
-    '  background: #1a1814; color: #E8D5A8;',
+    '  position: fixed; bottom: 24px; right: 24px; z-index: 9998;',
+    '  width: 58px; height: 58px; border-radius: 50%; padding: 0; margin: 0;',
+    '  background: radial-gradient(circle at 32% 26%, #2c2820 0%, #221f1a 46%, #1a1814 100%);',
+    '  color: #E8D5A8;',
     '  border: 1.5px solid #C9A35A;',
     '  display: flex; align-items: center; justify-content: center;',
-    '  cursor: pointer;',
-    '  box-shadow: 0 10px 28px rgba(0,0,0,0.38);',
-    '  transition: box-shadow .3s, border-color .3s, transform .3s;',
+    '  cursor: pointer; -webkit-tap-highlight-color: transparent;',
+    '  box-shadow: 0 12px 30px rgba(0,0,0,0.48), 0 2px 6px rgba(0,0,0,0.35), inset 0 1px 0 rgba(232,213,168,0.14);',
+    '  transition: transform .35s ' + EASE + ', box-shadow .35s ' + EASE + ', border-color .35s ' + EASE + ', background .35s ' + EASE + ';',
     '}',
-    '#' + ROOT_ID + ' .ve-btn:hover, #' + ROOT_ID + ' .ve-btn:focus-visible {',
-    '  border-color: #E8D5A8; box-shadow: 0 0 18px rgba(201,163,90,0.55); transform: translateY(-1px);',
+    '#' + ROOT_ID + ' .ve-btn::after {',
+    '  content: ""; position: absolute; inset: -6px; border-radius: 50%;',
+    '  border: 1px solid rgba(201,163,90,0.35); opacity: 0.9;',
+    '  transition: opacity .35s ' + EASE + ', transform .35s ' + EASE + ';',
+    '  pointer-events: none;',
     '}',
-    '#' + ROOT_ID + ' .ve-btn svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }',
+    '#' + ROOT_ID + ' .ve-btn:hover {',
+    '  transform: translateY(-2px); border-color: #E8D5A8;',
+    '  box-shadow: 0 16px 36px rgba(0,0,0,0.52), 0 0 22px rgba(201,163,90,0.5), inset 0 1px 0 rgba(232,213,168,0.2);',
+    '}',
+    '#' + ROOT_ID + ' .ve-btn:hover::after { opacity: 0; transform: scale(1.12); }',
+    '#' + ROOT_ID + ' .ve-btn:focus-visible { outline: 2px solid #E8D5A8; outline-offset: 3px; }',
+    '#' + ROOT_ID + ' .ve-btn:active { transform: translateY(0) scale(0.94); }',
+    '#' + ROOT_ID + ' .ve-btn.is-open {',
+    '  background: #C9A35A; color: #1a1814; border-color: #E8D5A8;',
+    '  box-shadow: 0 12px 30px rgba(0,0,0,0.5), 0 0 18px rgba(201,163,90,0.35);',
+    '}',
+    '#' + ROOT_ID + ' .ve-btn.is-open::after { opacity: 0; }',
+    '#' + ROOT_ID + ' .ve-ico {',
+    '  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;',
+    '  transition: opacity .32s ' + EASE + ', transform .42s ' + EASE + ';',
+    '}',
+    '#' + ROOT_ID + ' .ve-ico svg { width: 25px; height: 25px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }',
+    '#' + ROOT_ID + ' .ve-ico-chat { opacity: 1; transform: rotate(0deg) scale(1); }',
+    '#' + ROOT_ID + ' .ve-ico-close { opacity: 0; transform: rotate(-90deg) scale(0.6); }',
+    '#' + ROOT_ID + ' .ve-btn.is-open .ve-ico-chat { opacity: 0; transform: rotate(90deg) scale(0.6); }',
+    '#' + ROOT_ID + ' .ve-btn.is-open .ve-ico-close { opacity: 1; transform: rotate(0deg) scale(1); }',
+
+    /* ── Panel ── */
     '#' + ROOT_ID + ' .ve-panel {',
-    '  position: fixed; bottom: 88px; right: 16px; z-index: 9999;',
-    '  width: min(380px, calc(100vw - 28px));',
-    '  height: min(540px, calc(100vh - 112px));',
-    '  background: #1a1814; color: rgba(248,244,238,0.95);',
-    '  border: 1.5px solid #C9A35A; border-radius: 16px;',
-    '  box-shadow: 0 22px 60px rgba(0,0,0,0.5);',
-    '  display: none; flex-direction: column; overflow: hidden;',
+    '  position: fixed; bottom: 92px; right: 24px; z-index: 9999;',
+    '  width: min(380px, calc(100vw - 48px));',
+    '  height: min(600px, calc(100dvh - 120px));',
+    '  max-height: min(600px, calc(100dvh - 120px));',
+    '  background: linear-gradient(180deg, rgba(34,31,26,0.96) 0%, rgba(26,24,20,0.97) 28%);',
+    '  -webkit-backdrop-filter: blur(18px) saturate(1.1); backdrop-filter: blur(18px) saturate(1.1);',
+    '  color: rgba(248,244,238,0.95);',
+    '  border: 1px solid rgba(201,163,90,0.55); border-radius: 20px;',
+    '  box-shadow: 0 30px 70px rgba(0,0,0,0.58), 0 8px 22px rgba(0,0,0,0.38), 0 0 0 1px rgba(201,163,90,0.08), inset 0 1px 0 rgba(232,213,168,0.08);',
+    '  display: flex; flex-direction: column; overflow: hidden;',
     '  font-family: Heebo, "Noto Serif Hebrew", serif;',
     '  direction: rtl;',
+    '  transform-origin: bottom right;',
+    '  opacity: 0; visibility: hidden; pointer-events: none;',
+    '  transform: translateY(14px) scale(0.94);',
+    '  transition: opacity .34s ' + EASE + ', transform .42s ' + EASE + ', visibility 0s linear .42s;',
     '}',
-    '#' + ROOT_ID + ' .ve-panel.open { display: flex; }',
-    '#' + ROOT_ID + ' .ve-panel.ltr { direction: ltr; }',
+    '#' + ROOT_ID + ' .ve-panel.open {',
+    '  opacity: 1; visibility: visible; pointer-events: auto;',
+    '  transform: translateY(0) scale(1);',
+    '  transition: opacity .34s ' + EASE + ', transform .42s ' + EASE + ', visibility 0s linear 0s;',
+    '}',
+    '#' + ROOT_ID + ' .ve-panel.ltr { direction: ltr; transform-origin: bottom left; }',
+
+    /* Header */
     '#' + ROOT_ID + ' .ve-head {',
-    '  background: #221f1a; color: rgba(248,244,238,0.95);',
-    '  padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px;',
-    '  border-bottom: 1px solid rgba(201,163,90,0.35);',
+    '  position: relative;',
+    '  background: rgba(34,31,26,0.92); color: rgba(248,244,238,0.95);',
+    '  padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px;',
+    '  border-bottom: 1px solid rgba(201,163,90,0.28);',
     '}',
+    '#' + ROOT_ID + ' .ve-head::after {',
+    '  content: ""; position: absolute; left: 18px; right: 18px; bottom: -1px; height: 1px;',
+    '  background: linear-gradient(90deg, transparent, rgba(201,163,90,0.55), transparent);',
+    '}',
+    '#' + ROOT_ID + ' .ve-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }',
+    '#' + ROOT_ID + ' .ve-avatar {',
+    '  flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%;',
+    '  display: flex; align-items: center; justify-content: center;',
+    '  border: 1px solid rgba(201,163,90,0.6); color: #E8D5A8;',
+    '  background: radial-gradient(circle at 35% 30%, #2c2820, #1a1814);',
+    '  font-family: "Playfair Display", "Noto Serif Hebrew", serif; font-size: 14px; letter-spacing: 0.5px;',
+    '}',
+    '#' + ROOT_ID + ' .ve-titles { min-width: 0; }',
     '#' + ROOT_ID + ' .ve-head h3 {',
     '  margin: 0; font-family: "Noto Serif Hebrew", "Playfair Display", serif;',
-    '  font-size: 18px; font-weight: 700; color: #E8D5A8;',
+    '  font-size: 17px; font-weight: 700; color: #E8D5A8; letter-spacing: 0.1px; line-height: 1.25;',
     '}',
-    '#' + ROOT_ID + ' .ve-head span { display: block; margin-top: 2px; font-size: 12px; color: rgba(248,244,238,0.72); }',
+    '#' + ROOT_ID + ' .ve-head span {',
+    '  display: block; margin-top: 3px; font-size: 12px; color: rgba(248,244,238,0.68);',
+    '  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;',
+    '}',
     '#' + ROOT_ID + ' .ve-close {',
-    '  background: none; border: 1px solid rgba(201,163,90,0.45); color: #E8D5A8;',
-    '  width: 32px; height: 32px; border-radius: 50%; font-size: 18px; cursor: pointer;',
+    '  flex: 0 0 auto; background: rgba(201,163,90,0.06); border: 1px solid rgba(201,163,90,0.4); color: #E8D5A8;',
+    '  width: 32px; height: 32px; border-radius: 50%; font-size: 18px; line-height: 1; cursor: pointer; padding: 0;',
+    '  display: flex; align-items: center; justify-content: center;',
+    '  transition: background .25s ' + EASE + ', border-color .25s ' + EASE + ', transform .25s ' + EASE + ';',
     '}',
+    '#' + ROOT_ID + ' .ve-close:hover { background: rgba(201,163,90,0.16); border-color: #E8D5A8; }',
+    '#' + ROOT_ID + ' .ve-close:active { transform: scale(0.92); }',
+    '#' + ROOT_ID + ' .ve-close:focus-visible { outline: 2px solid #E8D5A8; outline-offset: 2px; }',
+
+    /* Messages */
     '#' + ROOT_ID + ' .ve-msgs {',
-    '  flex: 1; overflow-y: auto; padding: 14px 12px;',
-    '  display: flex; flex-direction: column; gap: 10px; background: #1a1814;',
+    '  flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 18px 16px;',
+    '  display: flex; flex-direction: column; gap: 10px;',
+    '  background: transparent;',
+    '  scrollbar-width: thin; scrollbar-color: rgba(201,163,90,0.45) transparent;',
     '}',
-    '#' + ROOT_ID + ' .ve-msg { max-width: 88%; padding: 10px 13px; border-radius: 12px; font-size: 14px; line-height: 1.65; white-space: pre-line; }',
-    '#' + ROOT_ID + ' .ve-msg.bot { background: #26221c; color: rgba(248,244,238,0.95); align-self: flex-start; border: 1px solid rgba(201,163,90,0.22); }',
-    '#' + ROOT_ID + ' .ve-msg.user { background: #C9A35A; color: #1a1814; align-self: flex-end; }',
-    '#' + ROOT_ID + ' .ve-chips { display: flex; flex-wrap: wrap; gap: 8px; }',
-    '#' + ROOT_ID + ' .ve-chip, #' + ROOT_ID + ' .ve-handoff {',
-    '  border: 1px solid #C9A35A; background: #221f1a; color: #E8D5A8;',
-    '  border-radius: 999px; padding: 8px 12px; font-size: 13px; cursor: pointer;',
+    '#' + ROOT_ID + ' .ve-msgs::-webkit-scrollbar { width: 6px; }',
+    '#' + ROOT_ID + ' .ve-msgs::-webkit-scrollbar-thumb { background: rgba(201,163,90,0.45); border-radius: 6px; }',
+    '#' + ROOT_ID + ' .ve-msg {',
+    '  max-width: 86%; padding: 10px 14px; border-radius: 16px; font-size: 14px; line-height: 1.65;',
+    '  white-space: pre-line; overflow-wrap: anywhere;',
+    '  animation: ve-msg-in .38s ' + EASE + ' both;',
     '}',
-    '#' + ROOT_ID + ' .ve-chip:hover, #' + ROOT_ID + ' .ve-handoff:hover { box-shadow: 0 0 14px rgba(201,163,90,0.4); border-color: #E8D5A8; }',
+    '#' + ROOT_ID + ' .ve-msg.bot {',
+    '  background: #26221c; color: rgba(248,244,238,0.95); align-self: flex-start;',
+    '  border: 1px solid rgba(201,163,90,0.2); border-start-start-radius: 6px;',
+    '}',
+    '#' + ROOT_ID + ' .ve-msg.user {',
+    '  background: linear-gradient(135deg, #D4B06A, #C9A35A); color: #1a1814; align-self: flex-end;',
+    '  border-start-end-radius: 6px; box-shadow: 0 4px 14px rgba(201,163,90,0.18);',
+    '}',
+    '@keyframes ve-msg-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }',
+
+    /* Chips */
+    '#' + ROOT_ID + ' .ve-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; animation: ve-msg-in .38s ' + EASE + ' both; }',
+    '#' + ROOT_ID + ' .ve-chip {',
+    '  border: 1px solid rgba(201,163,90,0.7); background: rgba(34,31,26,0.9); color: #E8D5A8;',
+    '  border-radius: 999px; padding: 7px 13px; font-size: 13px; line-height: 1.3; cursor: pointer; font-family: inherit;',
+    '  transition: background .25s ' + EASE + ', border-color .25s ' + EASE + ', box-shadow .25s ' + EASE + ', transform .25s ' + EASE + ';',
+    '}',
+    '#' + ROOT_ID + ' .ve-chip:hover { background: rgba(201,163,90,0.14); border-color: #E8D5A8; box-shadow: 0 0 14px rgba(201,163,90,0.28); transform: translateY(-1px); }',
+    '#' + ROOT_ID + ' .ve-chip:active { transform: scale(0.97); }',
+    '#' + ROOT_ID + ' .ve-chip:focus-visible { outline: 2px solid #E8D5A8; outline-offset: 2px; }',
+
+    /* Composer */
     '#' + ROOT_ID + ' .ve-input {',
-    '  display: flex; gap: 8px; padding: 10px 12px;',
-    '  background: #221f1a; border-top: 1px solid rgba(201,163,90,0.28);',
+    '  display: flex; gap: 8px; padding: 12px 14px;',
+    '  background: rgba(34,31,26,0.94); border-top: 1px solid rgba(201,163,90,0.24);',
     '}',
     '#' + ROOT_ID + ' .ve-input input {',
-    '  flex: 1; min-width: 0; background: #26221c; border: 1px solid rgba(201,163,90,0.35);',
-    '  color: rgba(248,244,238,0.95); padding: 10px 12px; border-radius: 10px; font-size: 14px;',
+    '  flex: 1; min-width: 0; background: #1a1814; border: 1px solid rgba(201,163,90,0.32);',
+    '  color: rgba(248,244,238,0.95); padding: 11px 14px; border-radius: 12px; font-size: 14px; font-family: inherit;',
+    '  transition: border-color .25s ' + EASE + ', box-shadow .25s ' + EASE + ';',
     '}',
-    '#' + ROOT_ID + ' .ve-input input:focus { outline: none; border-color: #C9A35A; box-shadow: 0 0 0 2px rgba(201,163,90,0.2); }',
+    '#' + ROOT_ID + ' .ve-input input::placeholder { color: rgba(248,244,238,0.42); }',
+    '#' + ROOT_ID + ' .ve-input input:focus { outline: none; border-color: #C9A35A; box-shadow: 0 0 0 3px rgba(201,163,90,0.18); }',
     '#' + ROOT_ID + ' .ve-input button {',
-    '  background: #C9A35A; color: #1a1814; border: none; border-radius: 10px;',
-    '  padding: 0 14px; font-size: 15px; font-weight: 700; cursor: pointer;',
+    '  flex: 0 0 auto; width: 44px; background: #C9A35A; color: #1a1814; border: none; border-radius: 12px;',
+    '  display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;',
+    '  transition: background .25s ' + EASE + ', transform .25s ' + EASE + ', box-shadow .25s ' + EASE + ';',
     '}',
-    '@media (max-width: 480px) {',
-    '  #' + ROOT_ID + ' .ve-panel { bottom: 84px; right: 8px; left: 8px; width: auto; height: min(72vh, calc(100vh - 104px)); border-radius: 16px; }',
-    '  #' + ROOT_ID + ' .ve-btn { bottom: max(16px, env(safe-area-inset-bottom)); right: 14px; }',
+    '#' + ROOT_ID + ' .ve-input button svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }',
+    '#' + ROOT_ID + ' .ve-panel:not(.ltr) .ve-input button svg { transform: scaleX(-1); }',
+    '#' + ROOT_ID + ' .ve-input button:hover { background: #E8D5A8; box-shadow: 0 0 14px rgba(201,163,90,0.35); }',
+    '#' + ROOT_ID + ' .ve-input button:active { transform: scale(0.94); }',
+    '#' + ROOT_ID + ' .ve-input button:focus-visible { outline: 2px solid #E8D5A8; outline-offset: 2px; }',
+
+    /* ── Mobile ── */
+    '@media (max-width: 640px) {',
+    '  #' + ROOT_ID + ' .ve-btn { bottom: calc(18px + env(safe-area-inset-bottom)); right: 16px; width: 56px; height: 56px; }',
+    '  #' + ROOT_ID + ' .ve-panel {',
+    '    left: 12px; right: 12px; width: auto;',
+    '    bottom: calc(80px + env(safe-area-inset-bottom));',
+    '    height: min(560px, calc(100dvh - 108px - env(safe-area-inset-bottom)));',
+    '    max-height: min(560px, calc(100dvh - 108px - env(safe-area-inset-bottom)));',
+    '    border-radius: 18px;',
+    '  }',
+    '  #' + ROOT_ID + ' .ve-head { padding: 14px 16px; }',
+    '  #' + ROOT_ID + ' .ve-msgs { padding: 16px 14px; }',
+    /* keep the send button clear of the accessibility button on the left edge */
+    '  #' + ROOT_ID + ' .ve-input { padding-left: 58px; }',
+    '}',
+
+    /* ── Reduced motion ── */
+    '@media (prefers-reduced-motion: reduce) {',
+    '  #' + ROOT_ID + ' .ve-panel, #' + ROOT_ID + ' .ve-panel.open { transition: none; transform: none; }',
+    '  #' + ROOT_ID + ' .ve-btn, #' + ROOT_ID + ' .ve-btn::after, #' + ROOT_ID + ' .ve-ico, #' + ROOT_ID + ' .ve-chip, #' + ROOT_ID + ' .ve-close, #' + ROOT_ID + ' .ve-input button { transition: none; }',
+    '  #' + ROOT_ID + ' .ve-msg, #' + ROOT_ID + ' .ve-chips { animation: none; }',
+    '  #' + ROOT_ID + ' .ve-btn:hover, #' + ROOT_ID + ' .ve-btn:active, #' + ROOT_ID + ' .ve-chip:hover { transform: none; }',
     '}'
   ].join('\n');
 
@@ -110,18 +227,22 @@
   var root = document.createElement('div');
   root.id = ROOT_ID;
   root.innerHTML =
-    '<button class="ve-btn" type="button" aria-label="צ\'אט" aria-haspopup="dialog" aria-expanded="false">' +
-      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>' +
+    '<button class="ve-btn" type="button" aria-label="צ\'אט" aria-haspopup="dialog" aria-expanded="false" aria-controls="ve-chat-panel">' +
+      '<span class="ve-ico ve-ico-chat" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>' +
+      '<span class="ve-ico ve-ico-close" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>' +
     '</button>' +
-    '<div class="ve-panel" role="dialog" aria-label="ViewEstate chat">' +
+    '<div class="ve-panel" id="ve-chat-panel" role="dialog" aria-label="העוזר של ViewEstate" aria-hidden="true">' +
       '<div class="ve-head">' +
-        '<div><h3></h3><span></span></div>' +
+        '<div class="ve-brand">' +
+          '<div class="ve-avatar" aria-hidden="true">VE</div>' +
+          '<div class="ve-titles"><h3></h3><span></span></div>' +
+        '</div>' +
         '<button class="ve-close" type="button" aria-label="סגור">×</button>' +
       '</div>' +
       '<div class="ve-msgs"></div>' +
       '<div class="ve-input">' +
         '<input type="text" autocomplete="off">' +
-        '<button type="button" aria-label="שלח">➤</button>' +
+        '<button type="button" aria-label="שלח"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></button>' +
       '</div>' +
     '</div>';
   document.body.appendChild(root);
@@ -147,7 +268,13 @@
     title.textContent = en ? 'ViewEstate assistant' : 'העוזר של ViewEstate';
     subtitle.textContent = p ? (en && p.name_en ? p.name_en : p.name) : (en ? 'Property' : 'נכס');
     input.placeholder = en ? 'Ask about this property...' : 'שאלה על הנכס...';
-    if (btn) btn.setAttribute('aria-label', en ? 'Chat' : 'צ\'אט');
+    panel.setAttribute('aria-label', en ? 'ViewEstate assistant' : 'העוזר של ViewEstate');
+    closeBtn.setAttribute('aria-label', en ? 'Close' : 'סגור');
+    sendBtn.setAttribute('aria-label', en ? 'Send' : 'שלח');
+    if (btn) {
+      var open = panel.classList.contains('open');
+      btn.setAttribute('aria-label', en ? (open ? 'Close chat' : 'Chat') : (open ? 'סגירת הצ\'אט' : 'צ\'אט'));
+    }
   }
 
   function addMsg(text, who) {
@@ -200,18 +327,28 @@
   function toggle(open) {
     var next = open !== undefined ? open : !panel.classList.contains('open');
     panel.classList.toggle('open', next);
-    if (btn) btn.setAttribute('aria-expanded', next ? 'true' : 'false');
+    panel.setAttribute('aria-hidden', next ? 'false' : 'true');
+    if (btn) {
+      btn.classList.toggle('is-open', next);
+      btn.setAttribute('aria-expanded', next ? 'true' : 'false');
+    }
     if (next) {
       greetIfNeeded();
       refreshChrome();
-      input.focus();
+      try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
       track('chat_open', { property_id: currentProp() && currentProp().id });
+    } else {
+      refreshChrome();
+      if (btn && panel.contains(document.activeElement)) btn.focus({ preventScroll: true });
     }
   }
 
   if (btn) btn.addEventListener('click', function () { toggle(); });
 
   closeBtn.addEventListener('click', function () { toggle(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && panel.classList.contains('open')) toggle(false);
+  });
   sendBtn.addEventListener('click', function () {
     var text = (input.value || '').trim();
     input.value = '';
