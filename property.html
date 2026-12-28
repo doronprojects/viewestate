@@ -1592,42 +1592,6 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
           </div>
         </section>
 
-        <div class="sec-lead">
-          <div class="sec-lead__head">
-            <div class="sec-lead__eyebrow">${t('lead_eyebrow')}</div>
-            <h2>${t('lead_h')}</h2>
-            <p class="sec-lead__sub">${t('lead_sub')}</p>
-          </div>
-          <form class="lead-form" id="leadForm">
-            <div class="lead-field">
-              <label for="lf-name">${t('f_name')}</label>
-              <input type="text" id="lf-name" name="name" autocomplete="name" placeholder="${esc(t('f_name_ph'))}" required>
-            </div>
-            <div class="lead-field">
-              <label for="lf-phone">${t('f_phone')}</label>
-              <input type="tel" id="lf-phone" name="tel" autocomplete="tel" placeholder="${esc(t('f_phone_ph'))}" required>
-            </div>
-            <div class="lead-field">
-              <label for="lf-interest">${t('f_interest')}</label>
-              <select id="lf-interest">
-                <option>${t('opt_buy')}</option>
-                <option>${t('opt_info')}</option>
-                <option>${t('opt_visit')}</option>
-                <option>${t('opt_general')}</option>
-              </select>
-            </div>
-            <div class="lead-field">
-              <label for="lf-msg">${t('f_msg')}</label>
-              <textarea id="lf-msg" placeholder="${esc(t('f_msg_ph'))}"></textarea>
-            </div>
-            <button type="submit" class="lead-submit">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.944-1.418A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
-              ${LANG === 'en' ? 'Send to ' + esc(agentNm) + ' on WhatsApp' : 'שלח/י ל' + esc(agentNm) + ' בוואטסאפ'}
-            </button>
-            <p class="lead-note">${LANG === 'en' ? "Your details go directly to " + esc(agentNm) + "'s WhatsApp" : 'הפרטים נשלחים ישירות לוואטסאפ של ' + esc(agentNm)}</p>
-          </form>
-        </div>
-
         <footer class="prop-footer">
           <div class="prop-footer__links">
             <a href="index.html">${t('back')}</a>
@@ -1636,15 +1600,7 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
           </div>
           <p class="prop-footer__disclaimer">${t('foot_disclaimer')}</p>
         </footer>
-      </main>
-
-      <div class="cta-bar">
-        <a href="${waHref}" class="cta-wa" target="_blank" rel="noopener">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.944-1.418A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
-          ${LANG === 'en' ? 'Message ' + esc(agentNm) : 'שלח הודעה ל' + esc(agentNm)}
-        </a>
-        <a href="tel:+${esc(AGENT.whatsapp || '')}" class="cta-call" aria-label="${esc(t('aria_call'))}"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg></a>
-      </div>`;
+      </main>`;
 
       var earlyVid = window.__veEarlyVid;
       if (earlyVid && p.video) {
@@ -1812,7 +1768,7 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
     function loadDeferredScripts() {
       if (window.__veDeferredScripts) return;
       window.__veDeferredScripts = true;
-      var files = ['chat-agent.js?v=1', 'chat-widget.js?v=1', 'tracking.js?v=1'];
+      var files = ['chat-agent.js?v=2', 'chat-widget.js?v=2', 'tracking.js?v=1'];
       (function next(i) {
         if (i >= files.length) return;
         var s = document.createElement('script');

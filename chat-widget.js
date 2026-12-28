@@ -1,7 +1,8 @@
 /* ============================================================
    ViewEstate Chat Widget
-   AI chat bubble and panel only. It does not create a WhatsApp
-   button. Buying-intent handoff uses the existing page link.
+   The single floating chat button and its panel. It is always
+   rendered, and it never creates a WhatsApp or contact button.
+   Lead triage happens inside the panel via chat-agent.js.
    ============================================================ */
 
 (function () {
@@ -30,7 +31,7 @@
     '#' + ROOT_ID + ' { all: initial; }',
     '#' + ROOT_ID + ' * { box-sizing: border-box; }',
     '#' + ROOT_ID + ' .ve-btn {',
-    '  position: fixed; bottom: 92px; right: 16px; z-index: 9998;',
+    '  position: fixed; bottom: max(20px, env(safe-area-inset-bottom)); right: 16px; z-index: 9998;',
     '  width: 56px; height: 56px; border-radius: 50%;',
     '  background: #1a1814; color: #E8D5A8;',
     '  border: 1.5px solid #C9A35A;',
@@ -44,9 +45,9 @@
     '}',
     '#' + ROOT_ID + ' .ve-btn svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }',
     '#' + ROOT_ID + ' .ve-panel {',
-    '  position: fixed; bottom: 160px; right: 16px; z-index: 9999;',
+    '  position: fixed; bottom: 88px; right: 16px; z-index: 9999;',
     '  width: min(380px, calc(100vw - 28px));',
-    '  height: min(540px, calc(100vh - 190px));',
+    '  height: min(540px, calc(100vh - 112px));',
     '  background: #1a1814; color: rgba(248,244,238,0.95);',
     '  border: 1.5px solid #C9A35A; border-radius: 16px;',
     '  box-shadow: 0 22px 60px rgba(0,0,0,0.5);',
@@ -74,7 +75,7 @@
     '  flex: 1; overflow-y: auto; padding: 14px 12px;',
     '  display: flex; flex-direction: column; gap: 10px; background: #1a1814;',
     '}',
-    '#' + ROOT_ID + ' .ve-msg { max-width: 88%; padding: 10px 13px; border-radius: 12px; font-size: 14px; line-height: 1.65; }',
+    '#' + ROOT_ID + ' .ve-msg { max-width: 88%; padding: 10px 13px; border-radius: 12px; font-size: 14px; line-height: 1.65; white-space: pre-line; }',
     '#' + ROOT_ID + ' .ve-msg.bot { background: #26221c; color: rgba(248,244,238,0.95); align-self: flex-start; border: 1px solid rgba(201,163,90,0.22); }',
     '#' + ROOT_ID + ' .ve-msg.user { background: #C9A35A; color: #1a1814; align-self: flex-end; }',
     '#' + ROOT_ID + ' .ve-chips { display: flex; flex-wrap: wrap; gap: 8px; }',
@@ -96,10 +97,9 @@
     '  background: #C9A35A; color: #1a1814; border: none; border-radius: 10px;',
     '  padding: 0 14px; font-size: 15px; font-weight: 700; cursor: pointer;',
     '}',
-    '.ve-wa-highlight { outline: 3px solid #C9A35A !important; outline-offset: 3px; box-shadow: 0 0 22px rgba(201,163,90,0.75) !important; }',
     '@media (max-width: 480px) {',
-    '  #' + ROOT_ID + ' .ve-panel { bottom: 84px; right: 8px; left: 8px; width: auto; height: min(68vh, calc(100vh - 170px)); border-radius: 16px; }',
-    '  #' + ROOT_ID + ' .ve-btn { bottom: 88px; right: 14px; }',
+    '  #' + ROOT_ID + ' .ve-panel { bottom: 84px; right: 8px; left: 8px; width: auto; height: min(72vh, calc(100vh - 104px)); border-radius: 16px; }',
+    '  #' + ROOT_ID + ' .ve-btn { bottom: max(16px, env(safe-area-inset-bottom)); right: 14px; }',
     '}'
   ].join('\n');
 
@@ -109,16 +109,10 @@
 
   var root = document.createElement('div');
   root.id = ROOT_ID;
-  function doronCta() {
-    return document.querySelector('a.cta-wa') || document.querySelector('a[href*="wa.me"]');
-  }
-  var useDoronCta = !!doronCta();
-
   root.innerHTML =
-    (useDoronCta ? '' :
-    '<button class="ve-btn" type="button" aria-label="צ\'אט">' +
+    '<button class="ve-btn" type="button" aria-label="צ\'אט" aria-haspopup="dialog" aria-expanded="false">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>' +
-    '</button>') +
+    '</button>' +
     '<div class="ve-panel" role="dialog" aria-label="ViewEstate chat">' +
       '<div class="ve-head">' +
         '<div><h3></h3><span></span></div>' +
@@ -165,9 +159,10 @@
     return d;
   }
 
-  function addChips() {
+  function addChips(custom) {
     var p = currentProp();
-    var prompts = agent.getQuickPrompts ? agent.getQuickPrompts(p) : [];
+    var prompts = custom && custom.length ? custom : (agent.getQuickPrompts ? agent.getQuickPrompts(p) : []);
+    if (!prompts.length) return;
     var wrap = document.createElement('div');
     wrap.className = 've-chips';
     prompts.forEach(function (item) {
@@ -182,51 +177,14 @@
     msgs.scrollTop = msgs.scrollHeight;
   }
 
-  function findExistingWhatsApp() {
-    return document.querySelector('a.cta-wa[href*="wa.me"]') || document.querySelector('a[href*="wa.me"]');
-  }
-
-  function handoffToExistingWhatsApp() {
-    var link = findExistingWhatsApp();
-    if (link) {
-      link.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      link.classList.add('ve-wa-highlight');
-      setTimeout(function () { link.classList.remove('ve-wa-highlight'); }, 2400);
-      bypassWaIntercept = true;
-      var waUrl = link.href;
-      var popup = null;
-      try { popup = window.open(waUrl, '_blank', 'noopener'); } catch (err) { popup = null; }
-      if (!popup) link.click();
-      bypassWaIntercept = false;
-      track('chat_whatsapp_handoff', { property_id: currentProp() && currentProp().id });
-      return true;
-    }
-    var form = document.getElementById('leadForm');
-    if (form) {
-      form.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      var field = form.querySelector('input, textarea');
-      if (field) field.focus();
-    }
-    return false;
-  }
-
-  function addHandoff() {
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 've-handoff';
-    b.textContent = isEn() ? 'Connect me with Doron' : 'העבר אותי לדורון בוואטסאפ';
-    b.addEventListener('click', handoffToExistingWhatsApp);
-    msgs.appendChild(b);
-    msgs.scrollTop = msgs.scrollHeight;
-  }
-
   function ask(text) {
     text = String(text || '').trim();
     if (!text) return;
     addMsg(text, 'user');
     var res = agent.reply(text, currentProp());
     addMsg(res.text, 'bot');
-    if (res.buyingIntent || res.handoff === 'whatsapp') addHandoff();
+    if (res.chips && res.chips.length) addChips(res.chips);
+    else if (res.leadCompleted) addChips();
     track('chat_message', { property_id: currentProp() && currentProp().id, buyingIntent: !!res.buyingIntent });
   }
 
@@ -242,6 +200,7 @@
   function toggle(open) {
     var next = open !== undefined ? open : !panel.classList.contains('open');
     panel.classList.toggle('open', next);
+    if (btn) btn.setAttribute('aria-expanded', next ? 'true' : 'false');
     if (next) {
       greetIfNeeded();
       refreshChrome();
@@ -252,15 +211,6 @@
 
   if (btn) btn.addEventListener('click', function () { toggle(); });
 
-  var bypassWaIntercept = false;
-  document.addEventListener('click', function (e) {
-    var link = e.target && e.target.closest ? e.target.closest('a.cta-wa, a[href*="wa.me"]') : null;
-    if (!link) return;
-    if (bypassWaIntercept) return;
-    e.preventDefault();
-    e.stopPropagation();
-    toggle(true);
-  }, true);
   closeBtn.addEventListener('click', function () { toggle(false); });
   sendBtn.addEventListener('click', function () {
     var text = (input.value || '').trim();
