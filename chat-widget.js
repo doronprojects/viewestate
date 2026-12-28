@@ -1,3 +1,6 @@
+/* Configurable WhatsApp number (international format, digits only). */
+const WHATSAPP_PHONE = (typeof window !== 'undefined' && window.VE_WHATSAPP_PHONE) || '972502448682';
+
 /* ============================================================
    ViewEstate Chat Widget
    The single floating chat launcher and its panel. It is always
@@ -195,6 +198,32 @@
     '#' + ROOT_ID + ' .ve-input button:active { transform: scale(0.94); }',
     '#' + ROOT_ID + ' .ve-input button:focus-visible { outline: 2px solid #E8D5A8; outline-offset: 2px; }',
 
+    /* ── WhatsApp send-message link (inside the panel only) ── */
+    '#' + ROOT_ID + ' .ve-wa-row {',
+    '  padding: 10px 14px 0; background: rgba(34,31,26,0.94);',
+    '  border-top: 1px solid rgba(201,163,90,0.24);',
+    '}',
+    '#' + ROOT_ID + ' .ve-wa {',
+    '  display: flex; align-items: center; justify-content: center; gap: 9px;',
+    '  width: 100%; min-height: 42px; padding: 9px 16px;',
+    '  border-radius: 12px; text-decoration: none;',
+    '  background: linear-gradient(180deg, #26221c, #221f1a); color: #E8D5A8;',
+    '  border: 1px solid rgba(201,163,90,0.7);',
+    '  font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1.3;',
+    '  box-shadow: 0 4px 14px rgba(0,0,0,0.28), inset 0 1px 0 rgba(232,213,168,0.08);',
+    '  transition: transform .25s ' + EASE + ', border-color .25s ' + EASE + ', box-shadow .25s ' + EASE + ', background .25s ' + EASE + ';',
+    '}',
+    '#' + ROOT_ID + ' .ve-wa svg { width: 18px; height: 18px; flex: 0 0 auto; fill: #C9A35A; transition: fill .25s ' + EASE + '; }',
+    '#' + ROOT_ID + ' .ve-wa:hover {',
+    '  transform: translateY(-1px); border-color: #E8D5A8; color: #F3E6C4;',
+    '  background: linear-gradient(180deg, #2c2820, #26221c);',
+    '  box-shadow: 0 8px 20px rgba(0,0,0,0.34), 0 0 16px rgba(201,163,90,0.32);',
+    '}',
+    '#' + ROOT_ID + ' .ve-wa:hover svg { fill: #E8D5A8; }',
+    '#' + ROOT_ID + ' .ve-wa:active { transform: translateY(0) scale(0.985); }',
+    '#' + ROOT_ID + ' .ve-wa:focus-visible { outline: 2px solid #E8D5A8; outline-offset: 2px; }',
+    '#' + ROOT_ID + ' .ve-wa-row + .ve-input { border-top: none; padding-top: 10px; }',
+
     /* ── Mobile ── */
     '@media (max-width: 640px) {',
     '  #' + ROOT_ID + ' .ve-btn { bottom: calc(18px + env(safe-area-inset-bottom)); right: 16px; width: 56px; height: 56px; }',
@@ -209,14 +238,16 @@
     '  #' + ROOT_ID + ' .ve-msgs { padding: 16px 14px; }',
     /* keep the send button clear of the accessibility button on the left edge */
     '  #' + ROOT_ID + ' .ve-input { padding-left: 58px; }',
+    /* keep the WhatsApp link clear of the accessibility button on the left edge */
+    '  #' + ROOT_ID + ' .ve-wa-row { padding: 10px 14px 0 58px; }',
     '}',
 
     /* ── Reduced motion ── */
     '@media (prefers-reduced-motion: reduce) {',
     '  #' + ROOT_ID + ' .ve-panel, #' + ROOT_ID + ' .ve-panel.open { transition: none; transform: none; }',
-    '  #' + ROOT_ID + ' .ve-btn, #' + ROOT_ID + ' .ve-btn::after, #' + ROOT_ID + ' .ve-ico, #' + ROOT_ID + ' .ve-chip, #' + ROOT_ID + ' .ve-close, #' + ROOT_ID + ' .ve-input button { transition: none; }',
+    '  #' + ROOT_ID + ' .ve-btn, #' + ROOT_ID + ' .ve-btn::after, #' + ROOT_ID + ' .ve-ico, #' + ROOT_ID + ' .ve-chip, #' + ROOT_ID + ' .ve-close, #' + ROOT_ID + ' .ve-input button, #' + ROOT_ID + ' .ve-wa, #' + ROOT_ID + ' .ve-wa svg { transition: none; }',
     '  #' + ROOT_ID + ' .ve-msg, #' + ROOT_ID + ' .ve-chips { animation: none; }',
-    '  #' + ROOT_ID + ' .ve-btn:hover, #' + ROOT_ID + ' .ve-btn:active, #' + ROOT_ID + ' .ve-chip:hover { transform: none; }',
+    '  #' + ROOT_ID + ' .ve-btn:hover, #' + ROOT_ID + ' .ve-btn:active, #' + ROOT_ID + ' .ve-chip:hover, #' + ROOT_ID + ' .ve-wa:hover, #' + ROOT_ID + ' .ve-wa:active { transform: none; }',
     '}'
   ].join('\n');
 
@@ -240,6 +271,12 @@
         '<button class="ve-close" type="button" aria-label="סגור">×</button>' +
       '</div>' +
       '<div class="ve-msgs"></div>' +
+      '<div class="ve-wa-row">' +
+        '<a class="ve-wa" target="_blank" rel="noopener noreferrer">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.944-1.418A9.953 9.953 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18.2c-1.49 0-2.95-.4-4.226-1.157l-.303-.18-2.934.842.783-2.86-.197-.313A8.16 8.16 0 0 1 3.8 12c0-4.522 3.678-8.2 8.2-8.2s8.2 3.678 8.2 8.2-3.678 8.2-8.2 8.2z"/></svg>' +
+          '<span class="ve-wa-label">שלח הודעה בוואטסאפ</span>' +
+        '</a>' +
+      '</div>' +
       '<div class="ve-input">' +
         '<input type="text" autocomplete="off">' +
         '<button type="button" aria-label="שלח"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></button>' +
@@ -255,15 +292,39 @@
   var sendBtn = root.querySelector('.ve-input button');
   var title = root.querySelector('.ve-head h3');
   var subtitle = root.querySelector('.ve-head span');
+  var waLink = root.querySelector('.ve-wa');
+  var waLabel = root.querySelector('.ve-wa-label');
   var greeted = false;
 
   function currentProp() {
     return agent.getCurrentProperty ? agent.getCurrentProperty() : agent.currentProperty();
   }
 
+  function whatsappPhone() {
+    var raw = (typeof window !== 'undefined' && window.VE_WHATSAPP_PHONE) || WHATSAPP_PHONE || '';
+    return String(raw).replace(/\D/g, '');
+  }
+
+  function updateWhatsAppLink() {
+    if (!waLink) return;
+    var p = currentProp();
+    var en = isEn();
+    var title = p ? (p.name || p.name_en || '') : '';
+    var text;
+    if (en) {
+      var titleEn = p ? (p.name_en || p.name || '') : '';
+      text = titleEn ? 'Hi, I would like more details about ' + titleEn : 'Hi, I would like more details about a property on ViewEstate';
+    } else {
+      text = title ? 'היי, אשמח לפרטים נוספים על ' + title : 'היי, אשמח לפרטים נוספים על נכס ב-ViewEstate';
+    }
+    waLink.href = 'https://wa.me/' + whatsappPhone() + '?text=' + encodeURIComponent(text);
+    waLabel.textContent = en ? 'Send a message on WhatsApp' : 'שלח הודעה בוואטסאפ';
+  }
+
   function refreshChrome() {
     var p = currentProp();
     var en = isEn();
+    updateWhatsAppLink();
     panel.classList.toggle('ltr', en);
     title.textContent = en ? 'ViewEstate assistant' : 'העוזר של ViewEstate';
     subtitle.textContent = p ? (en && p.name_en ? p.name_en : p.name) : (en ? 'Property' : 'נכס');
