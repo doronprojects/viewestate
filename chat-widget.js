@@ -183,7 +183,7 @@ const WHATSAPP_PHONE = (typeof window !== 'undefined' && window.VE_WHATSAPP_PHON
     '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-wa svg { width: 16px; height: 16px; }',
     '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-input { padding: 6px 8px 7px; gap: 6px; }',
     '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-wa-row + .ve-input { padding-top: 6px; }',
-    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-input input { padding: 7px 10px; font-size: 12.5px; border-radius: 10px; }',
+    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-input input { padding: 7px 10px; font-size: 16px; border-radius: 10px; }',
     '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-input button { width: 34px; border-radius: 10px; }',
 
     /* Messages */
@@ -228,7 +228,7 @@ const WHATSAPP_PHONE = (typeof window !== 'undefined' && window.VE_WHATSAPP_PHON
     '}',
     '#' + ROOT_ID + ' .ve-input input {',
     '  flex: 1; min-width: 0; background: #1a1814; border: 1px solid rgba(201,163,90,0.32);',
-    '  color: rgba(248,244,238,0.95); padding: 11px 14px; border-radius: 12px; font-size: 14px; font-family: inherit;',
+    '  color: rgba(248,244,238,0.95); padding: 11px 14px; border-radius: 12px; font-size: 16px; font-family: inherit;',
     '  transition: border-color .25s ' + EASE + ', box-shadow .25s ' + EASE + ';',
     '}',
     '#' + ROOT_ID + ' .ve-input input::placeholder { color: rgba(248,244,238,0.42); }',
@@ -478,7 +478,6 @@ const WHATSAPP_PHONE = (typeof window !== 'undefined' && window.VE_WHATSAPP_PHON
       setExpanded(false);
       greetIfNeeded();
       refreshChrome();
-      try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
       track('chat_open', { property_id: currentProp() && currentProp().id });
     } else {
       refreshChrome();
