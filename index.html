@@ -2300,8 +2300,9 @@
 
       <!-- ▼▼ רצועת וידאו רוחבית עם הסטטיסטיקות עליה ▼▼ -->
       <div class="hero__videostrip">
-        <video id="heroBgVideo" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="videos/bg2-poster.jpg?v=5" aria-hidden="true">
-          <source src="videos/bg2.mp4?v=5" type="video/mp4">
+        <video id="heroBgVideo" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="videos/bg2-poster.jpg?v=6" aria-hidden="true">
+          <source src="videos/bg2-mobile.mp4" type="video/mp4" media="(max-width: 900px)">
+          <source src="videos/bg2-web.mp4" type="video/mp4">
         </video>
         <div class="hero__videostrip-scrim" aria-hidden="true"></div>
         <div class="hero__stats">
@@ -2423,7 +2424,7 @@
 
             <div class="phone__tour" aria-hidden="true">
               <div class="phone__tour-rot">
-                <video class="phone-vid" muted playsinline webkit-playsinline preload="auto" poster="videos/sample-tour9-poster.jpg" src="videos/sample-tour9-phone.mp4"></video>
+                <video class="phone-vid" muted playsinline webkit-playsinline preload="none" poster="videos/sample-tour9-poster.jpg" src="videos/sample-tour9-phone.mp4"></video>
                 <span class="phone__tour-skip">דלג לדף הנכס</span>
               </div>
             </div>
@@ -2767,7 +2768,7 @@
         const info = [fmtPrice(p.price), p.rooms ? p.rooms + ' חדרים' : '', p.area ? p.area + ' מ"ר' : '',
                       p.floor ? 'קומה ' + p.floor : ''].filter(Boolean).map(s => s.replace(/ /g, ' ')).join('  ·  ');
         /* carousel cards always show a photo from the property's gallery */
-        const media = `<img class="prop-card__media" src="${esc(heroImg)}" alt="${esc(p.name)}" loading="lazy" decoding="async">` + (p.video ? `<video class="prop-card__live" muted loop playsinline webkit-playsinline preload="metadata" src="${esc(p.video)}" poster="${esc(p.poster || heroImg)}" aria-hidden="true"></video>` : "");
+        const media = `<img class="prop-card__media" src="${esc(heroImg)}" alt="${esc(p.name)}" loading="lazy" decoding="async">` + (p.video ? `<video class="prop-card__live" muted loop playsinline webkit-playsinline preload="metadata" src="${esc(/^videos\/.*\.mp4$/i.test(p.video) ? p.video.replace(/\.mp4$/i, matchMedia('(max-width: 900px)').matches ? '-phone.mp4' : '-mobile.mp4') : p.video)}" data-full="${esc(p.video)}" onerror="if(this.dataset.full){this.src=this.dataset.full;this.removeAttribute('data-full')}" poster="${esc(p.poster || heroImg)}" aria-hidden="true"></video>` : "");
         const ss = saleStatusInfo(p.saleStatus);
         const label = [esc(p.name), esc(p.type || ''), esc(p.city || ''), ss.label, info].filter(Boolean).join(', ');
         return `

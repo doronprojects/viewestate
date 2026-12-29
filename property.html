@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <link rel="preload" href="https://viewestate.co.il/videos/sample-tour9-poster.jpg" as="image" fetchpriority="high">
-  <link rel="preload" href="https://viewestate.co.il/videos/sample-tour9.mp4" as="video" type="video/mp4" media="(max-width: 900px), (pointer: coarse)">
+  <link rel="preload" href="https://viewestate.co.il/videos/sample-tour9-mobile.mp4" as="video" type="video/mp4" media="(max-width: 900px), (pointer: coarse)">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>נכס | ViewEstate</title>
@@ -1311,7 +1311,7 @@
         if (probe.canPlayType('video/mp4; codecs="hvc1.1.6.L153.B0, mp4a.40.2"') === 'probably') desktopSrc = 'videos/sample-tour9-4k.mp4';
         else if (probe.canPlayType('video/webm; codecs="vp9, opus"')) desktopSrc = 'videos/sample-tour9-4k.webm';
       }
-      v.src = mobile ? 'https://viewestate.co.il/videos/sample-tour9.mp4' : desktopSrc;
+      v.src = mobile ? 'https://viewestate.co.il/videos/sample-tour9-mobile.mp4' : desktopSrc;
       var media = document.createElement('div');
       media.className = 'vh__media';
       var hero = document.createElement('div');
@@ -1561,6 +1561,9 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
         /* mp4 FIRST so iOS Safari always picks a format it can play
            (an unsupported first <source> can break autoplay on iPhone) */
         let s = `<source src="${esc(p.video)}" type="video/mp4">`;
+        /* phones get a light 720p copy: "<name>-mobile.mp4"; if missing, falls through to the full file */
+        if (/^videos\/.*\.mp4$/i.test(p.video || '') && matchMedia('(max-width: 900px), (pointer: coarse)').matches)
+          s = `<source src="${esc(p.video.replace(/\.mp4$/i, '-mobile.mp4'))}" type="video/mp4">` + s;
         if (/^videos\/.*\.mp4$/i.test(p.video || '')) {
           s += `<source src="${esc(p.video.replace(/\.mp4$/i, '.webm'))}" type="video/webm">`;
           /* 4K for everyone except slow / data-saver connections.
@@ -1861,7 +1864,7 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
     }
     function qualityBase(vid) {
       var src = (vid && (vid.currentSrc || vid.getAttribute('src'))) || '';
-      var m = src.match(/videos\/([^/?#]+?)(?:-phone|-4k)?\.(?:mp4|webm)/i);
+      var m = src.match(/videos\/([^/?#]+?)(?:-phone|-mobile|-4k)?\.(?:mp4|webm)/i);
       return m ? m[1] : 'sample-tour9';
     }
     function currentQuality(vid) {
@@ -1933,7 +1936,7 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
       var q = currentQuality(vid);
       var mobile = isMobileQuality();
       var next;
-      if (mobile) next = (q === '4k') ? ('https://viewestate.co.il/videos/' + base + '.mp4') : highQualityUrl(base);
+      if (mobile) next = (q === '4k') ? ('https://viewestate.co.il/videos/' + base + '-mobile.mp4') : highQualityUrl(base);
       else next = (q === '4k') ? ('videos/' + base + '.mp4') : highQualityUrl(base);
       swapQuality(vid, next, btn);
     }
