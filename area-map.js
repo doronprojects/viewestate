@@ -12,7 +12,7 @@
     'herzliya-gold': {
       lat: 32.08531, lon: 34.97997, pin: 'ניסים אלוני 4', pin_en: '4 Nissim Aloni',
       /* view in metres around the property: [west, north, east, south] */
-      wide: [-690, -400, 530, 610], tall: [-600, -430, 330, 620],
+      wide: [-690, -290, 530, 575], tall: [-585, -400, 330, 600],
       places: [
         { type: 'school', lat: 32.08597, lon: 34.98179, name: 'בית חינוך פסגות ע"ש חיים גורי', name_en: 'Psagot School' },
         { type: 'school', lat: 32.08253, lon: 34.97756, name: 'בית ספר שיא ע"ש אורה הרצוג', name_en: 'Si School (Aura Herzog)' },
@@ -179,7 +179,7 @@
       L.green + L.water + L.school +
       '<path d="' + L.path + '" fill="none" stroke="#b79f6c" stroke-opacity=".5" stroke-width="2" stroke-dasharray="5 5"/>' +
       '<g fill="none" stroke-linecap="round" stroke-linejoin="round">' + casing + fill + '</g>' + blds +
-      '<g class="am__names" text-anchor="middle" font-family="Noto Serif Hebrew,Georgia,serif" font-weight="500" fill="#EADFC6" stroke="#1a1814" stroke-width="3.500" paint-order="stroke" stroke-linejoin="round">' + names + '</g>';
+      '<g class="am__names" direction="' + (lang === 'en' ? 'ltr' : 'rtl') + '" text-anchor="middle" font-family="Noto Serif Hebrew,Georgia,serif" font-weight="500" fill="#EADFC6" stroke="#1a1814" stroke-width="3.500" paint-order="stroke" stroke-linejoin="round">' + names + '</g>';
     return { svg: svg, auto: auto };
   }
 
@@ -192,7 +192,7 @@
       return loadScript('vendor/vector-tile.min.js?v=2').then(function () { return loadTiles(A); }).then(function (D) {
         var R = draw(D, lang), nm = function (o) { return lang === 'en' ? o.name_en : o.name; };
         var pts = A.places.map(function (o) { var q = D.proj(o.lat, o.lon); return { k: o.type, q: q, name: nm(o), d: Math.round(Math.hypot(q[0], q[1]) / 10) * 10, big: 1 }; });
-        pts.slice().sort(function (a, b) { return a.d - b.d; }); pts.sort(function (a, b) { return a.d - b.d; });
+        pts.sort(function (a, b) { return a.d - b.d; });
         var all = pts.concat(R.auto.filter(function (o) { return !pts.some(function (p) { return p.k === 'park' && o.k === 'play' && Math.hypot(p.q[0] - o.q[0], p.q[1] - o.q[1]) < 30; }); }).map(function (o) { return { k: o.k, q: o.q, name: o.k === 'kinder' ? t.kinder1 : t.play1 }; }));
         host.innerHTML = '<section class="am" aria-label="' + t.aria + '"><h2>' + t.h + '</h2><p class="am__sub">' + t.sub + '</p>' +
           '<div class="am__chips" role="group" aria-label="' + t.filter + '">' + ['school', 'kinder', 'park', 'play'].map(function (k) { return '<button type="button" class="am__chip" style="--c:' + COL[k] + '" data-k="' + k + '" aria-pressed="true"><i></i>' + t[k] + '</button>'; }).join('') + '</div>' +
