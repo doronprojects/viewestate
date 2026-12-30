@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" data-ve-light>
 <head>
   <meta charset="UTF-8">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -2245,6 +2245,129 @@
     }
   </style>
 
+  <style id="ve-designer-home">
+  /* ═══════════════════════════════════════════════════════════════
+     Home page in the same editorial language as the property page:
+     full-screen film, one large property, typographic process, calm form.
+     Loaded last. Delete this block to go back.
+     ═══════════════════════════════════════════════════════════════ */
+  :root { --hg: max(20px, calc((100vw - 1240px) / 2)); }
+  .site-quotes, .site-bg__particles, .hero__particles, .hero__glow, .hero__warm, .hero__overlay, .hero__bg, .hero__emblem { display: none !important; }
+
+  .nav, .nav--scrolled { padding: 16px var(--hg) !important; }
+  .nav:not(.nav--scrolled) { background: linear-gradient(to bottom, rgba(20,17,13,.8), rgba(20,17,13,0)) !important; box-shadow: none !important; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .nav__cta { border-radius: 10px; }
+
+  .section-eyebrow, .section-eyebrow--light { display: block !important; text-align: start !important; font-size: 15px !important; font-weight: 600; letter-spacing: 0 !important; margin-bottom: 16px !important; }
+  .section-eyebrow::before, .section-eyebrow::after { content: none !important; }
+  .section-h2, .sec-qr .section-h2, .roadmap-head .section-h2 { font-size: clamp(2.35rem, 5.2vw, 4.75rem); line-height: 1.12; font-weight: 700; text-align: start; text-wrap: balance; }
+  .section-h2 em { font-style: normal; }
+  .gold-bar { display: none; }
+
+  /* 1. film */
+  .hero { height: 100vh; height: 100svh; min-height: 600px; max-height: 1100px; padding: 0 !important; overflow: hidden; }
+  .hero__content { position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; margin: 0; padding: 0 var(--hg) 64px; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; text-align: start; }
+  .hero__videostrip { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; margin: 0; border: 0; z-index: 0; }
+  .hero__videostrip video { width: 100%; height: 100%; object-fit: cover; }
+  .hero__videostrip-scrim { position: absolute; inset: 0; background: linear-gradient(to top, #1a1814 0%, rgba(26,24,20,.8) 20%, rgba(26,24,20,.25) 52%, rgba(26,24,20,0) 72%) !important; }
+  .hero__h1, .hero__sub, .hero__cta { position: relative; z-index: 2; }
+  .hero__h1 { font-size: clamp(4rem, 12vw, 11.5rem); line-height: .98; margin: 0; text-align: start; }
+  .hero__h1 span { display: block; padding-bottom: .06em; }
+  .hero__sub { margin: 18px 0 0; text-align: start; }
+  .nav:not(.nav--scrolled) .nav__links a:not(.nav__cta) { text-shadow: 0 1px 10px rgba(0,0,0,.6); }
+  .hero__tagline { color: #E8D5A8 !important; font-size: clamp(1.125rem, 1.9vw, 1.6rem); letter-spacing: 0; font-weight: 500; }
+  .hero__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; margin-top: 34px; }
+  .hero__cta a { display: inline-flex; align-items: center; min-height: 58px; font-family: var(--serif); font-size: 1.1875rem; font-weight: 700; }
+  .hero__cta a:first-child { padding: 0 36px; border-radius: 12px; background: #C9A35A; color: #1a1814; transition: background .25s, box-shadow .25s; }
+  .hero__cta a:first-child:hover { background: #E8D5A8; box-shadow: 0 0 18px rgba(201,163,90,.45); }
+  .hero__cta a + a { font-weight: 500; color: #F8F4EE; border-bottom: 1px solid #C9A35A; min-height: 44px; }
+
+  /* 2. figures */
+  .dz-stats { position: relative; z-index: 1; background: #1a1814; padding: 44px var(--hg) 0; }
+  .dz-stats .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 24px; max-width: none; }
+  .dz-stats .stats-grid > div { text-align: start; }
+  .dz-stats .stat__num { font-size: clamp(2.2rem, 5vw, 4.5rem); font-weight: 500; line-height: 1; color: #E8D5A8; margin: 0 0 10px; text-shadow: none; }
+  .dz-stats .stat__label { font-size: clamp(12.5px, 1.25vw, 16px); letter-spacing: 0; line-height: 1.45; text-shadow: none; }
+
+  /* 3. property */
+  .sec-props, .sec-qr, .sec-roadmap, .sec-contact { padding: 128px var(--hg) 0 !important; }
+  .sec-props__header { margin-bottom: 40px; }
+  .feat { position: relative; display: block; height: min(84vh, 52vw); min-height: 460px; border-radius: 22px; overflow: hidden; isolation: isolate; background: #26221c; }
+  .feat img, .feat video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .8s, transform 1.4s cubic-bezier(.2,.7,.2,1); }
+  .feat video { opacity: 0; } .feat video.on { opacity: 1; }
+  .feat:hover img, .feat:hover video { transform: scale(1.025); }
+  .feat::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, rgba(20,17,13,.92) 0%, rgba(20,17,13,.55) 26%, rgba(20,17,13,0) 58%); }
+  .feat__in { position: absolute; z-index: 2; inset: auto 0 0 0; padding: clamp(24px, 4vw, 56px); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 40px; color: #F8F4EE; font-family: var(--serif); }
+  .feat__tag { display: inline-block; padding: 7px 14px; border-radius: 8px; background: rgba(79,140,104,.9); font-size: 15px; font-weight: 600; margin-bottom: 16px; }
+  .feat__name { font-size: clamp(2.2rem, 5.4vw, 5rem); line-height: 1.04; font-weight: 700; margin: 0; }
+  .feat__name span { display: block; } .feat__name span + span { font-size: .5em; font-weight: 400; line-height: 1.3; margin-top: .15em; }
+  .feat__facts { margin: 10px 0 0; font-size: 1.125rem; color: rgba(248,244,238,.86); }
+  .feat__price { font-size: clamp(1.9rem, 3.6vw, 3.25rem); font-weight: 700; line-height: 1; color: #E3C27C; }
+  .feat__go { display: block; margin-top: 16px; font-size: 1.125rem; font-weight: 600; color: #F8F4EE; text-decoration: underline; text-decoration-color: #C9A35A; text-underline-offset: 8px; }
+
+  /* 4. method */
+  .qr-inner { max-width: none; gap: 64px; align-items: center; }
+  .qr-steps { display: block; margin-top: 44px; }
+  .qr-step { display: grid; grid-template-columns: 84px 1fr; gap: 16px; align-items: baseline; padding: 22px 0; border-top: 1px solid rgba(201,163,90,.24); animation: none !important; opacity: 1 !important; transform: none !important; }
+  .qr-step__n { font-family: var(--serif); font-size: 2.6rem; font-weight: 500; line-height: 1; color: #C9A35A; }
+  .qr-step__title { font-size: 1.375rem; margin: 0 0 6px; }
+  .qr-step__desc { font-size: 1.0625rem; line-height: 1.65; }
+
+  /* 5. process: type instead of a road */
+  .roadmap__path, .roadmap__road-v, .rm-step__node svg, .rm-step__node::after { display: none !important; }
+  .roadmap-head { text-align: start; margin: 0 0 44px; max-width: none; }
+  .roadmap { display: block; max-width: none; margin: 0; }
+  .rm-step, .rm-step:nth-child(odd), .rm-step:nth-child(even) { display: grid; grid-template-columns: clamp(84px, 15vw, 210px) 1fr; align-items: center; gap: 0; margin: 0; padding: 26px 0; text-align: start; border-top: 1px solid rgba(201,163,90,.24); }
+  .rm-step__node { width: auto; height: auto; background: none !important; border: 0 !important; box-shadow: none !important; animation: none !important; transform: none !important; display: block; }
+  .rm-step__num { position: static; display: block; min-width: 0; width: auto; height: auto; padding: 0; background: none; border: 0; box-shadow: none; color: #C9A35A; font-family: var(--serif); font-size: clamp(2.6rem, 6vw, 5.25rem); font-weight: 500; line-height: .9; text-align: start; }
+  .rm-step__body { margin: 0; display: grid; grid-template-columns: 1fr 1.15fr; gap: 8px 48px; align-items: baseline; animation: none !important; transform: none !important; opacity: 1 !important; }
+  .rm-step__title { font-size: clamp(1.5rem, 2.6vw, 2.35rem); font-weight: 700; margin: 0; }
+  .rm-step__desc { max-width: none; margin: 0; font-size: 1.125rem; line-height: 1.7; }
+
+  /* 6. contact */
+  .sec-contact { display: grid; grid-template-columns: 5fr 6fr; grid-template-rows: auto auto 1fr; column-gap: clamp(48px, 8vw, 128px); margin-top: 128px; padding: 104px var(--hg) !important; background: #221f1a !important; text-align: start; }
+  .sec-contact > * { grid-column: 1; }
+  .sec-contact .section-h2 { font-size: clamp(2.6rem, 5.6vw, 5.25rem); }
+  .contact-sub { margin: 24px 0 0; max-width: 24em; font-size: 1.25rem; text-align: start; }
+  .sec-contact .lead-form { grid-column: 2; grid-row: 1 / span 3; margin: 0; max-width: none; width: 100%; }
+  .lead-field label { font-size: 15px; letter-spacing: 0; }
+  .lead-field input, .lead-field select, .lead-field textarea { border-radius: 12px !important; min-height: 56px; font-size: 17px; }
+  .lead-submit { border-radius: 12px !important; min-height: 62px; font-size: 1.1875rem; font-weight: 700; background: #C9A35A !important; color: #1a1814 !important; }
+  .lead-submit svg { fill: #1a1814; }
+  .lead-privacy { text-align: start; font-size: 14px; }
+  footer { padding-inline: var(--hg) !important; }
+
+  #a11y-fab { top: auto !important; bottom: calc(12px + env(safe-area-inset-bottom)) !important; left: 14px !important; width: 52px !important; height: 52px !important; transform: none !important; }
+
+  @media (max-width: 900px) {
+    .qr-inner { gap: 48px; }
+    .sec-props, .sec-qr, .sec-roadmap { padding-top: 84px !important; }
+    .sec-contact { grid-template-columns: 1fr; margin-top: 88px; padding: 72px 20px !important; }
+    .sec-contact .lead-form { grid-column: 1; grid-row: auto; margin-top: 36px; }
+  }
+  @media (max-width: 640px) {
+    .hero__content { padding-bottom: 34px; }
+    .hero__h1 { font-size: clamp(4.4rem, 23vw, 6.5rem); }
+    .hero__sub { margin-top: 12px; }
+    .hero__cta { margin-top: 24px; width: 100%; gap: 12px 24px; }
+    .hero__cta a:first-child { padding: 0 26px; min-height: 56px; font-size: 1.125rem; }
+    .dz-stats { padding-top: 30px; }
+    .dz-stats .stats-grid { gap: 0 14px; }
+    .dz-stats .stat__num { font-size: clamp(1.6rem, 7.6vw, 2.2rem); }
+    .sec-props__header { margin-bottom: 26px; }
+    .feat { height: 128vw; min-height: 0; border-radius: 18px; }
+    .feat::after { background: linear-gradient(to top, rgba(20,17,13,.96) 0%, rgba(20,17,13,.82) 38%, rgba(20,17,13,.35) 62%, rgba(20,17,13,0) 80%); }
+    .rm-step, .rm-step:nth-child(odd), .rm-step:nth-child(even) { align-items: start; }
+    .qr-steps { margin-top: 28px; }
+    .feat__in { display: block; } .feat__price { margin-top: 14px; }
+    .feat__name { font-size: 2.7rem; }
+    .qr-step { grid-template-columns: 60px 1fr; padding: 18px 0; } .qr-step__n { font-size: 2rem; } .qr-step__title { font-size: 1.2rem; }
+    .rm-step, .rm-step:nth-child(odd), .rm-step:nth-child(even) { grid-template-columns: 74px 1fr; padding: 24px 0; }
+    .rm-step__body { grid-template-columns: 1fr; }
+    .rm-step__desc { font-size: 1.0625rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .feat img, .feat video { transition: none; } }
+  </style>
 </head>
 <body>
   <div class="site-bg" aria-hidden="true">
@@ -2305,23 +2428,36 @@
           <source src="videos/bg2-web.mp4" type="video/mp4">
         </video>
         <div class="hero__videostrip-scrim" aria-hidden="true"></div>
-        <div class="hero__stats">
-          <div class="stats-grid" id="statsGrid"><!-- נטען דינמית מ-data.js --></div>
-        </div>
       </div>
       <!-- ▲▲ סוף רצועת הווידאו ▲▲ -->
 
       <p class="hero__sub">
         <span class="hero__tagline"><span class="tl-part">תיווך נכסים</span> · <span class="tl-part">שיווק מתקדם</span> · <span class="tl-part">שירות אישי</span></span>
       </p>
-      <div class="hero__actions hero__signature">
-        <span class="sig-text">לפרטים נוספים</span>
+      <div class="hero__cta">
+        <a href="#contact">רוצה לשווק את הנכס שלי</a>
+        <a href="#properties">לנכסים שלנו</a>
       </div>
-      <a href="#concept" class="hero__scroll-cue" aria-label="גלול למטה">
-        <span class="scroll-chev"><svg viewBox="0 0 24 14" aria-hidden="true"><path d="M2 2l10 10L22 2"/></svg></span>
-        <span class="scroll-chev"><svg viewBox="0 0 24 14" aria-hidden="true"><path d="M2 2l10 10L22 2"/></svg></span>
-      </a>
     </div>
+  </section>
+
+  <div class="dz-stats"><div class="stats-grid" id="statsGrid"><!-- נטען דינמית מ-data.js --></div></div>
+
+  <!-- ===== PROPERTIES ===== -->
+  <section class="sec-props" id="properties">
+    <div class="sec-props__header reveal">
+      <div>
+        <p class="section-eyebrow section-eyebrow--light">נכסים בשיווק</p>
+        <h2 class="section-h2 section-h2--light" id="propsTitle">הנכסים שלנו</h2>
+      </div>
+    </div>
+
+    <div class="coverflow reveal delay-1" id="coverflow">
+      <button class="cf-nav cf-nav--prev" id="cfPrev" aria-label="הנכס הקודם">‹</button>
+      <div class="cf-stage" id="cfStage"><!-- נטען דינמית מ-data.js --></div>
+      <button class="cf-nav cf-nav--next" id="cfNext" aria-label="הנכס הבא">›</button>
+    </div>
+    <div class="cf-dots" id="cfDots" role="tablist" aria-label="ניווט נכסים"></div>
   </section>
 
   <!-- ===== METHOD / QR ===== -->
@@ -2455,28 +2591,11 @@
     </div>
   </section>
 
-  <!-- ===== PROPERTIES ===== -->
-  <section class="sec-props" id="properties">
-    <div class="sec-props__header reveal">
-      <div>
-        <p class="section-eyebrow section-eyebrow--light">נכסים נבחרים</p>
-        <h2 class="section-h2 section-h2--light">הנכסים בשיווק<br><span class="wm-v">VIEW</span><span class="wm-e">ESTATE</span></h2>
-      </div>
-    </div>
-
-    <div class="coverflow reveal delay-1" id="coverflow">
-      <button class="cf-nav cf-nav--prev" id="cfPrev" aria-label="הנכס הקודם">‹</button>
-      <div class="cf-stage" id="cfStage"><!-- נטען דינמית מ-data.js --></div>
-      <button class="cf-nav cf-nav--next" id="cfNext" aria-label="הנכס הבא">›</button>
-    </div>
-    <div class="cf-dots" id="cfDots" role="tablist" aria-label="ניווט נכסים"></div>
-  </section>
-
   <!-- ===== ABOUT + SERVICE (merged) ===== -->
   <!-- ===== ROADMAP ===== -->
   <section class="sec-roadmap" id="roadmap">
     <div class="roadmap-head reveal">
-      <p class="section-eyebrow section-eyebrow--light">השלבים הבאים</p>
+      <p class="section-eyebrow section-eyebrow--light">התהליך</p>
       <h2 class="section-h2 section-h2--light">מהשיחה הראשונה<br>ועד המכירה</h2>
       <div class="gold-bar"></div>
     </div>
@@ -2759,6 +2878,27 @@
       const stage = document.getElementById('cfStage');
       if (!stage) return;
       const props = (DATA.properties || []).slice();
+      /* one listing gets the whole stage; two or more use the carousel */
+      if (props.length === 1) {
+        const p = props[0], ss = saleStatusInfo(p.saleStatus);
+        const facts = [p.rooms ? p.rooms + ' חדרים' : '', p.area ? p.area + ' מ"ר' : '', p.floor ? 'קומה ' + p.floor : '', p.city].filter(Boolean).join(' · ');
+        const src = /^videos\/.*\.mp4$/i.test(p.video || '') ? p.video.replace(/\.mp4$/i, '-mobile.mp4') : '';
+        const box = document.getElementById('coverflow');
+        box.className = 'reveal'; document.getElementById('propsTitle').textContent = 'עכשיו בשיווק'; document.getElementById('propsTitle').previousElementSibling.remove(); document.getElementById('cfDots').remove();
+        box.innerHTML = `<a class="feat" href="property.html?id=${encodeURIComponent(p.id)}">
+          <img src="${esc((p.gallery && p.gallery[0]) || p.poster || '')}" alt="${esc(p.name)}" decoding="async">
+          ${src ? `<video muted loop playsinline preload="none" src="${esc(src)}" aria-hidden="true"></video>` : ''}
+          <div class="feat__in"><div><span class="feat__tag">${ss.label}</span>
+            <h3 class="feat__name">${String(p.name).split(/,\s*/).map(x => '<span>' + esc(x) + '</span>').join(' ')}</h3>
+            <p class="feat__facts">${esc(facts)}</p></div>
+            <div><div class="feat__price">${fmtPrice(p.price)}</div><span class="feat__go">לסיור בדירה</span></div></div></a>`;
+        const v = box.querySelector('video');
+        if (v && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          v.muted = true; v.addEventListener('playing', () => v.classList.add('on'));
+          new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const q = v.play(); if (q) q.catch(() => {}); } else v.pause(); }), { threshold: .3 }).observe(v);
+        }
+        return;
+      }
       stage.innerHTML = props.map((p, i) => {
         const heroImg = (p.gallery && p.gallery[0]) || p.poster || '';
         const info = [fmtPrice(p.price), p.rooms ? p.rooms + ' חדרים' : '', p.area ? p.area + ' מ"ר' : '',
