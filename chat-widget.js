@@ -32,9 +32,9 @@ window.VE_LEADS_ENDPOINT = window.VE_LEADS_ENDPOINT || 'PASTE_APPS_SCRIPT_URL';
   var css = [
     R + '*{box-sizing:border-box;margin:0;font-family:' + F + '}',
     R + '.ve-btn{position:fixed;z-index:9998;right:16px;bottom:calc(12px + env(safe-area-inset-bottom));height:54px;padding:0 24px;border-radius:27px;background:#C9A35A;color:#1a1814;border:0;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:background .25s,box-shadow .25s}',
-    /* הכפתור גדל לרגע כל 5 שניות, עד שהמבקר פותח את הטופס */
-    '@keyframes ve-grow{0%,80%,100%{transform:scale(1)}87%,92%{transform:scale(1.15)}}',
-    '@media(prefers-reduced-motion:no-preference){' + R + '.ve-btn.grow{animation:ve-grow 5s ease-in-out infinite}' + R + '.ve-btn.grow:hover,' + R + '.ve-btn.grow:focus-visible{animation-play-state:paused}}',
+    /* פס אור עובר על הכפתור והילה נפתחת סביבו כל 5 שניות, עד שהמבקר פותח את הטופס */
+    '@keyframes ve-glow{0%,62%{transform:scale(1);background-position:-30% 0;box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 0 rgba(232,213,168,.75)}74%{transform:scale(1.06)}78%{box-shadow:0 10px 34px rgba(0,0,0,.5),0 0 0 7px rgba(232,213,168,.4)}90%{transform:scale(1);background-position:130% 0}94%,100%{transform:scale(1);background-position:130% 0;box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 18px rgba(232,213,168,0)}}',
+    '@media(prefers-reduced-motion:no-preference){' + R + '.ve-btn.glow{background:#C9A35A linear-gradient(105deg,rgba(255,248,228,0) 38%,rgba(255,248,228,.85) 50%,rgba(255,248,228,0) 62%) -30% 0/250% 100% no-repeat;animation:ve-glow 5s ease-in-out infinite}' + R + '.ve-btn.glow:hover,' + R + '.ve-btn.glow:focus-visible{animation-play-state:paused}}',
     R + '.ve-btn:hover{background:#E8D5A8;box-shadow:0 0 20px rgba(201,163,90,.5)}',
     R + '.ve-btn.is-open{visibility:hidden}',
     R + '.ve-panel{position:fixed;z-index:9999;right:16px;bottom:calc(12px + env(safe-area-inset-bottom));width:min(390px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:26px 24px 22px;border-radius:20px;background:#221f1a;color:#F8F4EE;border:1px solid rgba(201,163,90,.55);box-shadow:0 30px 80px rgba(0,0,0,.65);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .28s,transform .28s,visibility 0s .28s}',
@@ -59,7 +59,7 @@ window.VE_LEADS_ENDPOINT = window.VE_LEADS_ENDPOINT || 'PASTE_APPS_SCRIPT_URL';
 
   function el(tag, attrs, text) { var e = document.createElement(tag); for (var k in attrs || {}) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; }
   var root = el('div', { id: 've-chat-root', dir: en ? 'ltr' : 'rtl' });
-  var btn = el('button', { type: 'button', 'class': 've-btn grow', 'aria-haspopup': 'dialog', 'aria-expanded': 'false', 'aria-controls': 've-msg-panel' }, T.btn);
+  var btn = el('button', { type: 'button', 'class': 've-btn glow', 'aria-haspopup': 'dialog', 'aria-expanded': 'false', 'aria-controls': 've-msg-panel' }, T.btn);
   var panel = el('div', { 'class': 've-panel', id: 've-msg-panel', role: 'dialog', 'aria-labelledby': 've-msg-h' });
   var x = el('button', { type: 'button', 'class': 've-x', 'aria-label': T.close }, '×');
   var form = el('form', { novalidate: '' });
@@ -78,7 +78,7 @@ window.VE_LEADS_ENDPOINT = window.VE_LEADS_ENDPOINT || 'PASTE_APPS_SCRIPT_URL';
     panel.classList.toggle('open', open); btn.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open);
     if (!open && panel.contains(document.activeElement)) btn.focus({ preventScroll: true });
   }
-  btn.addEventListener('click', function () { btn.classList.remove('grow'); toggle(true); x.focus({ preventScroll: true }); });
+  btn.addEventListener('click', function () { btn.classList.remove('glow'); toggle(true); x.focus({ preventScroll: true }); });
   x.addEventListener('click', function () { toggle(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.classList.contains('open')) toggle(false); });
 
