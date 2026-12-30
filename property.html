@@ -1398,6 +1398,9 @@
   .vh__title .dz-sub { font-size: .46em; font-weight: 400; line-height: 1.3; margin-top: .22em; color: rgba(248,244,238,.92); letter-spacing: 0; }
   .vh__meta { margin: 6px 0 0; font-size: 1.125rem; color: rgba(248,244,238,.84); }
   .vh__badge { margin-bottom: 20px; }
+  /* softly rounded corners, matching the photos and the main buttons */
+  .vl-back, .vh__fs, .vh__q, .vh__tapsnd { border-radius: 14px !important; }
+  .vh__badge { border-radius: 10px; }
   .vh__price { padding: 0; font-size: clamp(2.25rem, 4.6vw, 4.25rem); line-height: 1; }
 
   /* the accessibility button sits in the corner, clear of the price and the numerals */
@@ -1445,7 +1448,8 @@
 
   @media (max-width: 767px) {
     .vl-topbar { min-height: 68px; }
-    .vh__media:not(.is-theater) { height: 80vh; height: 80svh; min-height: 520px; max-height: 720px; aspect-ratio: auto; }
+    /* leaves room for the figures above the floating buttons */
+    .vh__media:not(.is-theater) { height: 74vh; height: calc(100svh - 188px); min-height: 480px; max-height: 720px; aspect-ratio: auto; }
     .vh__media:not(.is-theater) .vh__sound, .vh__media:not(.is-theater) .vh__q, .vh__media:not(.is-theater) .vh__fs { top: 76px; height: 42px; }
     .vh__media:not(.is-theater) .vh__sound { width: 42px; }
     .vh__media:not(.is-theater) .vh__q { left: calc(var(--dz-gut) + 50px); min-width: 50px; }
