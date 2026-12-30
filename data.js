@@ -127,7 +127,7 @@ window.VIEWESTATE_DATA = {
     {
       id:           "herzliya-gold",          /* id kept so existing links / QR codes keep working */
       featured:     false,
-      saleStatus:   "negotiation",
+      saleStatus:   "sale",
       status:       "נכס זמין למכירה",
       type:         "דירה",
       name:         "דירת 4 חדרים, ניסים אלוני 4",
