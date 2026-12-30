@@ -99,7 +99,7 @@ window.VIEWESTATE_DATA = {
       rooms:        4,
       area:         120,
       floor:        4,
-      floorsTotal:  0,
+      floorsTotal:  17,
       balcony:      12,
       parking:      2,
       year:         "",
