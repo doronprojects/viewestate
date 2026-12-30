@@ -94,7 +94,7 @@ window.VIEWESTATE_DATA = {
       areaInfo_en:
         "Rosh HaAyin is one of the most sought-after cities in central Israel — new, well-kept neighborhoods, parks and green spaces, schools and shopping centers, with easy access to Highways 6 and 5 and the Tel Aviv metro area.",
       description_en:
-        "A bright 4-room apartment on Nissim Aloni St. in Rosh HaAyin. 120 sqm with a 12 sqm balcony and 2 parking spaces. Open, light-filled living spaces and a modern kitchen. The building is at Shapir Center, above a shopping center.",
+        "A bright 4-room apartment on Nissim Aloni St. in Rosh HaAyin. 120 sqm with a 12 sqm balcony and 2 parking spaces. Open, light-filled living spaces and a modern kitchen. Right below the building is Shapir Center, a large shopping center with a supermarket.",
       price:        2500000,
       rooms:        4,
       area:         120,
@@ -117,7 +117,7 @@ window.VIEWESTATE_DATA = {
       ],
       description:
         "דירת 4 חדרים מוארת ברחוב ניסים אלוני 4, ראש העין. 120 מ\"ר, מרפסת של 12 מ\"ר ו-2 חניות. " +
-        "חללים פתוחים ומוצפי אור ומטבח מודרני. הבניין נמצא במרכז שפיר, מעל מרכז קניות."
+        "חללים פתוחים ומוצפי אור ומטבח מודרני. מתחת לבניין נמצא שפיר סנטר, מרכז קניות גדול הכולל סופר."
     }
   ]
 };

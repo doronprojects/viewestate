@@ -18,6 +18,7 @@
         { type: 'school', lat: 32.08253, lon: 34.97756, name: 'בית ספר שיא ע"ש אורה הרצוג', name_en: 'Si School (Aura Herzog)' },
         { type: 'school', lat: 32.08086, lon: 34.98074, name: 'בית ספר רעות ע"ש רועי קליין', name_en: "Re'ut School (Roi Klein)" },
         { type: 'school', lat: 32.08553, lon: 34.97471, name: 'בית חינוך ע"ש שמעון פרס', name_en: 'Shimon Peres School' },
+        { type: 'shop', at: [-38, -30], mark: [24, 12], near: 'מתחת לבניין', near_en: 'Downstairs', name: 'שפיר סנטר: מרכז קניות וסופר', name_en: 'Shapir Center: shops and supermarket' },
         { type: 'park', at: [-95, -72], mark: [-126, -76], name: 'פארק מרכז שפיר', name_en: 'Shapir Center Park' },
         { type: 'park', at: [66, 112], icon: 'ruin', name: 'החווה הפרסית: פארק ואתר ארכיאולוגי', name_en: 'The Persian Farm: park and archaeological site' },
         { type: 'park', lat: 32.08447, lon: 34.97785, name: 'פארק תדהר', name_en: 'Tidhar Park' }
@@ -25,14 +26,15 @@
     }
   };
   var T = {
-    he: { label: 'הסביבה', parks: function (n) { return n === 1 ? 'פארק אחד' : n + ' פארקים'; }, schools: function (n) { return n === 1 ? 'בית ספר אחד' : n + ' בתי ספר'; }, upto: function (d) { return 'עד ' + d + ' מ׳ מהבית'; }, school: 'בתי ספר', kinder: 'גני ילדים', park: 'פארקים', play: 'גני שעשועים', m: 'מ׳', air: 'המרחקים בקו אווירי, בקירוב', kinder1: 'גן ילדים', play1: 'גן שעשועים', filter: 'הצגה על המפה', aria: 'מפת הסביבה של הנכס' },
-    en: { label: 'The neighborhood', parks: function (n) { return n + (n === 1 ? ' park' : ' parks'); }, schools: function (n) { return n + (n === 1 ? ' school' : ' schools'); }, upto: function (d) { return 'within ' + d + ' m of home'; }, school: 'Schools', kinder: 'Kindergartens', park: 'Parks', play: 'Playgrounds', m: 'm', air: 'Approximate straight-line distances', kinder1: 'Kindergarten', play1: 'Playground', filter: 'Show on map', aria: 'Neighborhood map' }
+    he: { label: 'הסביבה', shop: 'קניות', mall: 'מרכז קניות מתחת לבית', and: ' ו-', parks: function (n) { return n === 1 ? 'פארק אחד' : n + ' פארקים'; }, schools: function (n) { return n === 1 ? 'בית ספר אחד' : n + ' בתי ספר'; }, upto: function (d) { return 'עד ' + d + ' מ׳'; }, school: 'בתי ספר', kinder: 'גני ילדים', park: 'פארקים', play: 'גני שעשועים', m: 'מ׳', air: 'המרחקים בקו אווירי, בקירוב', kinder1: 'גן ילדים', play1: 'גן שעשועים', filter: 'הצגה על המפה', aria: 'מפת הסביבה של הנכס' },
+    en: { label: 'The neighborhood', shop: 'Shopping', mall: 'Shopping right downstairs', and: ' and ', parks: function (n) { return n + (n === 1 ? ' park' : ' parks'); }, schools: function (n) { return n + (n === 1 ? ' school' : ' schools'); }, upto: function (d) { return 'within ' + d + ' m'; }, school: 'Schools', kinder: 'Kindergartens', park: 'Parks', play: 'Playgrounds', m: 'm', air: 'Approximate straight-line distances', kinder1: 'Kindergarten', play1: 'Playground', filter: 'Show on map', aria: 'Neighborhood map' }
   };
   var IC = {
     school: '<path d="M12 4 2.5 9 12 14l9.5-5z"/><path d="M6.5 11.2V16c0 1.3 2.5 2.5 5.5 2.5s5.5-1.2 5.5-2.5v-4.8"/><path d="M21.5 9v5.5"/>',
     park: '<path d="M12 21v-7"/><path d="M12 3c3 0 5 2 5 4.3 1.700.5 2.700 1.900 2.700 3.400 0 2-1.700 3.600-3.900 3.600H8.200c-2.200 0-3.900-1.600-3.900-3.600 0-1.500 1-2.900 2.700-3.400C7 5 9 3 12 3z"/>',
     kinder: '<rect x="3.500" y="13" width="7.500" height="7.500" rx="1"/><rect x="13" y="13" width="7.500" height="7.500" rx="1"/><rect x="8.200" y="3.500" width="7.500" height="7.500" rx="1"/>',
     play: '<path d="M5 20V5"/><path d="M5 5h4v3c0 6 4 9 10 10.500"/><path d="M9 20v-9"/><path d="M5 9.500h4M5 14h4"/>',
+    shop: '<path d="M5 8h14l1 12.500H4z"/><path d="M8.500 10.500V7a3.500 3.500 0 0 1 7 0v3.500"/>',
     ruin: '<path d="M4 20.500h16M5.500 18h13M6 4h12l-1.500 3h-9z"/><path d="M8.500 7v11M12 7v11M15.500 7v11"/>',
     home: '<path d="m3.500 11 8.500-7 8.500 7"/><path d="M5.500 9.500V20h13V9.500"/><path d="M10 20v-5.500h4V20"/>'
   };
@@ -68,17 +70,17 @@
     '.am__line{fill:none;stroke:#F0DDB0;stroke-linecap:round;transition:stroke-dashoffset .8s cubic-bezier(.3,.7,.2,1)}',
     '.am__list{position:absolute;z-index:5;inset-block:0;inset-inline-start:0;width:calc(var(--g) + 390px);padding-inline-start:var(--g);padding-inline-end:70px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(to left,rgba(22,19,15,.96) 58%,rgba(22,19,15,0));pointer-events:none}[dir=ltr] .am__list{background:linear-gradient(to right,rgba(22,19,15,.96) 58%,rgba(22,19,15,0))}',
     '.am__row{pointer-events:auto;display:grid;grid-template-columns:104px 1fr;align-items:baseline;gap:14px;text-align:start;padding:13px 0;background:none;border:0;border-bottom:1px solid rgba(201,163,90,.22);color:rgba(248,244,238,.86);font:500 16px/1.4 ' + F + ';cursor:pointer;transition:color .25s}.am__row:last-child{border-bottom:0}',
-    '.am__row span{order:-1;font-size:32px;line-height:1;font-weight:500;color:#C9A35A;transition:color .25s}.am__row span small{font-size:.5em;font-weight:500}.am__row em{font-style:normal}.am__row:hover,.am__row.on{color:#fff}.am__row.on span{color:#F0DDB0}.am__row.on em{text-decoration:underline;text-decoration-color:var(--c);text-decoration-thickness:2px;text-underline-offset:7px}',
+    '.am__row span{order:-1;font-size:32px;line-height:1;font-weight:500;color:#C9A35A;transition:color .25s}.am__row span small{font-size:.5em;font-weight:500}.am__row span.txt{font-size:20px;line-height:1.2;font-weight:600}.am__row em{font-style:normal}.am__row:hover,.am__row.on{color:#fff}.am__row.on span{color:#F0DDB0}.am__row.on em{text-decoration:underline;text-decoration-color:var(--c);text-decoration-thickness:2px;text-underline-offset:7px}',
     '.am__note{padding:14px var(--g) 0;margin:0;font-size:13px;color:rgba(248,244,238,.68)}',
     '.am__cap{display:none}',
     '.am button:focus-visible{outline:2px solid #E8D5A8;outline-offset:2px}',
     '@media(max-width:900px){.am{padding-top:76px}.am__top{margin-bottom:22px;gap:18px}.am__label{margin-bottom:14px}.am__chips{gap:0 18px}.am__chip{font-size:15px}.am__map{height:118vw;min-height:430px;max-height:640px}.am__pin{width:36px;height:36px}.am__pin svg{width:18px;height:18px}.am__pin.sm{width:10px;height:10px}.am__home b{font-size:14px;padding:7px 11px}.am__home::after{height:13px}.am__tip{display:none}.am__far{display:none}.am__credit{font-size:9.5px;padding:2px 6px}'
       + '.am__list,[dir=ltr] .am__list{position:static;width:auto;background:none;pointer-events:auto;flex-direction:row;justify-content:flex-start;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;padding:4px 20px 0;scrollbar-width:none}.am__list::-webkit-scrollbar{display:none}'
-      + '.am__row,.am__row:last-child{flex:0 0 72%;scroll-snap-align:start;grid-template-columns:1fr;gap:12px;align-content:start;padding:20px 18px 22px;min-height:136px;background:#221f1a;border:0;border-top:2px solid rgba(201,163,90,.3);transition:border-color .3s,background .3s}.am__row span{font-size:46px}.am__row em{font-size:17px}.am__row.on{border-top-color:var(--c);background:#2a251d}.am__row.on em{text-decoration:none}'
+      + '.am__row,.am__row:last-child{flex:0 0 72%;scroll-snap-align:start;grid-template-columns:1fr;gap:12px;align-content:start;padding:20px 18px 22px;min-height:136px;background:#221f1a;border:0;border-top:2px solid rgba(201,163,90,.3);transition:border-color .3s,background .3s}.am__row span{font-size:46px}.am__row span.txt{font-size:30px;line-height:46px}.am__row em{font-size:17px}.am__row.on{border-top-color:var(--c);background:#2a251d}.am__row.on em{text-decoration:none}'
       + '.am__cap{position:absolute;z-index:7;top:14px;left:50%;display:block;padding:8px 16px;background:#1a1814;border:1px solid var(--c);border-radius:2px;color:#F8F4EE;font:600 15px/1.4 ' + F + ';opacity:0;transform:translate(-50%,-10px);transition:opacity .25s,transform .25s;pointer-events:none}.am__cap.show{opacity:1;transform:translate(-50%,0)}}',
     '@media(prefers-reduced-motion:reduce){.am *{transition:none!important}}'
   ].join('');
-  var COL = { school: '#E3BE6E', kinder: '#E9A587', park: '#8FC79A', play: '#8DBBD0' };
+  var COL = { shop: '#D3B4E8', school: '#E3BE6E', kinder: '#E9A587', park: '#8FC79A', play: '#8DBBD0' };
 
   function loadScript(src) {
     return new Promise(function (ok, no) {
@@ -227,17 +229,17 @@
       if (!document.getElementById('am-css')) { var st = document.createElement('style'); st.id = 'am-css'; st.textContent = CSS; document.head.appendChild(st); }
       return loadScript('vendor/vector-tile.min.js?v=2').then(function () { return loadTiles(A); }).then(function (D) {
         var H = A.home || [0, 0], at = function (o) { return o.at || D.proj(o.lat, o.lon); }, R = draw(D, lang, H, A.floors, A.places.map(function (o) { return o.mark || at(o); })), roof = [H[0], H[1] - (A.floors || 6) * 1.45 * 1.3], nm = function (o) { return lang === 'en' ? o.name_en : o.name; };
-        var pts = A.places.map(function (o) { var q = at(o); return { k: o.type, mark: o.mark, ic: o.icon || o.type, q: q, name: nm(o), d: Math.round(Math.hypot(q[0] - H[0], q[1] - H[1]) / 10) * 10, big: 1 }; });
+        var pts = A.places.map(function (o) { var q = at(o); return { k: o.type, mark: o.mark, ic: o.icon || o.type, q: q, name: nm(o), near: lang === 'en' ? o.near_en : o.near, d: Math.round(Math.hypot(q[0] - H[0], q[1] - H[1]) / 10) * 10, big: 1 }; });
         pts.sort(function (a, b) { return a.d - b.d; });
         var all = pts.concat(R.auto.filter(function (o) { return !pts.some(function (p) { return p.k === 'park' && o.k === 'play' && Math.hypot(p.q[0] - o.q[0], p.q[1] - o.q[1]) < 30; }); }).map(function (o) { return { k: o.k, ic: o.k, q: o.q, name: o.k === 'kinder' ? t.kinder1 : t.play1 }; }));
         var nP = pts.filter(function (o) { return o.k === 'park'; }).length, nS = pts.filter(function (o) { return o.k === 'school'; }).length, far = pts.length ? pts[pts.length - 1].d : 0;
-        host.innerHTML = '<section class="am" aria-label="' + t.aria + '"><div class="am__top"><div><span class="am__label">' + t.label + '</span><h2><span>' + [nP ? t.parks(nP) : '', nS ? t.schools(nS) : ''].filter(Boolean).join(', ') + '</span><span>' + t.upto(far) + '</span></h2></div>' +
-          '<div class="am__chips" role="group" aria-label="' + t.filter + '">' + ['park', 'school', 'kinder', 'play'].map(function (k) { return '<button type="button" class="am__chip" style="--c:' + COL[k] + '" data-k="' + k + '" aria-pressed="true"><i></i>' + t[k] + '</button>'; }).join('') + '</div></div>' +
+        host.innerHTML = '<section class="am" aria-label="' + t.aria + '"><div class="am__top"><div><span class="am__label">' + t.label + '</span><h2><span>' + (pts.some(function (o) { return o.near; }) ? t.mall : t.label) + '</span><span>' + [nP ? t.parks(nP) : '', nS ? t.schools(nS) : ''].filter(Boolean).join(t.and) + ' ' + t.upto(far) + '</span></h2></div>' +
+          '<div class="am__chips" role="group" aria-label="' + t.filter + '">' + (pts.some(function (o) { return o.k === 'shop'; }) ? ['shop'] : []).concat(['park', 'school', 'kinder', 'play']).map(function (k) { return '<button type="button" class="am__chip" style="--c:' + COL[k] + '" data-k="' + k + '" aria-pressed="true"><i></i>' + t[k] + '</button>'; }).join('') + '</div></div>' +
           '<div class="am__map"><svg preserveAspectRatio="none" aria-hidden="true">' + R.svg + '</svg>' +
-          all.map(function (o, i) { return '<button type="button" class="am__pin' + (o.big ? '' : ' sm') + '" style="--c:' + COL[o.k] + '" data-i="' + i + '" data-k="' + o.k + '" aria-label="' + esc(o.name) + (o.d ? ', ' + o.d + ' ' + t.m : '') + '">' + icon(o.ic) + '<span class="am__tip">' + esc(o.name) + '</span></button>'; }).join('') +
+          all.map(function (o, i) { return '<button type="button" class="am__pin' + (o.big ? '' : ' sm') + '" style="--c:' + COL[o.k] + '" data-i="' + i + '" data-k="' + o.k + '" aria-label="' + esc(o.name) + (o.near ? ', ' + esc(o.near) : o.d ? ', ' + o.d + ' ' + t.m : '') + '">' + icon(o.ic) + '<span class="am__tip">' + esc(o.name) + '</span></button>'; }).join('') +
           '<div class="am__cap" aria-live="polite"></div><div class="am__home"><b>' + esc(lang === 'en' ? A.pin_en : A.pin) + '</b></div>' +
           '<div class="am__credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a></div></div>' +
-          '<div class="am__list">' + pts.map(function (o, i) { return '<button type="button" class="am__row" style="--c:' + COL[o.k] + '" data-i="' + i + '"><em>' + esc(o.name) + '</em><span>' + o.d + ' <small>' + t.m + '</small></span></button>'; }).join('') + '</div><p class="am__note">' + t.air + '</p></section>';
+          '<div class="am__list">' + pts.map(function (o, i) { return '<button type="button" class="am__row" style="--c:' + COL[o.k] + '" data-i="' + i + '"><em>' + esc(o.name) + '</em><span' + (o.near ? ' class="txt">' + esc(o.near) : '>' + o.d + ' <small>' + t.m + '</small>') + '</span></button>'; }).join('') + '</div><p class="am__note">' + t.air + '</p></section>';
         var cap = host.querySelector('.am__cap'), box = host.querySelector('.am__map'), list = host.querySelector('.am__list'), sec = host.querySelector('.am'), svg = box.querySelector('svg'), line = svg.querySelector('.am__line'),
           pins = [].slice.call(host.querySelectorAll('.am__pin')), rows = [].slice.call(host.querySelectorAll('.am__row')), cur = -1, px = 1, phone = false;
         /* frame that holds the home and every named place, whatever the screen shape */
@@ -254,7 +256,7 @@
           svg.setAttribute('viewBox', [x0, y0, w, h].join(' '));
           svg.querySelector('.am__names').setAttribute('font-size', (phone ? 10.5 : 13) * px); line.setAttribute('stroke-width', 3 * px);
           svg.querySelectorAll('.am__ring').forEach(function (r) { r.setAttribute('font-size', (phone ? 11 : 14) * px); });
-          var put = function (el, q) { var X = (q[0] - x0) / w * 100, Y = (q[1] - y0) / h * 100, out = X < 2 || X > 98 || Y < 3 || Y > 97; el.style.left = X + '%'; el.style.top = Y + '%'; el.style.display = out ? 'none' : ''; el.classList.toggle('e-r', X > 78); el.classList.toggle('e-l', X < 22); el.classList.toggle('e-b', Math.abs(q[0] - H[0]) < 190 * px && q[1] < H[1] + 30 && q[1] > roof[1] - 90 * px); };
+          var put = function (el, q) { var X = (q[0] - x0) / w * 100, Y = (q[1] - y0) / h * 100, out = X < 2 || X > 98 || Y < 3 || Y > 97; el.style.left = X + '%'; el.style.top = Y + '%'; el.style.display = out ? 'none' : ''; el.classList.toggle('e-r', X > 78); el.classList.toggle('e-l', X < 22); el.classList.toggle('e-b', Math.abs(q[0] - H[0]) < 190 * px && q[1] < H[1] + 80 && q[1] > roof[1] - 90 * px); };
           /* small dots merge with their own kind when they touch, or step off a neighbour */
           var set = [];
           pins.forEach(function (p) {
@@ -270,7 +272,7 @@
         }
         /* a gold line from the home to the chosen place */
         function ray(i, still) {
-          var o = all[i]; if (!o || !o.big) { line.style.opacity = 0; return; }
+          var o = all[i]; if (!o || !o.big || o.near) { line.style.opacity = 0; return; }
           var a = [H[0], H[1]], b = o.mark || o.q, l = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], e = [b[0] - u[0] * 22 * px, b[1] - u[1] * 22 * px], bend = Math.min(l * .16, 60);
           line.setAttribute('d', 'M' + a + 'Q' + [(a[0] + e[0]) / 2 - u[1] * bend, (a[1] + e[1]) / 2 + u[0] * bend] + ' ' + e);
           var n = line.getTotalLength(); line.style.transition = 'none'; line.style.opacity = 1; line.style.strokeDasharray = n; line.style.strokeDashoffset = still ? 0 : n;

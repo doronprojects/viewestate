@@ -297,6 +297,32 @@ const WHATSAPP_PHONE = (typeof window !== 'undefined' && window.VE_WHATSAPP_PHON
     '  #' + ROOT_ID + ' .ve-panel.is-expanded .ve-wa-row { padding-left: 58px; }',
     '}',
 
+    /* ── Labelled launcher and a calmer, readable conversation ── */
+    '#' + ROOT_ID + ' .ve-btn { width: auto; min-width: 52px; border-radius: 27px; height: 54px; padding: 0 52px 0 22px; }',
+    '#' + ROOT_ID + ' .ve-btn::after { border-radius: 33px; }',
+    '#' + ROOT_ID + ' .ve-btn .ve-ico { inset: 0 0 0 auto; width: 54px; }',
+    '#' + ROOT_ID + ' .ve-lbl { font-family: "Noto Serif Hebrew", Georgia, serif; font-size: 17px; font-weight: 600; line-height: 1; white-space: nowrap; color: #F3E6C4; }',
+    '#' + ROOT_ID + ' .ve-btn.is-open { width: 54px; padding: 0; } #' + ROOT_ID + ' .ve-btn.is-open .ve-lbl { display: none; }',
+    '#' + ROOT_ID + ' .ve-panel, #' + ROOT_ID + ' .ve-panel button, #' + ROOT_ID + ' .ve-panel input { font-family: "Noto Serif Hebrew", Georgia, serif; }',
+    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) { width: min(360px, calc(100vw - 28px)); height: min(500px, 66dvh); max-height: 66dvh; bottom: calc(82px + env(safe-area-inset-bottom)); border-radius: 18px; }',
+    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-head { padding: 14px 16px; }',
+    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-avatar { width: 36px; height: 36px; font-size: 13px; }',
+    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-head h3 { font-size: 18px; }',
+    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-head span { font-size: 13px; }',
+    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-close, #' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-expand { width: 32px; height: 32px; }',
+    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-msgs { padding: 18px 16px; gap: 12px; }',
+    '#' + ROOT_ID + ' .ve-panel .ve-msg, #' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-msg { max-width: 88%; padding: 11px 15px; font-size: 16px; line-height: 1.6; border-radius: 16px; }',
+    '#' + ROOT_ID + ' .ve-panel .ve-msg.bot { border-color: transparent; background: #2b261f; border-start-start-radius: 5px; }',
+    '#' + ROOT_ID + ' .ve-panel .ve-msg.user { border-start-end-radius: 5px; box-shadow: none; }',
+    '#' + ROOT_ID + ' .ve-panel .ve-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }',
+    '#' + ROOT_ID + ' .ve-panel .ve-chip, #' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-chip { min-height: 44px; padding: 8px 10px; font-size: 15px; border-radius: 12px; background: none; border-color: rgba(201,163,90,.5); }',
+    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-wa-row { padding: 12px 14px 0; }',
+    '#' + ROOT_ID + ' .ve-panel .ve-wa, #' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-wa { min-height: 36px; padding: 4px 8px; font-size: 15px; font-weight: 500; background: none; border: 0; box-shadow: none; }',
+    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-input { padding: 8px 14px 14px; gap: 8px; }',
+    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-input input { padding: 11px 14px; border-radius: 12px; }',
+    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-input button { width: 46px; border-radius: 12px; }',
+    '@media (max-width: 640px) { #' + ROOT_ID + ' .ve-btn { width: auto; height: 54px; } #' + ROOT_ID + ' .ve-btn.is-open { width: 54px; } }',
+
     /* ── Reduced motion ── */
     '@media (prefers-reduced-motion: reduce) {',
     '  #' + ROOT_ID + ' .ve-panel, #' + ROOT_ID + ' .ve-panel.open { transition: none; transform: none; }',
@@ -316,6 +342,7 @@ const WHATSAPP_PHONE = (typeof window !== 'undefined' && window.VE_WHATSAPP_PHON
   root.innerHTML =
     '<button class="ve-btn" type="button" aria-label="צ\'אט" aria-haspopup="dialog" aria-expanded="false" aria-controls="ve-chat-panel">' +
       '<span class="ve-ico ve-ico-chat" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>' +
+      '<span class="ve-lbl" dir="auto">סוכן AI</span>' +
       '<span class="ve-ico ve-ico-close" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>' +
     '</button>' +
     '<div class="ve-panel" id="ve-chat-panel" role="dialog" aria-label="העוזר של ViewEstate" aria-hidden="true">' +
@@ -381,7 +408,7 @@ const WHATSAPP_PHONE = (typeof window !== 'undefined' && window.VE_WHATSAPP_PHON
       text = title ? 'היי, אשמח לפרטים נוספים על ' + title : 'היי, אשמח לפרטים נוספים על נכס ב-ViewEstate';
     }
     waLink.href = 'https://wa.me/' + whatsappPhone() + '?text=' + encodeURIComponent(text);
-    waLabel.textContent = en ? 'Send a message on WhatsApp' : 'שלח הודעה בוואטסאפ';
+    waLabel.textContent = en ? 'Talk to Doron on WhatsApp' : 'לשיחה עם דורון בוואטסאפ';
   }
 
   function updateExpandButton() {
@@ -405,16 +432,17 @@ const WHATSAPP_PHONE = (typeof window !== 'undefined' && window.VE_WHATSAPP_PHON
     var en = isEn();
     updateWhatsAppLink();
     panel.classList.toggle('ltr', en);
-    title.textContent = en ? 'ViewEstate assistant' : 'העוזר של ViewEstate';
+    title.textContent = en ? 'AI agent' : 'סוכן AI';
+    root.querySelector('.ve-lbl').textContent = en ? 'AI agent' : 'סוכן AI';
     subtitle.textContent = p ? (en && p.name_en ? p.name_en : p.name) : (en ? 'Property' : 'נכס');
-    input.placeholder = en ? 'Ask about this property...' : 'שאלה על הנכס...';
-    panel.setAttribute('aria-label', en ? 'ViewEstate assistant' : 'העוזר של ViewEstate');
+    input.placeholder = en ? 'Write a question' : 'כתבו שאלה';
+    panel.setAttribute('aria-label', en ? 'AI agent' : 'סוכן AI');
     closeBtn.setAttribute('aria-label', en ? 'Close' : 'סגור');
     updateExpandButton();
     sendBtn.setAttribute('aria-label', en ? 'Send' : 'שלח');
     if (btn) {
       var open = panel.classList.contains('open');
-      btn.setAttribute('aria-label', en ? (open ? 'Close chat' : 'Chat') : (open ? 'סגירת הצ\'אט' : 'צ\'אט'));
+      btn.setAttribute('aria-label', en ? (open ? 'Close chat' : 'AI agent, open chat') : (open ? 'סגירת הצ\'אט' : 'סוכן AI, פתיחת צ\'אט'));
     }
   }
 
@@ -459,7 +487,7 @@ const WHATSAPP_PHONE = (typeof window !== 'undefined' && window.VE_WHATSAPP_PHON
         if (ok) {
           addMsg(en ? 'Your details were sent to Doron. He will get back to you.' : 'הפרטים נשלחו לדורון, והוא יחזור אליכם.', 'bot');
         } else {
-          waLink.href = 'https://wa.me/' + whatsappPhone() + '?text=' + encodeURIComponent((currentProp() ? currentProp().name + '\n' : '') + res.leadSummary);
+          waLink.href = 'https://wa.me/' + whatsappPhone() + '?text=' + encodeURIComponent(res.leadSummary);
           addMsg(en ? 'One last step: tap the WhatsApp button below to send these details to Doron. The message is ready.' : 'נשאר צעד אחד: לחצו על כפתור הוואטסאפ למטה כדי לשלוח את הפרטים לדורון. ההודעה כבר מוכנה.', 'bot');
         }
       });

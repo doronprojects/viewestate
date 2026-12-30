@@ -92,9 +92,9 @@ window.VE_LEADS_ENDPOINT = window.VE_LEADS_ENDPOINT || 'PASTE_APPS_SCRIPT_URL';
 
   function missing(en, topicHe, topicEn) {
     if (en) {
-      return 'That detail (' + topicEn + ') is not listed for this property. If you would like to confirm it, you can leave your details here and Doron will get back to you.';
+      return 'I have no information about the ' + topicEn + '. Leave your details and Doron will get back to you with an answer.';
     }
-    return 'הפרט הזה (' + topicHe + ') לא מופיע בנתוני הנכס. אם תרצו לוודא, אפשר להשאיר כאן פרטים ודורון יחזור אליכם.';
+    return 'אין לי מידע על ' + topicHe + '. אפשר להשאיר פרטים, ודורון יחזור אליכם עם תשובה.';
   }
 
   function yesNo(v, en) {
@@ -108,16 +108,7 @@ window.VE_LEADS_ENDPOINT = window.VE_LEADS_ENDPOINT || 'PASTE_APPS_SCRIPT_URL';
     var p = prop === undefined ? getCurrentProperty() : prop;
     var en = pageLang() === 'en';
     var agentName = en ? (agentInfo().name_en || 'Doron') : (agentInfo().name || 'דורון');
-    if (!p) {
-      return en
-        ? 'Hello, I am the ViewEstate assistant. Open a property page and I can answer from that listing\'s details.'
-        : 'שלום, אני העוזר של ViewEstate. פתחו דף נכס ואוכל לענות לפי הפרטים של אותו נכס.';
-    }
-    var name = pick(p, 'name', en);
-    if (en) {
-      return 'Hello, I am the ViewEstate assistant for ' + name + '. Ask me about the price, size and rooms, location, or features. If you want to arrange a viewing or leave your details for ' + agentName + ', just tell me here.';
-    }
-    return 'שלום, אני העוזר של ViewEstate עבור ' + name + '. אפשר לשאול על המחיר, השטח והחדרים, המיקום או המפרט. אם תרצו לתאם ביקור או להשאיר פרטים ל' + agentName + ', כתבו לי כאן.';
+    return en ? 'Hello, I am your agent.\nHow can I help?' : 'שלום, אני הסוכן שלכם.\nאיך אפשר לעזור?';
   }
 
   function getQuickPrompts(prop) {
@@ -125,18 +116,16 @@ window.VE_LEADS_ENDPOINT = window.VE_LEADS_ENDPOINT || 'PASTE_APPS_SCRIPT_URL';
     if (en) {
       return [
         { label: 'Price', message: 'What is the price?' },
-        { label: 'Size and rooms', message: 'What is the size and how many rooms?' },
-        { label: 'Location', message: 'Where is the property located?' },
-        { label: 'Schedule a visit', message: 'Can I schedule a viewing?' },
-        { label: 'Leave details', message: 'I would like to leave my details' }
+        { label: 'About the home', message: 'What is the size, how many rooms and which floor?' },
+        { label: 'The area', message: 'Where is the property and what is in the area?' },
+        { label: 'Book a visit', message: 'Can I schedule a viewing?' }
       ];
     }
     return [
       { label: 'מחיר', message: 'מה המחיר?' },
-      { label: 'שטח וחדרים', message: 'מה השטח וכמה חדרים?' },
-      { label: 'מיקום וסביבה', message: 'איפה הנכס ומה יש בסביבה?' },
-      { label: 'תיאום ביקור', message: 'אפשר לתאם ביקור בדירה?' },
-      { label: 'השארת פרטים', message: 'אני רוצה להשאיר פרטים' }
+      { label: 'פרטי הדירה', message: 'מה השטח, כמה חדרים ואיזו קומה?' },
+      { label: 'מה יש בסביבה', message: 'איפה הנכס ומה יש בסביבה?' },
+      { label: 'תיאום ביקור', message: 'אפשר לתאם ביקור בדירה?' }
     ];
   }
 
@@ -257,6 +246,10 @@ window.VE_LEADS_ENDPOINT = window.VE_LEADS_ENDPOINT || 'PASTE_APPS_SCRIPT_URL';
       if (includesAny(t, ['סביבה', 'אזור', 'neighborhood', 'area']) && hasValue(areaInfo)) {
         parts.push(String(areaInfo));
       }
+    }
+
+    if (includesAny(t, ['קניות', 'סופר', 'חנויות', 'מרכז מסחרי', 'סביבה', 'shopping', 'supermarket', 'shops', 'in the area']) && /שפיר סנטר/.test(p.description || '')) {
+      parts.push(en ? 'Right below the building is Shapir Center, a large shopping center with a supermarket.' : 'מתחת לבניין נמצא שפיר סנטר, מרכז קניות גדול הכולל סופר.');
     }
 
     if (includesAny(t, ['תיאור', 'ספר לי', 'על הנכס', 'description', 'tell me about'])) {
@@ -446,18 +439,18 @@ window.VE_LEADS_ENDPOINT = window.VE_LEADS_ENDPOINT || 'PASTE_APPS_SCRIPT_URL';
   function stageQuestion(stage, p, en) {
     var name = p ? pick(p, 'name', en) : '';
     if (en) {
-      if (stage === 'interest') return 'To pass your request to Doron, a few short questions. Are you interested in buying' + (name ? ' ' + name : ' this property') + ', or would you mainly like more details?';
-      if (stage === 'budget') return 'What budget range are you considering, and will the purchase rely on a mortgage or financing?';
-      if (stage === 'timeline') return 'What is your timeline — soon, in the coming months, or later?';
-      if (stage === 'viewing') return 'Would you like to schedule a viewing? If so, which day or time suits you?';
-      if (stage === 'contact') return 'Last step: please leave your full name and phone number so Doron can get back to you. They are used only to handle your inquiry, as set out in the privacy policy.';
+      if (stage === 'interest') return 'Gladly. A few short questions and Doron will get back to you.\nAre you looking to buy, or just want more details?';
+      if (stage === 'budget') return 'What is your rough budget? Will you need a mortgage?';
+      if (stage === 'timeline') return 'When would you like to move forward?';
+      if (stage === 'viewing') return 'Would you like to see the home? Tell me which day and time suit you.';
+      if (stage === 'contact') return 'Last one: your name and phone number?\nThey are used only to handle your inquiry, under the privacy policy.';
       return '';
     }
-    if (stage === 'interest') return 'כדי להעביר את הפנייה לדורון, אשאל כמה שאלות קצרות. האם אתם מעוניינים לרכוש' + (name ? ' את ' + name : ' את הנכס') + ', או שתרצו בעיקר לקבל פרטים נוספים?';
-    if (stage === 'budget') return 'מה טווח התקציב שאתם שוקלים, והאם הרכישה תלויה במשכנתא או במימון?';
-    if (stage === 'timeline') return 'מה לוח הזמנים שלכם — בהקדם, בחודשים הקרובים, או בהמשך?';
-    if (stage === 'viewing') return 'האם תרצו לתאם ביקור בנכס? אם כן, איזה יום או שעה נוחים לכם?';
-    if (stage === 'contact') return 'שלב אחרון: אשמח לשם מלא ולמספר טלפון, כדי שדורון יוכל לחזור אליכם. הפרטים ישמשו לטיפול בפנייה בלבד, לפי מדיניות הפרטיות באתר.';
+    if (stage === 'interest') return 'בשמחה. כמה שאלות קצרות, ודורון יחזור אליכם.\nאתם מחפשים לקנות, או רק רוצים עוד פרטים?';
+    if (stage === 'budget') return 'מה התקציב בערך? תצטרכו משכנתא?';
+    if (stage === 'timeline') return 'מתי תרצו להתקדם?';
+    if (stage === 'viewing') return 'רוצים לראות את הדירה? כתבו איזה יום ושעה נוחים לכם.';
+    if (stage === 'contact') return 'ולסיום, מה השם ומספר הטלפון?\nהפרטים ישמשו לטיפול בפנייה בלבד, לפי מדיניות הפרטיות.';
     return '';
   }
 
@@ -513,8 +506,8 @@ window.VE_LEADS_ENDPOINT = window.VE_LEADS_ENDPOINT || 'PASTE_APPS_SCRIPT_URL';
       logLeadEvent('lead_triage_declined', p, st);
       return {
         text: en
-          ? 'No problem. I saved where we stopped, and you can continue whenever you like. You can also keep asking about the property.'
-          : 'אין בעיה. שמרתי את השלב שבו עצרנו, ואפשר להמשיך מתי שתרצו. אפשר גם להמשיך לשאול על הנכס.',
+          ? 'No problem. I am here if you want to ask anything else about the home.'
+          : 'אין בעיה. אני כאן אם תרצו לשאול עוד משהו על הדירה.',
         buyingIntent: false, handoff: null, lead: false, triage: false, stage: st.stage, property: p
       };
     }
@@ -554,7 +547,7 @@ window.VE_LEADS_ENDPOINT = window.VE_LEADS_ENDPOINT || 'PASTE_APPS_SCRIPT_URL';
         return {
           text: en
             ? 'I did not catch a phone number. Please send a phone number' + (st.name ? '' : ' and your full name') + ' so Doron can get back to you.'
-            : 'לא זיהיתי מספר טלפון. אנא שלחו מספר טלפון' + (st.name ? '' : ' ושם מלא') + ', כדי שדורון יוכל לחזור אליכם.',
+            : 'לא זיהיתי מספר טלפון. אפשר לכתוב אותו שוב' + (st.name ? '' : ', יחד עם השם') + '?',
           buyingIntent: true, handoff: null, lead: true, triage: true, stage: 'contact', property: p
         };
       }
@@ -565,13 +558,15 @@ window.VE_LEADS_ENDPOINT = window.VE_LEADS_ENDPOINT || 'PASTE_APPS_SCRIPT_URL';
       var sending = sendLead(st);
       logLeadEvent('lead', p, st, { lead_status: 'completed' });
       logLeadEvent('lead_triage_complete', p, st);
-      var who = st.name ? st.name + ', ' : '';
-      var summary = en
-        ? 'Thank you' + (st.name ? ', ' + st.name : '') + '. These are the details: interest — ' + (st.interest || '-') + '; budget — ' + (st.budget || '-') + '; timeline — ' + (st.timeline || '-') + '; viewing — ' + (st.viewing || '-') + '; phone — ' + st.phone + '.'
-        : 'תודה' + (who ? ' ' + st.name : '') + '. אלה הפרטים: עניין — ' + (st.interest || '-') + '; תקציב — ' + (st.budget || '-') + '; לוח זמנים — ' + (st.timeline || '-') + '; ביקור — ' + (st.viewing || '-') + '; טלפון — ' + st.phone + '.';
+      var row = function (k, v) { return v ? k + ': ' + v + '\n' : ''; };
+      var facts = en
+        ? row('Interest', st.interest) + row('Budget', st.budget) + row('When', st.timeline) + row('Visit', st.viewing) + row('Phone', st.phone)
+        : row('עניין', st.interest) + row('תקציב', st.budget) + row('מתי', st.timeline) + row('ביקור', st.viewing) + row('טלפון', st.phone);
+      var summary = (en ? 'Thank you' + (st.name ? ', ' + st.name : '') + '. This is what I noted:\n' : 'תודה' + (st.name ? ', ' + st.name : '') + '. זה מה שרשמתי:\n') + facts.trim();
+      var note = (en ? 'Hello Doron, please get back to me about ' + pick(p, 'name', true) + '.\n' + row('Name', st.name) : 'שלום דורון, אשמח שתחזור אליי לגבי ' + pick(p, 'name', false) + '.\n' + row('שם', st.name)) + facts.trim();
       return {
         text: summary, buyingIntent: true, handoff: null, lead: true, triage: false,
-        stage: 'done', leadCompleted: true, sending: sending, leadSummary: summary, property: p
+        stage: 'done', leadCompleted: true, sending: sending, leadSummary: note, property: p
       };
     } else {
       return null;
@@ -663,8 +658,8 @@ window.VE_LEADS_ENDPOINT = window.VE_LEADS_ENDPOINT || 'PASTE_APPS_SCRIPT_URL';
 
     return {
       text: en
-        ? 'I do not have that detail in this property\'s data, so I will not guess. You can ask about the price, size, rooms, location, or listed features, or ask which other properties are listed. If you would like Doron to get back to you, say "leave my details".'
-        : 'אין לי את הפרט הזה בנתוני הנכס, ולכן לא אנחש. אפשר לשאול על מחיר, שטח, חדרים, מיקום או מפרט רשום, או לשאול אילו נכסים נוספים רשומים. אם תרצו שדורון יחזור אליכם, כתבו "להשאיר פרטים".',
+        ? 'I do not have an exact answer to that. Ask me about the price, size, rooms or area, or write "leave my details" and Doron will get back to you.'
+        : 'על זה אין לי תשובה מדויקת. אפשר לשאול אותי על מחיר, שטח, חדרים וסביבה, או לכתוב "להשאיר פרטים" ודורון יחזור אליכם.',
       buyingIntent: false,
       handoff: null,
       lead: false,
