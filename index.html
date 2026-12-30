@@ -2260,9 +2260,12 @@
 
   .section-eyebrow, .section-eyebrow--light { display: block !important; text-align: start !important; font-size: 15px !important; font-weight: 600; letter-spacing: 0 !important; margin-bottom: 16px !important; }
   .section-eyebrow::before, .section-eyebrow::after { content: none !important; }
-  .section-h2, .sec-qr .section-h2, .roadmap-head .section-h2 { font-size: clamp(2.35rem, 5.2vw, 4.75rem); line-height: 1.12; font-weight: 700; text-align: start; text-wrap: balance; }
+  .section-h2, .sec-qr .section-h2 { font-size: clamp(2.35rem, 5.2vw, 4.75rem); line-height: 1.12; font-weight: 700; text-align: start; text-wrap: balance; }
   .section-h2 em { font-style: normal; }
   .gold-bar { display: none; }
+  /* the process keeps its winding road, with the heading centred above it */
+  .roadmap-head .section-h2, .roadmap-head .section-eyebrow { text-align: center !important; display: block; }
+  .roadmap-head .gold-bar { display: block; margin-inline: auto; }
 
   /* 1. film */
   .hero { height: 100vh; height: 100svh; min-height: 600px; max-height: 1100px; padding: 0 !important; overflow: hidden; }
@@ -2314,15 +2317,6 @@
   .qr-step__desc { font-size: 1.0625rem; line-height: 1.65; }
 
   /* 5. process: type instead of a road */
-  .roadmap__path, .roadmap__road-v, .rm-step__node svg, .rm-step__node::after { display: none !important; }
-  .roadmap-head { text-align: start; margin: 0 0 44px; max-width: none; }
-  .roadmap { display: block; max-width: none; margin: 0; }
-  .rm-step, .rm-step:nth-child(odd), .rm-step:nth-child(even) { display: grid; grid-template-columns: clamp(84px, 15vw, 210px) 1fr; align-items: center; gap: 0; margin: 0; padding: 26px 0; text-align: start; border-top: 1px solid rgba(201,163,90,.24); }
-  .rm-step__node { width: auto; height: auto; background: none !important; border: 0 !important; box-shadow: none !important; animation: none !important; transform: none !important; display: block; }
-  .rm-step__num { position: static; display: block; min-width: 0; width: auto; height: auto; padding: 0; background: none; border: 0; box-shadow: none; color: #C9A35A; font-family: var(--serif); font-size: clamp(2.6rem, 6vw, 5.25rem); font-weight: 500; line-height: .9; text-align: start; }
-  .rm-step__body { margin: 0; display: grid; grid-template-columns: 1fr 1.15fr; gap: 8px 48px; align-items: baseline; animation: none !important; transform: none !important; opacity: 1 !important; }
-  .rm-step__title { font-size: clamp(1.5rem, 2.6vw, 2.35rem); font-weight: 700; margin: 0; }
-  .rm-step__desc { max-width: none; margin: 0; font-size: 1.125rem; line-height: 1.7; }
 
   /* 6. contact */
   .sec-contact { display: grid; grid-template-columns: 5fr 6fr; grid-template-rows: auto auto 1fr; column-gap: clamp(48px, 8vw, 128px); margin-top: 128px; padding: 104px var(--hg) !important; background: #221f1a !important; text-align: start; }
@@ -2360,14 +2354,10 @@
     .sec-props__header { margin-bottom: 26px; }
     .feat { height: 128vw; min-height: 0; border-radius: 18px; }
     .feat::after { background: linear-gradient(to top, rgba(20,17,13,.96) 0%, rgba(20,17,13,.82) 38%, rgba(20,17,13,.35) 62%, rgba(20,17,13,0) 80%); }
-    .rm-step, .rm-step:nth-child(odd), .rm-step:nth-child(even) { align-items: start; }
     .qr-steps { margin-top: 28px; }
     .feat__in { display: block; } .feat__price { margin-top: 14px; }
     .feat__name { font-size: 2.7rem; }
     .qr-step { grid-template-columns: 60px 1fr; padding: 18px 0; } .qr-step__n { font-size: 2rem; } .qr-step__title { font-size: 1.2rem; }
-    .rm-step, .rm-step:nth-child(odd), .rm-step:nth-child(even) { grid-template-columns: 74px 1fr; padding: 24px 0; }
-    .rm-step__body { grid-template-columns: 1fr; }
-    .rm-step__desc { font-size: 1.0625rem; }
   }
   @media (prefers-reduced-motion: reduce) { .feat img, .feat video { transition: none; } }
     /* ---- סרטון הסריקה ---- */
@@ -2518,7 +2508,7 @@
   <!-- ===== ROADMAP ===== -->
   <section class="sec-roadmap" id="roadmap">
     <div class="roadmap-head reveal">
-      <p class="section-eyebrow section-eyebrow--light">התהליך</p>
+      <p class="section-eyebrow section-eyebrow--light">השלבים הבאים</p>
       <h2 class="section-h2 section-h2--light">מהשיחה הראשונה<br>ועד המכירה</h2>
       <div class="gold-bar"></div>
     </div>
