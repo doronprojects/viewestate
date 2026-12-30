@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="he"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>lab</title>
+<link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css"><script src="vendor/maplibre/maplibre-gl.js"></script></head><body style="margin:0"><div id="m" style="width:1200px;height:1000px"></div><pre id="o">loading</pre>
+<script>
+const C=[34.97997,32.08531];
+const src={type:'vector',url:'https://tiles.openfreemap.org/planet'};
+const L=(id,sl,type)=>({id,source:'o','source-layer':sl,type,paint:type=='circle'?{'circle-radius':4}:type=='fill'?{'fill-opacity':.3}:{}});
+const map=new maplibregl.Map({container:'m',center:C,zoom:14.6,style:{version:8,sources:{o:src},layers:[L('lu','landuse','fill'),L('lc','landcover','fill'),L('pk','park','fill'),L('poi','poi','circle'),L('tn','transportation_name','line'),L('hn','housenumber','circle')]}});
+map.on('idle',()=>{const seen=new Set(),out=[];const d=(a)=>Math.round(Math.hypot((a[0]-C[0])*94300,(a[1]-C[1])*111000));
+const ctr=g=>{let f=g.coordinates.flat(9),x=[],y=[];f.forEach((v,i)=>(i%2?y:x).push(v));return[(Math.min(...x)+Math.max(...x))/2,(Math.min(...y)+Math.max(...y))/2]};
+for(const [id,keep] of [['poi',p=>/school|college|kindergarten|park|playground|library|mall|shop|grocery|hospital|bus|sport|pitch|garden|swim|town|community|dog|railway|attraction|place_of_worship/.test(p.class+p.subclass)&&!/bus/.test(p.class)],['lu',p=>/school|kindergarten|college|playground|pitch|retail/.test(p.class)],['lc',p=>/park|garden|playground|wood|recreation/.test((p.subclass||'')+p.class)],['pk',p=>1],['tn',p=>/אלוני|שבזי|אלון|שפיר/.test(p.name||'')]])
+ for(const f of map.queryRenderedFeatures({layers:[id]})){if(!keep(f.properties))continue;const c=ctr(f.geometry),p=f.properties,k=[id,p.class,p.subclass||'',p['name:he']||p.name||'',c[0].toFixed(5),c[1].toFixed(5),d(c)].join('|');if(!seen.has(k)){seen.add(k);out.push([d(c),k])}}
+document.getElementById('o').textContent=out.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('\n');document.title='ready'});
+</script></body></html>
