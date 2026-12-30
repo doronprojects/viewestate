@@ -2609,13 +2609,9 @@
       <a href="accessibility.html">הצהרת נגישות</a>
       <a href="privacy.html">מדיניות פרטיות</a>
     </nav>
-    <p class="footer-disclaimer">
-      האתר נמצא בהקמה. הנכסים, הפרטים והתכנים המוצגים בו הם להמחשה בלבד,
-      אינם מהווים מידע עדכני או מחייב, ואין לראות בהם הצעה לרכישה או למכירה.
-    </p>
   </footer>
 
-  <script src="data.js?v=17"></script>
+  <script src="data.js?v=18"></script>
   <button class="to-top" id="toTop" aria-label="חזרה לראש הדף" title="חזרה לראש הדף">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
   </button>
@@ -2858,6 +2854,8 @@
       const prev = document.getElementById('cfPrev'), next = document.getElementById('cfNext');
       if (prev) prev.addEventListener('click', () => go(-1));
       if (next) next.addEventListener('click', () => go(1));
+      /* a single listing needs no arrows or dots */
+      if (n < 2) [prev, next, dotsBox].forEach(el => { if (el) el.style.display = 'none'; });
 
       /* no auto-rotation for now — visitors move between listings with the arrows / swipe */
 

@@ -6,17 +6,7 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://viewestate.co.il/property.html?id=rothschild-22</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://viewestate.co.il/property.html?id=herzliya-gold</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://viewestate.co.il/property.html?id=tlv-garden</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
