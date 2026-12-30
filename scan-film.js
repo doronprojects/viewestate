@@ -209,28 +209,45 @@
   /* ---------- דף הנכס בתוך הטלפון: 390 על 844 ---------- */
   var gal = [], poster = null;
   function loadImg(src, w, h, cb) { var im = new Image(); im.onload = function () { var l = layer(w, h); cover(l.getContext('2d'), im, im.naturalWidth, im.naturalHeight, 0, 0, w, h); cb(l); dirty = true; }; im.src = src; }
+  var LEAD = (function () { var s = String(P.description || '').split(/\n/)[0].split(/\.\s/)[0].replace(/\.$/, '') + '.', o = ['']; s.split(' ').forEach(function (w) { if ((o[o.length - 1] + ' ' + w).length > 27) o.push(w); else o[o.length - 1] = (o[o.length - 1] + ' ' + w).trim(); }); return o.slice(0, 2); })();
   function page(c, t) {
-    var sc = (ss(14.9, 15.9, t) * 560 + ss(16.7, 17.6, t) * 330), gx = ss(16, 16.9, t) * 250;
+    /* אותו מבנה כמו property.html בטלפון: סרטון לרוחב, כותרת ומחיר, תיאור, תמונות, מפה */
+    var sc = ss(14.9, 15.8, t) * 742 + ss(16.5, 17.3, t) * 400, gx = ss(15.8, 16.5, t) * 190, home = P.id === 'herzliya-gold';
     c.fillStyle = INK; c.fillRect(0, 0, 390, 844); c.save(); c.translate(0, -sc);
-    if (sc < 640) {
-      c.save(); c.beginPath(); c.rect(0, 0, 390, 640); c.clip();
-      if (vid && vid.readyState >= 2 && vid.videoWidth && !vid.paused) cover(c, vid, vid.videoWidth, vid.videoHeight, 0, 0, 390, 640); else if (poster) cover(c, poster, poster.width, poster.height, 0, 0, 390, 640, 1.04 + (t - 12) * .02, .35 + (t - 12) * .05);
-      c.fillStyle = lin(c, 0, 0, 0, 640, [0, 'rgba(18,14,10,.6)', .22, 'rgba(18,14,10,0)', .5, 'rgba(18,14,10,.12)', 1, INK]); c.fillRect(0, 0, 390, 640); c.restore();
-      var a = out(12.5, 13.5, t), yy = (1 - a) * 26; c.globalAlpha = a;
-      wordmark(c, 216, 86, 21); rr(c, 304, 414 + yy, 66, 27, 4); c.fillStyle = '#2d6b4c'; c.fill(); text(c, 'למכירה', 337, 433 + yy, 15, '#e9fff2', 500, 'center');
-      text(c, nameA[0], 370, 495 + yy, 46, '#F8F4EE', 700); if (nameA[1]) text(c, nameA[1], 370, 535 + yy, 26, 'rgba(248,244,238,.88)', 400); text(c, price, 370, 592 + yy, 36, GOLD, 700); c.globalAlpha = 1;
+    if (sc < 700) {
+      c.font = '700 22px "Playfair Display",Georgia,serif'; c.direction = 'ltr'; wordmark(c, 370 - c.measureText('VIEWESTATE').width, 86, 22);
+      rr(c, 20, 58, 100, 42, 14); c.strokeStyle = GOLD; c.lineWidth = 1.3; c.stroke(); text(c, 'כל הנכסים ←', 70, 84, 14, PALE, 500, 'center');
+      c.save(); c.beginPath(); c.rect(0, 112, 390, 220); c.clip();
+      if (vid && vid.readyState >= 2 && vid.videoWidth && !vid.paused) cover(c, vid, vid.videoWidth, vid.videoHeight, 0, 112, 390, 220); else if (poster) cover(c, poster, poster.width, poster.height, 0, 112, 390, 220, 1.03 + (t - 12) * .012);
+      c.fillStyle = lin(c, 0, 230, 0, 332, [0, 'rgba(20,17,13,0)', 1, 'rgba(20,17,13,.55)']); c.fillRect(0, 230, 390, 102); c.restore();
+      [[20, 42, 21], [70, 50, 14], [128, 143, 14]].forEach(function (q) { rr(c, q[0], 278, q[1], 42, q[2]); c.fillStyle = 'rgba(26,24,20,.7)'; c.fill(); c.strokeStyle = 'rgba(201,163,90,.75)'; c.lineWidth = 1.2; c.stroke(); });
+      c.fillStyle = '#F8F4EE'; c.beginPath(); c.moveTo(33, 295); c.lineTo(37, 295); c.lineTo(43, 290); c.lineTo(43, 308); c.lineTo(37, 303); c.lineTo(33, 303); c.fill(); c.strokeStyle = '#F8F4EE'; c.lineWidth = 1.6; c.beginPath(); c.arc(44, 299, 5, -.9, .9); c.stroke();
+      text(c, '4K', 95, 304, 14, '#F8F4EE', 600, 'center'); text(c, 'צפייה במסך מלא', 200, 304, 14, '#F8F4EE', 500, 'center');
+      var a = out(12.5, 13.5, t), yy = (1 - a) * 22; c.globalAlpha = a;
+      rr(c, 291, 354 + yy, 79, 28, 10); c.fillStyle = 'rgba(79,140,104,.26)'; c.fill(); c.strokeStyle = 'rgba(127,190,153,.6)'; c.lineWidth = 1; c.stroke(); text(c, 'למכירה', 330, 373 + yy, 14, '#A9DDBF', 500, 'center');
+      text(c, nameA[0], 370, 438 + yy, 50, '#F8F4EE', 700); if (nameA[1]) text(c, nameA[1], 370, 478 + yy, 26, 'rgba(248,244,238,.92)', 400);
+      text(c, [P.neighborhood, P.city].filter(Boolean).join(', '), 370, 507 + yy, 16, 'rgba(248,244,238,.84)', 400); text(c, price, 370, 560 + yy, 40, GOLD, 700); c.globalAlpha = 1;
     }
-    var st = [[P.rooms, 'חדרים'], [P.area, 'מ"ר'], [P.floor, 'קומה'], [P.balcony, 'מ"ר מרפסת']].filter(function (q) { return q[0]; });
-    st.forEach(function (q, i) { var X = 370 - i * 350 / st.length; X -= 175 / st.length; text(c, String(q[0]), X, 686, 36, PALE, 500, 'center'); text(c, q[1], X, 712, 14, 'rgba(248,244,238,.75)', 400, 'center'); });
-    text(c, 'תמונות מהדירה', 370, 800, 28, '#F8F4EE', 700);
-    gal.forEach(function (g, i) { if (!g) return; c.save(); rr(c, 370 - 300 - i * 314 + gx, 826, 300, 214, 18); c.clip(); c.drawImage(g, 370 - 300 - i * 314 + gx, 826, 300, 214); c.restore(); });
-    text(c, 'הסביבה', 370, 1130, 28, '#F8F4EE', 700);
-    /* מפה */
-    c.save(); rr(c, 20, 1156, 350, 330, 18); c.clip(); c.fillStyle = '#211d17'; c.fillRect(20, 1156, 350, 330); c.translate(195, 1322); c.rotate(-.32);
-    c.fillStyle = '#2d3a26'; rr(c, -160, -60, 90, 100, 10); c.fill(); rr(c, 66, 36, 110, 84, 10); c.fill(); c.fillStyle = '#2f2820'; var r = rng(4); for (var i = -4; i < 5; i++) for (var j = -4; j < 5; j++) if (r() < .55) c.fillRect(i * 56 + 9, j * 56 + 9, 20 + r() * 16, 20 + r() * 16);
-    c.strokeStyle = '#4a3f30'; c.lineWidth = 8; c.beginPath(); for (i = -4; i < 5; i++) { c.moveTo(i * 56, -300); c.lineTo(i * 56, 300); c.moveTo(-300, i * 56); c.lineTo(300, i * 56); } c.stroke(); c.rotate(.32);
-    c.strokeStyle = 'rgba(201,163,90,.4)'; c.lineWidth = 1; [66, 132].forEach(function (R) { c.beginPath(); c.arc(0, 0, R, 0, 7); c.stroke(); }); c.fillStyle = rad(c, 0, 0, 90, [0, 'rgba(255,204,120,.6)', 1, 'rgba(255,204,120,0)']); c.fillRect(-90, -90, 180, 180); c.fillStyle = '#fff0cf'; c.fillRect(-9, -9, 18, 18);
-    [[-96, -26, '#8fb07a'], [90, 70, '#8fb07a'], [40, -84, PALE], [-54, 88, PALE], [30, 22, '#c9b4e6']].forEach(function (q, k) { var z = out(17.3 + k * .12, 17.8 + k * .12, t); c.fillStyle = q[2]; c.beginPath(); c.arc(q[0], q[1], 12 * z, 0, 7); c.fill(); }); c.restore();
+    var st = [[P.rooms, 'חדרים'], [P.area, 'מ"ר'], [P.floor, 'קומה'], [P.balcony, 'מ"ר מרפסת'], [P.parking, 'חניות']].filter(function (q) { return q[0]; });
+    st.forEach(function (q, i) { var X = 370 - 350 / st.length * (i + .5); text(c, String(q[0]), X, 624, 35, PALE, 500, 'center'); text(c, q[1], X, 650, 13, 'rgba(248,244,238,.78)', 400, 'center'); });
+    text(c, 'תיאור הנכס', 370, 706, 15, GOLD, 600); LEAD.forEach(function (s, i) { text(c, s, 370, 744 + i * 35, 26, '#F8F4EE', 500); });
+    gal.forEach(function (g, i) { if (!g) return; var X = 370 - 304 - i * 312 + gx; if (X > 390 || X < -310) return; c.save(); rr(c, X, 830, 304, 340, 18); c.clip(); cover(c, g, g.width, g.height, X, 830, 304, 340); c.restore(); });
+    text(c, 'הסביבה', 370, 1226, 15, GOLD, 600); text(c, home ? 'מרכז קניות מתחת לבית' : 'מה יש ליד הבית', 370, 1264, 28, '#F8F4EE', 500); if (home) text(c, '3 פארקים ו-4 בתי ספר', 370, 1300, 28, GOLD, 500);
+    /* המפה: לחיצה על סימן פותחת מעליו את שם המקום */
+    c.save(); c.beginPath(); c.rect(0, 1324, 390, 470); c.clip(); c.fillStyle = '#1d1913'; c.fillRect(0, 1324, 390, 470); c.translate(212, 1530); c.rotate(-.5);
+    var r = rng(4), i, j; c.fillStyle = '#33472f'; rr(c, 14, -96, 104, 150, 8); c.fill(); rr(c, -154, 14, 82, 84, 8); c.fill(); rr(c, -84, -150, 82, 40, 8); c.fill();
+    c.fillStyle = '#3a3226'; for (i = -6; i < 6; i++) for (j = -6; j < 6; j++) if (r() < .5) c.fillRect(i * 56 + 9, j * 56 + 9, 18 + r() * 18, 18 + r() * 18);
+    c.strokeStyle = '#4a3f2d'; c.lineWidth = 7; c.beginPath(); for (i = -6; i < 7; i++) { c.moveTo(i * 56, -400); c.lineTo(i * 56, 400); c.moveTo(-400, i * 56); c.lineTo(400, i * 56); } c.stroke(); c.strokeStyle = '#6f5c38'; c.lineWidth = 13; c.beginPath(); c.moveTo(-400, 112); c.lineTo(400, 112); c.stroke(); c.rotate(.5);
+    c.setLineDash([2, 6]); c.strokeStyle = 'rgba(232,213,168,.45)'; c.lineWidth = 1.2; [92, 176].forEach(function (R) { c.beginPath(); c.arc(0, 0, R, 0, 7); c.stroke(); }); c.setLineDash([]);
+    c.fillStyle = rad(c, 0, 0, 120, [0, 'rgba(255,210,130,.7)', .4, 'rgba(240,190,98,.25)', 1, 'rgba(240,190,98,0)']); c.fillRect(-120, -120, 240, 240);
+    c.fillStyle = '#7a5d2a'; c.fillRect(-9, -16, 18, 24); c.fillStyle = '#EBD49A'; c.fillRect(-9, -24, 18, 12);
+    var pk = ss(17.95, 18.35, t), lx = -84, ly = 62; if (pk > 0) { c.strokeStyle = '#F0DDB0'; c.lineWidth = 2.6; c.lineCap = 'round'; c.beginPath(); c.moveTo(0, -4); c.quadraticCurveTo(lerp(0, lx / 2 - 18, pk), lerp(-4, ly / 2 - 16, pk), lx * pk, lerp(-4, ly, pk)); c.stroke(); }
+    [[24, 20, '#D3B4E8'], [66, 72, '#8FC79A'], [lx, ly, '#8FC79A', 1], [-150, -28, '#E3BE6E'], [128, -44, '#E3BE6E'], [-54, 158, '#E3BE6E'], [92, 176, '#E3BE6E'], [-56, -72, '#8FC79A']].forEach(function (q, k) { var z = out(17 + k * .07, 17.5 + k * .07, t), on = q[3] && pk > .3; c.beginPath(); c.arc(q[0], q[1], (on ? 19 : 16) * z, 0, 7); c.fillStyle = on ? q[2] : INK; c.fill(); c.strokeStyle = q[2]; c.lineWidth = 1.6; c.stroke(); c.beginPath(); c.arc(q[0], q[1], 4.5 * z, 0, 7); c.fillStyle = on ? INK : q[2]; c.fill(); });
+    if (nameA[1]) { rr(c, -52, -66, 104, 30, 4); c.fillStyle = GOLD; c.fill(); text(c, nameA[1], 0, -46, 14, INK, 700, 'center'); }
+    if (pk > 0 && home) { c.globalAlpha = pk; rr(c, lx - 66, ly - 84 + (1 - pk) * 8, 132, 56, 10); c.fillStyle = INK; c.fill(); c.strokeStyle = '#8FC79A'; c.lineWidth = 1.3; c.stroke(); text(c, 'פארק תדהר', lx, ly - 61 + (1 - pk) * 8, 16, '#F8F4EE', 600, 'center'); text(c, "200 מ׳", lx, ly - 40 + (1 - pk) * 8, 14, '#8FC79A', 500, 'center'); c.globalAlpha = 1; }
+    tap(c, lx, ly, t, 17.95); c.restore();
+    text(c, 'פרטי הנכס', 370, 1842, 24, '#F8F4EE', 600); c.fillStyle = GOLD; c.fillRect(314, 1856, 56, 1.5);
+    [['מחיר', price], ['עיר', P.city], ['שטח', P.area ? P.area + ' מ"ר' : ''], ['קומה', String(P.floor || '')]].forEach(function (q, i) { var X = i % 2 ? 184 : 370, Y = 1890 + (i >> 1) * 38; text(c, q[0], X, Y, 14, 'rgba(248,244,238,.7)', 400); text(c, q[1] || '', X - 164, Y, 15, '#F8F4EE', 600, 'left'); c.fillStyle = 'rgba(201,163,90,.28)'; c.fillRect(X - 164, Y + 12, 164, 1); });
     c.restore();
     /* כפתור והודעה */
     var pr = Math.max(0, 1 - Math.abs(t - 19.05) * 5), b = out(13.2, 14, t), sh = ss(19.15, 19.75, t), done = ss(21.6, 22, t);
