@@ -20,7 +20,7 @@
         { type: 'school', lat: 32.08253, lon: 34.97756, name: 'בית ספר שיא ע"ש אורה הרצוג', name_en: 'Si School (Aura Herzog)' },
         { type: 'school', lat: 32.08086, lon: 34.98074, name: 'בית ספר רעות ע"ש רועי קליין', name_en: "Re'ut School (Roi Klein)" },
         { type: 'school', lat: 32.08553, lon: 34.97471, name: 'בית חינוך ע"ש שמעון פרס', name_en: 'Shimon Peres School' },
-        { type: 'park', at: [-95, -72], mark: [-126, -58], name: 'פארק מרכז שפיר', name_en: 'Shapir Center Park' },
+        { type: 'park', at: [-95, -72], mark: [-126, -76], name: 'פארק מרכז שפיר', name_en: 'Shapir Center Park' },
         { type: 'park', at: [66, 112], icon: 'ruin', name: 'החווה הפרסית: פארק ואתר ארכיאולוגי', name_en: 'The Persian Farm: park and archaeological site' },
         { type: 'park', lat: 32.08447, lon: 34.97785, name: 'פארק תדהר', name_en: 'Tidhar Park' }
       ]
@@ -154,7 +154,7 @@
               var a = r[i - 1], b = r[i], len = Math.hypot(b[0] - a[0], b[1] - a[1]), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
               if (m[0] < B[0] + 90 || m[0] > B[2] - 90 || m[1] < B[1] + 90 || m[1] > B[3] - 90) continue;
               /* keep street names clear of the property label and of the place markers */
-              if (Math.abs(m[0] - home[0]) < 135 && m[1] < labelY + 25 && m[1] > labelY - 95) continue;
+              if (Math.abs(m[0] - home[0]) < 180 && m[1] < labelY + 25 && m[1] > labelY - 140) continue;
               if (keep.some(function (o) { return Math.hypot(o[0] - m[0], o[1] - m[1]) < 48; })) continue;
               if (!L.names[nm] || L.names[nm].len < len) L.names[nm] = { len: len, m: m, c: c, a: Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI };
             }
