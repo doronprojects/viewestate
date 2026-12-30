@@ -86,8 +86,8 @@ window.VIEWESTATE_DATA = {
       type_en:         "Apartment",
       city:         "ראש העין",
       city_en:         "Rosh HaAyin",
-      neighborhood: "מרכז שפיר, ניסים אלוני 4",
-      neighborhood_en: "Shapir Center, 4 Nissim Aloni St.",
+      neighborhood: "פסגות אפק",
+      neighborhood_en: "Psagot Afek",
       condition_en:    "",
       areaInfo:
         "ראש העין היא מהערים המבוקשות במרכז — שכונות חדשות ומטופחות, פארקים ושטחים ירוקים, מוסדות חינוך ומרכזי מסחר, וגישה נוחה לכביש 6, לכביש 5 ולגוש דן.",
