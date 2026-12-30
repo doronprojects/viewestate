@@ -2340,6 +2340,12 @@
     .sec-contact { grid-template-columns: 1fr; margin-top: 0; padding: 52px 20px !important; }
     .sec-contact .lead-form { grid-column: 1; grid-row: auto; margin-top: 36px; }
   }
+  /* tablets and computers: figures right under the buttons, inside the first screen */
+  @media (min-width: 641px) {
+    .hero { height: calc(100svh - 190px); min-height: 480px; }
+    .hero__content { padding-bottom: 0; }
+    .dz-stats { padding-top: 30px; }
+  }
   @media (max-width: 640px) {
     /* phones: the figures sit right under the buttons, inside the first screen and above the accessibility button */
     .hero { height: calc(100svh - 190px); min-height: 460px; }
