@@ -139,6 +139,7 @@
           else if (c !== 'rail') { var w = { motorway: 'a', trunk: 'a', primary: 'a', secondary: 'a', tertiary: 'b', minor: 'c' }[c] || 'd'; L.roads[w] = (L.roads[w] || '') + path(f.g); }
         } else if (f.l === 'transportation_name' && f.type === 2) {
           var nm = lang === 'en' ? (f.p['name:en'] || f.p.name_en) : (f.p['name:he'] || f.p.name);
+          nm = String(nm || '').replace(/^['"׳]+|['"׳]+$/g, '').trim();
           if (!nm || !/secondary|tertiary|minor/.test(c)) return;
           f.g.forEach(function (r) {
             for (var i = 1; i < r.length; i++) {
