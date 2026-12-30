@@ -86,15 +86,15 @@ window.VIEWESTATE_DATA = {
       type_en:         "Apartment",
       city:         "ראש העין",
       city_en:         "Rosh HaAyin",
-      neighborhood: "ניסים אלוני 4",
-      neighborhood_en: "4 Nissim Aloni St.",
+      neighborhood: "מרכז שפיר, ניסים אלוני 4",
+      neighborhood_en: "Shapir Center, 4 Nissim Aloni St.",
       condition_en:    "",
       areaInfo:
         "ראש העין היא מהערים המבוקשות במרכז — שכונות חדשות ומטופחות, פארקים ושטחים ירוקים, מוסדות חינוך ומרכזי מסחר, וגישה נוחה לכביש 6, לכביש 5 ולגוש דן.",
       areaInfo_en:
         "Rosh HaAyin is one of the most sought-after cities in central Israel — new, well-kept neighborhoods, parks and green spaces, schools and shopping centers, with easy access to Highways 6 and 5 and the Tel Aviv metro area.",
       description_en:
-        "A bright 4-room apartment on Nissim Aloni St. in Rosh HaAyin. 120 sqm with a 12 sqm balcony and 2 parking spaces. Open, light-filled living spaces and a modern kitchen.",
+        "A bright 4-room apartment on Nissim Aloni St. in Rosh HaAyin. 120 sqm with a 12 sqm balcony and 2 parking spaces. Open, light-filled living spaces and a modern kitchen. The building is at Shapir Center, above a shopping center.",
       price:        2500000,
       rooms:        4,
       area:         120,
@@ -104,7 +104,7 @@ window.VIEWESTATE_DATA = {
       parking:      2,
       year:         "",
       elevator:     "כן",
-      storage:      "",
+      storage:      "לא",
       condition:    "",
       video:        "videos/sample-tour9.mp4",
       poster:       "videos/sample-tour9-poster.jpg",
@@ -117,7 +117,7 @@ window.VIEWESTATE_DATA = {
       ],
       description:
         "דירת 4 חדרים מוארת ברחוב ניסים אלוני 4, ראש העין. 120 מ\"ר, מרפסת של 12 מ\"ר ו-2 חניות. " +
-        "חללים פתוחים ומוצפי אור ומטבח מודרני."
+        "חללים פתוחים ומוצפי אור ומטבח מודרני. הבניין נמצא במרכז שפיר, מעל מרכז קניות."
     }
   ]
 };
