@@ -2341,7 +2341,9 @@
     .sec-contact .lead-form { grid-column: 1; grid-row: auto; margin-top: 36px; }
   }
   @media (max-width: 640px) {
-    .hero__content { padding-bottom: calc(78px + env(safe-area-inset-bottom)); }
+    /* phones: the figures sit right under the buttons, inside the first screen and above the accessibility button */
+    .hero { height: calc(100svh - 190px); min-height: 460px; }
+    .hero__content { padding-bottom: 0; }
     .hero__h1 { font-size: clamp(2.8rem, 14.5vw, 5.4rem); white-space: nowrap; }
     .hero__tagline { display: block; line-height: 1.5; text-wrap: balance; }
     .hero__sub { margin-top: 12px; }
@@ -2349,7 +2351,7 @@
     .hero__cta { display: grid; grid-template-columns: 1fr; margin-top: 26px; width: 100%; gap: 12px; }
     .hero__cta a, .hero__cta a:first-child, .hero__cta a + a { justify-content: center; padding: 0 16px; min-height: 56px; font-size: 1.1875rem; border-radius: 12px; }
     .hero__cta a + a { border: 1px solid rgba(232,213,168,.6); background: rgba(26,24,20,.35); }
-    .dz-stats { padding-top: 30px; }
+    .dz-stats { padding-top: 22px; }
     .dz-stats .stats-grid { gap: 0 14px; }
     .dz-stats .stat__num { font-size: clamp(1.6rem, 7.6vw, 2.2rem); }
     .sec-props__header { margin-bottom: 26px; }
@@ -2462,7 +2464,7 @@
       </p>
       <div class="hero__cta">
         <a href="#contact">רוצה לשווק את הנכס שלי</a>
-        <a href="#properties">לנכסים שלנו</a>
+        <a href="property.html?id=herzliya-gold">נכס לדוגמה</a>
       </div>
     </div>
   </section>
