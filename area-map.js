@@ -26,8 +26,8 @@
     }
   };
   var T = {
-    he: { label: 'הסביבה', shop: 'קניות', mall: 'מרכז קניות מתחת לבית', and: ' ו-', parks: function (n) { return n === 1 ? 'פארק אחד' : n + ' פארקים'; }, schools: function (n) { return n === 1 ? 'בית ספר אחד' : n + ' בתי ספר'; }, upto: function (d) { return 'עד ' + d + ' מ׳'; }, school: 'בתי ספר', kinder: 'גני ילדים', park: 'פארקים', play: 'גני שעשועים', m: 'מ׳', air: 'המרחקים בקו אווירי, בקירוב', kinder1: 'גן ילדים', play1: 'גן שעשועים', filter: 'הצגה על המפה', aria: 'מפת הסביבה של הנכס' },
-    en: { label: 'The neighborhood', shop: 'Shopping', mall: 'Shopping right downstairs', and: ' and ', parks: function (n) { return n + (n === 1 ? ' park' : ' parks'); }, schools: function (n) { return n + (n === 1 ? ' school' : ' schools'); }, upto: function (d) { return 'within ' + d + ' m'; }, school: 'Schools', kinder: 'Kindergartens', park: 'Parks', play: 'Playgrounds', m: 'm', air: 'Approximate straight-line distances', kinder1: 'Kindergarten', play1: 'Playground', filter: 'Show on map', aria: 'Neighborhood map' }
+    he: { label: 'הסביבה', shop: 'קניות', mall: 'מרכז קניות מתחת לבית', and: ' ו-', parks: function (n) { return n === 1 ? 'פארק אחד' : n + ' פארקים'; }, schools: function (n) { return n === 1 ? 'בית ספר אחד' : n + ' בתי ספר'; }, upto: function (d) { return 'עד ' + d + ' מ׳'; }, school: 'בתי ספר', kinder: 'גני ילדים', park: 'פארקים', play: 'גני שעשועים', m: 'מ׳', air: 'לחצו על סימן במפה כדי לראות מה נמצא שם. המרחקים בקו אווירי, בקירוב.', kinder1: 'גן ילדים', play1: 'גן שעשועים', filter: 'הצגה על המפה', aria: 'מפת הסביבה של הנכס' },
+    en: { label: 'The neighborhood', shop: 'Shopping', mall: 'Shopping right downstairs', and: ' and ', parks: function (n) { return n + (n === 1 ? ' park' : ' parks'); }, schools: function (n) { return n + (n === 1 ? ' school' : ' schools'); }, upto: function (d) { return 'within ' + d + ' m'; }, school: 'Schools', kinder: 'Kindergartens', park: 'Parks', play: 'Playgrounds', m: 'm', air: 'Tap a marker to see what is there. Distances are approximate, in a straight line.', kinder1: 'Kindergarten', play1: 'Playground', filter: 'Show on map', aria: 'Neighborhood map' }
   };
   var IC = {
     school: '<path d="M12 4 2.5 9 12 14l9.5-5z"/><path d="M6.5 11.2V16c0 1.3 2.5 2.5 5.5 2.5s5.5-1.2 5.5-2.5v-4.8"/><path d="M21.5 9v5.5"/>',
@@ -59,25 +59,21 @@
     '.am__pin.sm{width:11px;height:11px;border:0;background:var(--c);z-index:2;box-shadow:0 0 0 3px rgba(26,24,20,.75)}.am__pin.sm svg{display:none}.am__pin.sm::before{content:"";position:absolute;inset:-9px;border-radius:50%}',
     '.am__pin.on{background:var(--c);color:#1a1814;z-index:5;transform:translate(-50%,-50%) scale(1.16)}@media(hover:hover){.am__pin:not(.mute):hover{background:var(--c);color:#1a1814;z-index:5}.am__pin:not(.mute):hover .am__tip{opacity:1;visibility:visible}}',
     '.am__pin.off{opacity:0;pointer-events:none;visibility:hidden}',
-    '.am__tip{position:absolute;bottom:calc(100% + 9px);left:50%;transform:translateX(-50%);white-space:nowrap;background:#1a1814;color:#F8F4EE;border:1px solid var(--c);border-radius:2px;padding:6px 12px;font:500 14px/1.4 ' + F + ';opacity:0;visibility:hidden;transition:opacity .2s;pointer-events:none}',
+    '.am__tip{position:absolute;bottom:calc(100% + 9px);left:50%;transform:translateX(-50%);white-space:nowrap;background:#1a1814;color:#F8F4EE;border:1px solid var(--c);border-radius:10px;padding:8px 14px;text-align:center;font:600 16px/1.35 ' + F + ';opacity:0;visibility:hidden;transition:opacity .2s;pointer-events:none}',
     '.am__pin:not(.mute):focus-visible .am__tip,.am__pin.on .am__tip{opacity:1;visibility:visible}',
     '.am__pin.e-r .am__tip{left:auto;right:-6px;transform:none}.am__pin.e-l .am__tip{left:-6px;transform:none}',
-    '.am__pin.e-b .am__tip{bottom:auto;top:calc(100% + 9px)}',
+    '.am__tip small{display:block;font-size:14px;font-weight:500;color:var(--c)}',
+    '.am__pin.e-t .am__tip{bottom:auto;top:calc(100% + 9px)}',
+    /* a label that opens over the property tag takes its place for the moment */
+    '.am__home b,.am__home::after{transition:opacity .2s}.am__map:has(.am__pin.e-b.on) .am__home b,.am__map:has(.am__pin.e-b.on) .am__home::after{opacity:0}',
     '.am__home{position:absolute;z-index:4;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;pointer-events:none}',
     '.am__home b{white-space:nowrap;padding:9px 16px;border-radius:2px;background:linear-gradient(170deg,#E3CB8B,#C9A35A 55%,#B08A3E);color:#1a1814;font:700 17px/1.2 ' + F + ';box-shadow:0 8px 30px rgba(0,0,0,.6)}.am__home b svg{display:none}',
     '.am__home::after{content:"";width:2px;height:18px;background:#E8D5A8}',
     '.am__credit{position:absolute;z-index:6;left:0;bottom:0;padding:3px 8px;background:rgba(20,17,13,.8);font:400 11px/1.5 Heebo,Arial,sans-serif;color:rgba(248,244,238,.75);direction:ltr}.am__credit a{color:inherit;text-decoration:underline}',
     '.am__line{fill:none;stroke:#F0DDB0;stroke-linecap:round;transition:stroke-dashoffset .8s cubic-bezier(.3,.7,.2,1)}',
-    '.am__list{position:absolute;z-index:5;inset-block:0;inset-inline-start:0;width:calc(var(--g) + 390px);padding-inline-start:var(--g);padding-inline-end:70px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(to left,rgba(22,19,15,.96) 58%,rgba(22,19,15,0));pointer-events:none}[dir=ltr] .am__list{background:linear-gradient(to right,rgba(22,19,15,.96) 58%,rgba(22,19,15,0))}',
-    '.am__row{pointer-events:auto;display:grid;grid-template-columns:104px 1fr;align-items:baseline;gap:14px;text-align:start;padding:13px 0;background:none;border:0;border-bottom:1px solid rgba(201,163,90,.22);color:rgba(248,244,238,.86);font:500 16px/1.4 ' + F + ';cursor:pointer;transition:color .25s}.am__row:last-child{border-bottom:0}',
-    '.am__row span{order:-1;font-size:32px;line-height:1;font-weight:500;color:#C9A35A;transition:color .25s}.am__row span small{font-size:.5em;font-weight:500}.am__row span.txt{font-size:20px;line-height:1.2;font-weight:600}.am__row em{font-style:normal}.am__row:hover,.am__row.on{color:#fff}.am__row.on span{color:#F0DDB0}.am__row.on em{text-decoration:underline;text-decoration-color:var(--c);text-decoration-thickness:2px;text-underline-offset:7px}',
     '.am__note{padding:14px var(--g) 0;margin:0;font-size:13px;color:rgba(248,244,238,.68)}',
-    '.am__cap{display:none}',
     '.am button:focus-visible{outline:2px solid #E8D5A8;outline-offset:2px}',
-    '@media(max-width:900px){.am{padding-top:76px}.am__top{margin-bottom:22px;gap:18px}.am__label{margin-bottom:14px}.am__chips{gap:0 18px}.am__chip{font-size:15px}.am__map{height:118vw;min-height:430px;max-height:640px}.am__pin{width:36px;height:36px}.am__pin svg{width:18px;height:18px}.am__pin.sm{width:10px;height:10px}.am__home b{font-size:14px;padding:7px 11px}.am__home::after{height:13px}.am__tip{display:none}.am__far{display:none}.am__credit{font-size:9.5px;padding:2px 6px}'
-      + '.am__list,[dir=ltr] .am__list{position:static;width:auto;background:none;pointer-events:auto;flex-direction:row;justify-content:flex-start;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;padding:4px 20px 0;scrollbar-width:none}.am__list::-webkit-scrollbar{display:none}'
-      + '.am__row,.am__row:last-child{flex:0 0 72%;scroll-snap-align:start;grid-template-columns:1fr;gap:12px;align-content:start;padding:20px 18px 22px;min-height:136px;background:#221f1a;border:0;border-top:2px solid rgba(201,163,90,.3);transition:border-color .3s,background .3s}.am__row span{font-size:46px}.am__row span.txt{font-size:30px;line-height:46px}.am__row em{font-size:17px}.am__row.on{border-top-color:var(--c);background:#2a251d}.am__row.on em{text-decoration:none}'
-      + '.am__cap{position:absolute;z-index:7;top:14px;left:50%;display:block;padding:8px 16px;background:#1a1814;border:1px solid var(--c);border-radius:2px;color:#F8F4EE;font:600 15px/1.4 ' + F + ';opacity:0;transform:translate(-50%,-10px);transition:opacity .25s,transform .25s;pointer-events:none}.am__cap.show{opacity:1;transform:translate(-50%,0)}}',
+    '@media(max-width:900px){.am{padding-top:76px}.am__top{margin-bottom:22px;gap:18px}.am__label{margin-bottom:14px}.am__chips{gap:0 18px}.am__chip{font-size:15px}.am__map{height:118vw;min-height:430px;max-height:640px}.am__pin{width:36px;height:36px}.am__pin svg{width:18px;height:18px}.am__pin.sm{width:10px;height:10px}.am__home b{font-size:14px;padding:7px 11px}.am__home::after{height:13px}.am__tip{white-space:normal;width:max-content;max-width:210px}.am__far{display:none}.am__credit{font-size:9.5px;padding:2px 6px}' + '}',
     '@media(prefers-reduced-motion:reduce){.am *{transition:none!important}}'
   ].join('');
   var COL = { shop: '#D3B4E8', school: '#E3BE6E', kinder: '#E9A587', park: '#8FC79A', play: '#8DBBD0' };
@@ -236,27 +232,25 @@
         host.innerHTML = '<section class="am" aria-label="' + t.aria + '"><div class="am__top"><div><span class="am__label">' + t.label + '</span><h2><span>' + (pts.some(function (o) { return o.near; }) ? t.mall : t.label) + '</span><span>' + [nP ? t.parks(nP) : '', nS ? t.schools(nS) : ''].filter(Boolean).join(t.and) + ' ' + t.upto(far) + '</span></h2></div>' +
           '<div class="am__chips" role="group" aria-label="' + t.filter + '">' + (pts.some(function (o) { return o.k === 'shop'; }) ? ['shop'] : []).concat(['park', 'school', 'kinder', 'play']).map(function (k) { return '<button type="button" class="am__chip" style="--c:' + COL[k] + '" data-k="' + k + '" aria-pressed="true"><i></i>' + t[k] + '</button>'; }).join('') + '</div></div>' +
           '<div class="am__map"><svg preserveAspectRatio="none" aria-hidden="true">' + R.svg + '</svg>' +
-          all.map(function (o, i) { return '<button type="button" class="am__pin' + (o.big ? '' : ' sm') + '" style="--c:' + COL[o.k] + '" data-i="' + i + '" data-k="' + o.k + '" aria-label="' + esc(o.name) + (o.near ? ', ' + esc(o.near) : o.d ? ', ' + o.d + ' ' + t.m : '') + '">' + icon(o.ic) + '<span class="am__tip">' + esc(o.name) + '</span></button>'; }).join('') +
-          '<div class="am__cap" aria-live="polite"></div><div class="am__home"><b>' + esc(lang === 'en' ? A.pin_en : A.pin) + '</b></div>' +
+          all.map(function (o, i) { return '<button type="button" class="am__pin' + (o.big ? '' : ' sm') + '" style="--c:' + COL[o.k] + '" data-i="' + i + '" data-k="' + o.k + '" aria-label="' + esc(o.name) + (o.near ? ', ' + esc(o.near) : o.d ? ', ' + o.d + ' ' + t.m : '') + '">' + icon(o.ic) + '<span class="am__tip">' + esc(o.name) + (o.near || o.d ? '<small>' + (o.near ? esc(o.near) : o.d + ' ' + t.m) + '</small>' : '') + '</span></button>'; }).join('') +
+          '<div class="am__home"><b>' + esc(lang === 'en' ? A.pin_en : A.pin) + '</b></div>' +
           '<div class="am__credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> · <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a></div></div>' +
-          '<div class="am__list">' + pts.map(function (o, i) { return '<button type="button" class="am__row" style="--c:' + COL[o.k] + '" data-i="' + i + '"><em>' + esc(o.name) + '</em><span' + (o.near ? ' class="txt">' + esc(o.near) : '>' + o.d + ' <small>' + t.m + '</small>') + '</span></button>'; }).join('') + '</div><p class="am__note">' + t.air + '</p></section>';
-        var cap = host.querySelector('.am__cap'), box = host.querySelector('.am__map'), list = host.querySelector('.am__list'), sec = host.querySelector('.am'), svg = box.querySelector('svg'), line = svg.querySelector('.am__line'),
-          pins = [].slice.call(host.querySelectorAll('.am__pin')), rows = [].slice.call(host.querySelectorAll('.am__row')), cur = -1, px = 1, phone = false;
+          '<p class="am__note">' + t.air + '</p></section>';
+        var box = host.querySelector('.am__map'), svg = box.querySelector('svg'), line = svg.querySelector('.am__line'),
+          pins = [].slice.call(host.querySelectorAll('.am__pin')), cur = -1, px = 1, phone = false;
         /* frame that holds the home and every named place, whatever the screen shape */
         var E = pts.concat([{ q: [roof[0], roof[1] - 70] }, { q: H }]).reduce(function (e, o) { var q = o.mark || o.q; return [Math.min(e[0], q[0]), Math.min(e[1], q[1]), Math.max(e[2], q[0]), Math.max(e[3], q[1])]; }, [1e9, 1e9, -1e9, -1e9]);
         function lay() {
           phone = window.innerWidth <= 900;
-          /* on a computer the list sits on the map itself, on the reading side */
-          if (phone && list.parentNode === box) sec.insertBefore(list, sec.querySelector('.am__note')); else if (!phone && list.parentNode !== box) box.appendChild(list);
-          var W = box.clientWidth, HH = box.clientHeight, side = phone ? 0 : list.offsetWidth - 60, pad = phone ? 34 : 80;
-          px = Math.max((E[2] - E[0]) / (W - side - pad * 2), (E[3] - E[1]) / (HH - pad * 1.6));
+          var W = box.clientWidth, HH = box.clientHeight, pad = phone ? 34 : 80;
+          px = Math.max((E[2] - E[0]) / (W - pad * 2), (E[3] - E[1]) / (HH - pad * 1.6));
           px = Math.min(px, (D.B[2] - D.B[0]) / W, (D.B[3] - D.B[1]) / HH);
-          var cxp = side && lang !== 'en' ? (W - side) / 2 : side + (W - side) / 2, w = W * px, h = HH * px;
-          var x0 = Math.max(D.B[0], Math.min(D.B[2] - w, (E[0] + E[2]) / 2 - cxp * px)), y0 = Math.max(D.B[1], Math.min(D.B[3] - h, (E[1] + E[3]) / 2 - h / 2));
+          var w = W * px, h = HH * px;
+          var x0 = Math.max(D.B[0], Math.min(D.B[2] - w, (E[0] + E[2]) / 2 - w / 2)), y0 = Math.max(D.B[1], Math.min(D.B[3] - h, (E[1] + E[3]) / 2 - h / 2));
           svg.setAttribute('viewBox', [x0, y0, w, h].join(' '));
           svg.querySelector('.am__names').setAttribute('font-size', (phone ? 10.5 : 13) * px); line.setAttribute('stroke-width', 3 * px);
           svg.querySelectorAll('.am__ring').forEach(function (r) { r.setAttribute('font-size', (phone ? 11 : 14) * px); });
-          var put = function (el, q) { var X = (q[0] - x0) / w * 100, Y = (q[1] - y0) / h * 100, out = X < 2 || X > 98 || Y < 3 || Y > 97; el.style.left = X + '%'; el.style.top = Y + '%'; el.style.display = out ? 'none' : ''; el.classList.toggle('e-r', X > 78); el.classList.toggle('e-l', X < 22); el.classList.toggle('e-b', Math.abs(q[0] - H[0]) < 190 * px && q[1] < H[1] + 80 && q[1] > roof[1] - 90 * px); };
+          var put = function (el, q) { var X = (q[0] - x0) / w * 100, Y = (q[1] - y0) / h * 100, out = X < 2 || X > 98 || Y < 3 || Y > 97; el.style.left = X + '%'; el.style.top = Y + '%'; el.style.display = out ? 'none' : ''; el.classList.toggle('e-r', X > 71); el.classList.toggle('e-l', X < 29); el.classList.toggle('e-t', Y < 14); el.classList.toggle('e-b', Math.abs(q[0] - H[0]) < 190 * px && q[1] < H[1] + 80 && q[1] > roof[1] - 90 * px); };
           /* small dots merge with their own kind when they touch, or step off a neighbour */
           var set = [];
           pins.forEach(function (p) {
@@ -278,27 +272,17 @@
           var n = line.getTotalLength(); line.style.transition = 'none'; line.style.opacity = 1; line.style.strokeDasharray = n; line.style.strokeDashoffset = still ? 0 : n;
           if (!still) { line.getBoundingClientRect(); line.style.transition = ''; line.style.strokeDashoffset = 0; }
         }
-        function set(i, from) {
+        function set(i) {
           var was = cur; if (i === cur) return; cur = i;
           pins.forEach(function (p) { p.classList.toggle('on', +p.dataset.i === i); p.classList.toggle('mute', i < 0 && +p.dataset.i === was); });
-          rows.forEach(function (r) { r.classList.toggle('on', +r.dataset.i === i); });
-          ray(i); var o = all[i]; cap.classList.toggle('show', !!o && !o.big); if (o && !o.big) { cap.style.setProperty('--c', COL[o.k]); cap.textContent = o.name; }
-          if (phone && o && o.big && from !== 'swipe') { hold = Date.now() + 700; var r = rows[i], L = list.getBoundingClientRect(), Q = r.getBoundingClientRect(); list.scrollBy({ left: lang === 'en' ? Q.left - L.left - 20 : Q.right - L.right + 20, behavior: 'smooth' }); }
+          ray(i);
         }
-        var hold = 0, tick = 0;
         lay(); window.addEventListener('resize', lay, { passive: true });
         /* a second click on the same place turns it off, even while the pointer is still on it */
-        pins.concat(rows).forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); var i = +b.dataset.i; set(i === cur ? -1 : i); }); });
+        pins.forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); var i = +b.dataset.i; set(i === cur ? -1 : i); }); });
         pins.forEach(function (p) { ['pointerleave', 'blur'].forEach(function (v) { p.addEventListener(v, function () { p.classList.remove('mute'); }); }); });
         box.addEventListener('click', function (e) { if (!e.target.closest('a')) set(-1); });
-        /* on a phone, swiping the cards moves the line on the map */
-        list.addEventListener('scroll', function () {
-          if (!phone || Date.now() < hold) return; clearTimeout(tick);
-          tick = setTimeout(function () { var L = list.getBoundingClientRect(), best = 0, bd = 1e9; rows.forEach(function (r, i) { var Q = r.getBoundingClientRect(), d = Math.abs(lang === 'en' ? Q.left - L.left - 20 : L.right - Q.right - 20); if (d < bd) { bd = d; best = i; } }); set(best, 'swipe'); }, 90);
-        }, { passive: true });
         host.querySelectorAll('.am__chip').forEach(function (c) { c.addEventListener('click', function () { var on = c.getAttribute('aria-pressed') !== 'true'; c.setAttribute('aria-pressed', on); pins.forEach(function (p) { if (p.dataset.k === c.dataset.k) p.classList.toggle('off', !on); }); if (!on && cur >= 0 && all[cur].k === c.dataset.k) set(-1); }); });
-        /* the nearest place lights up once, when the map comes into view */
-        if (pts.length && 'IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); if (cur < 0) set(0, 'swipe'); } }, { threshold: .45 }); io.observe(box); }
         return true;
       }).catch(function (e) { console.warn('[ViewEstate] area map', e); host.innerHTML = ''; return false; });
     }

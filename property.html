@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <link rel="preload" href="https://viewestate.co.il/videos/sample-tour9-poster.jpg" as="image" fetchpriority="high">
-  <link rel="preload" href="https://viewestate.co.il/videos/sample-tour9-tall.mp4" as="video" type="video/mp4" media="(max-width: 900px) and (orientation: portrait)">
+  <link rel="preload" href="https://viewestate.co.il/videos/sample-tour9-mobile.mp4" as="video" type="video/mp4" media="(max-width: 900px)">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>נכס | ViewEstate</title>
@@ -1448,14 +1448,15 @@
 
   @media (max-width: 767px) {
     .vl-topbar { min-height: 68px; }
-    /* leaves room for the figures above the floating buttons */
-    .vh__media:not(.is-theater) { height: 74vh; height: calc(100svh - 188px); min-height: 480px; max-height: 720px; aspect-ratio: auto; }
-    .vh__media:not(.is-theater) .vh__sound, .vh__media:not(.is-theater) .vh__q, .vh__media:not(.is-theater) .vh__fs { top: 76px; height: 42px; }
+    /* phones: the film lies across the top, uncropped, with the title and price under it */
+    .vh:has(.vh__media) { padding-top: 68px; background: #1a1814; }
+    .vh__media:not(.is-theater) { height: auto; min-height: 0; max-height: none; aspect-ratio: 16 / 9; }
+    .vh__media:not(.is-theater) .vh__shade { background: linear-gradient(to top, rgba(20,17,13,.55) 0, rgba(20,17,13,0) 40%); }
+    .vh__media:not(.is-theater) .vh__sound, .vh__media:not(.is-theater) .vh__q, .vh__media:not(.is-theater) .vh__fs { top: auto; bottom: 12px; height: 42px; }
     .vh__media:not(.is-theater) .vh__sound { width: 42px; }
     .vh__media:not(.is-theater) .vh__q { left: calc(var(--dz-gut) + 50px); min-width: 50px; }
     .vh__media:not(.is-theater) .vh__fs { left: calc(var(--dz-gut) + 108px); }
-    .vh__info { padding-bottom: 20px; gap: 14px; }
-    .dz-head { flex-basis: 100%; }
+    .vh__info { position: static; padding: 26px var(--dz-gut) 0; gap: 14px; }
     .vh__badge { margin-bottom: 12px; }
     .vh__title { font-size: clamp(2.9rem, 14.4vw, 4rem); }
     .vh__meta { font-size: 1rem; margin-top: 2px; }
@@ -1511,8 +1512,7 @@
         if (probe.canPlayType('video/mp4; codecs="hvc1.1.6.L153.B0, mp4a.40.2"') === 'probably') desktopSrc = 'videos/sample-tour9-4k.mp4';
         else if (probe.canPlayType('video/webm; codecs="vp9, opus"')) desktopSrc = 'videos/sample-tour9-4k.webm';
       }
-      var tall = matchMedia('(max-width: 900px) and (orientation: portrait)').matches;   /* upright phones get a copy cropped from the 4K master, so filling the screen stays sharp */
-      v.src = tall ? 'https://viewestate.co.il/videos/sample-tour9-tall.mp4' : mobile ? 'https://viewestate.co.il/videos/sample-tour9-mobile.mp4' : desktopSrc;
+      v.src = mobile ? 'https://viewestate.co.il/videos/sample-tour9-mobile.mp4' : desktopSrc;
       var media = document.createElement('div');
       media.className = 'vh__media';
       var hero = document.createElement('div');
@@ -1777,8 +1777,6 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
         /* phones get a light 720p copy: "<name>-mobile.mp4"; if missing, falls through to the full file */
         if (/^videos\/.*\.mp4$/i.test(p.video || '') && matchMedia('(max-width: 900px), (pointer: coarse)').matches)
           s = `<source src="${esc(p.video.replace(/\.mp4$/i, '-mobile.mp4'))}" type="video/mp4">` + s;
-        if (/^videos\/.*\.mp4$/i.test(p.video || '') && isTallPhone())
-          s = `<source src="${esc(p.video.replace(/\.mp4$/i, '-tall.mp4'))}" type="video/mp4">` + s;
         if (/^videos\/.*\.mp4$/i.test(p.video || '')) {
           s += `<source src="${esc(p.video.replace(/\.mp4$/i, '.webm'))}" type="video/webm">`;
           /* 4K for everyone except slow / data-saver connections.
@@ -1874,7 +1872,7 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
         if (!host) return;
         const load = () => {
           const s = document.createElement('script');
-          s.src = 'area-map.js?v=9';
+          s.src = 'area-map.js?v=10';
           s.onload = () => window.VEAreaMap && VEAreaMap.mount(host, p.id, LANG);
           document.body.appendChild(s);
         };
@@ -1931,7 +1929,6 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
       if (!box) return;
       if (box.classList.contains('is-theater')) { exitTheater(); return; }
       box.classList.add('is-theater');
-      setVideoShape(vid, true);
       document.documentElement.classList.add('vh-theater');
       if (auto === true) { box.classList.add('is-waiting'); return; }   /* on load: show the start screen, wait for a tap */
       vid.muted = false;
@@ -2004,7 +2001,7 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
         tourDone = true;
         document.getElementById('tapSnd')?.classList.remove('show');
         const vid = document.getElementById('propVid');   /* tour is over — stop on the property page */
-        if (vid) { vid.pause(); try { vid.currentTime = 0; } catch (e) {} setVideoShape(vid, false); }
+        if (vid) { vid.pause(); try { vid.currentTime = 0; } catch (e) {} }
         /* skip past the video: land on the title + price, with the photos right below */
         setTimeout(() => {
           const g = document.querySelector('.vh__info');
@@ -2080,20 +2077,6 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
     }
 
 
-    /* Upright phones: "<name>-tall.mp4" (cropped from 4K) fills the screen.
-       The full-screen tour runs sideways, so it needs the wide "-mobile" copy. */
-    function isTallPhone() { return matchMedia('(max-width: 900px) and (orientation: portrait)').matches; }
-    function setVideoShape(vid, wide) {
-      var src = (vid && (vid.currentSrc || vid.src)) || '';
-      if (!/^https?:|^videos\//.test(src)) return;
-      var next = wide ? src.replace(/-tall\.mp4/i, '-mobile.mp4') : isTallPhone() ? src.replace(/-mobile\.mp4/i, '-tall.mp4') : src;
-      if (next === src) return;
-      var time = vid.currentTime || 0;
-      vid.querySelectorAll('source').forEach(function (s) { s.remove(); });
-      vid.addEventListener('loadedmetadata', function () { if (wide && time > 0.3 && vid.currentTime < 0.3) try { vid.currentTime = time; } catch (e) {} }, { once: true });
-      vid.src = next;
-      vid.load();
-    }
     function isMobileQuality() {
       return matchMedia('(max-width: 900px), (pointer: coarse)').matches;
     }
@@ -2171,7 +2154,7 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
       var q = currentQuality(vid);
       var mobile = isMobileQuality();
       var next;
-      if (mobile) next = (q === '4k') ? ('https://viewestate.co.il/videos/' + base + (isTallPhone() && !document.querySelector('.vh__media.is-theater') ? '-tall.mp4' : '-mobile.mp4')) : highQualityUrl(base);
+      if (mobile) next = (q === '4k') ? ('https://viewestate.co.il/videos/' + base + '-mobile.mp4') : highQualityUrl(base);
       else next = (q === '4k') ? ('videos/' + base + '.mp4') : highQualityUrl(base);
       swapQuality(vid, next, btn);
     }
