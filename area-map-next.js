@@ -60,6 +60,7 @@
     '.am__tip{position:absolute;bottom:calc(100% + 9px);left:50%;transform:translateX(-50%);white-space:nowrap;background:#1a1814;color:#F8F4EE;border:1px solid var(--c);border-radius:2px;padding:6px 12px;font:500 14px/1.4 ' + F + ';opacity:0;visibility:hidden;transition:opacity .2s;pointer-events:none}',
     '.am__pin:not(.mute):focus-visible .am__tip,.am__pin.on .am__tip{opacity:1;visibility:visible}',
     '.am__pin.e-r .am__tip{left:auto;right:-6px;transform:none}.am__pin.e-l .am__tip{left:-6px;transform:none}',
+    '.am__pin.e-b .am__tip{bottom:auto;top:calc(100% + 9px)}',
     '.am__home{position:absolute;z-index:4;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;pointer-events:none}',
     '.am__home b{white-space:nowrap;padding:9px 16px;border-radius:2px;background:linear-gradient(170deg,#E3CB8B,#C9A35A 55%,#B08A3E);color:#1a1814;font:700 17px/1.2 ' + F + ';box-shadow:0 8px 30px rgba(0,0,0,.6)}.am__home b svg{display:none}',
     '.am__home::after{content:"";width:2px;height:18px;background:#E8D5A8}',
@@ -190,7 +191,7 @@
     var rings = [250, 500].map(function (r) {
       var k = Math.SQRT1_2 * r;
       return '<circle cx="' + home[0] + '" cy="' + home[1] + '" r="' + r + '" fill="none" stroke="#E8D5A8" stroke-opacity=".5" stroke-width="1.3" stroke-dasharray="2 7" stroke-linecap="round"/>' +
-        '<text class="am__ring" x="' + (home[0] - k).toFixed(0) + '" y="' + (home[1] + k).toFixed(0) + '" text-anchor="middle" dy=".35em">' + r + ' ' + (lang === 'en' ? 'm' : 'מ׳') + '</text>';
+        '<text class="am__ring" x="' + (home[0] - k).toFixed(0) + '" y="' + (home[1] + k).toFixed(0) + '" text-anchor="middle" dy=".35em" direction="' + (lang === 'en' ? 'ltr' : 'rtl') + '" font-family="Noto Serif Hebrew,Georgia,serif" font-weight="600" fill="#E8D5A8" stroke="#16130f" stroke-width="5" paint-order="stroke" stroke-linejoin="round">' + r + ' ' + (lang === 'en' ? 'm' : 'מ׳') + '</text>';
     }).join('');
     defs += '<linearGradient id="amH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EBD49A"/><stop offset="1" stop-color="#B98F3F"/></linearGradient><linearGradient id="amG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f5c43"/><stop offset="1" stop-color="#314a36"/></linearGradient>' +
       '<pattern id="amT" width="34" height="30" patternUnits="userSpaceOnUse"><g fill="#1f3324" fill-opacity=".55"><circle cx="9.500" cy="10" r="4.200"/><circle cx="26.500" cy="23" r="3.400"/></g><g fill="#6f9c74" fill-opacity=".75"><circle cx="8" cy="8" r="3.800"/><circle cx="25" cy="21" r="3"/></g></pattern>';
@@ -253,7 +254,7 @@
           svg.setAttribute('viewBox', [x0, y0, w, h].join(' '));
           svg.querySelector('.am__names').setAttribute('font-size', (phone ? 10.5 : 13) * px); line.setAttribute('stroke-width', 3 * px);
           svg.querySelectorAll('.am__ring').forEach(function (r) { r.setAttribute('font-size', (phone ? 11 : 14) * px); });
-          var put = function (el, q) { var X = (q[0] - x0) / w * 100, Y = (q[1] - y0) / h * 100, out = X < 2 || X > 98 || Y < 3 || Y > 97; el.style.left = X + '%'; el.style.top = Y + '%'; el.style.display = out ? 'none' : ''; el.classList.toggle('e-r', X > 78); el.classList.toggle('e-l', X < 22); };
+          var put = function (el, q) { var X = (q[0] - x0) / w * 100, Y = (q[1] - y0) / h * 100, out = X < 2 || X > 98 || Y < 3 || Y > 97; el.style.left = X + '%'; el.style.top = Y + '%'; el.style.display = out ? 'none' : ''; el.classList.toggle('e-r', X > 78); el.classList.toggle('e-l', X < 22); el.classList.toggle('e-b', Math.abs(q[0] - H[0]) < 190 * px && q[1] < H[1] + 30 && q[1] > roof[1] - 90 * px); };
           /* small dots merge with their own kind when they touch, or step off a neighbour */
           var set = [];
           pins.forEach(function (p) {
