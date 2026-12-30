@@ -32,9 +32,9 @@ window.VE_LEADS_ENDPOINT = window.VE_LEADS_ENDPOINT || 'PASTE_APPS_SCRIPT_URL';
   var css = [
     R + '*{box-sizing:border-box;margin:0;font-family:' + F + '}',
     R + '.ve-btn{position:fixed;z-index:9998;right:16px;bottom:calc(12px + env(safe-area-inset-bottom));height:54px;padding:0 24px;border-radius:27px;background:#C9A35A;color:#1a1814;border:0;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:background .25s,box-shadow .25s}',
-    /* קפיצה כפולה כל 5 שניות, עד שהמבקר פותח את הטופס */
-    '@keyframes ve-hop{0%,84%,100%{transform:translateY(0)}88%{transform:translateY(-16px)}92%{transform:translateY(0)}95%{transform:translateY(-7px)}98%{transform:translateY(0)}}',
-    '@media(prefers-reduced-motion:no-preference){' + R + '.ve-btn.hop{animation:ve-hop 5s ease-in-out infinite}' + R + '.ve-btn.hop:hover,' + R + '.ve-btn.hop:focus-visible{animation-play-state:paused}}',
+    /* הכפתור גדל לרגע כל 5 שניות, עד שהמבקר פותח את הטופס */
+    '@keyframes ve-grow{0%,80%,100%{transform:scale(1)}87%,92%{transform:scale(1.15)}}',
+    '@media(prefers-reduced-motion:no-preference){' + R + '.ve-btn.grow{animation:ve-grow 5s ease-in-out infinite}' + R + '.ve-btn.grow:hover,' + R + '.ve-btn.grow:focus-visible{animation-play-state:paused}}',
     R + '.ve-btn:hover{background:#E8D5A8;box-shadow:0 0 20px rgba(201,163,90,.5)}',
     R + '.ve-btn.is-open{visibility:hidden}',
     R + '.ve-panel{position:fixed;z-index:9999;right:16px;bottom:calc(12px + env(safe-area-inset-bottom));width:min(390px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:26px 24px 22px;border-radius:20px;background:#221f1a;color:#F8F4EE;border:1px solid rgba(201,163,90,.55);box-shadow:0 30px 80px rgba(0,0,0,.65);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .28s,transform .28s,visibility 0s .28s}',
@@ -59,7 +59,7 @@ window.VE_LEADS_ENDPOINT = window.VE_LEADS_ENDPOINT || 'PASTE_APPS_SCRIPT_URL';
 
   function el(tag, attrs, text) { var e = document.createElement(tag); for (var k in attrs || {}) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; }
   var root = el('div', { id: 've-chat-root', dir: en ? 'ltr' : 'rtl' });
-  var btn = el('button', { type: 'button', 'class': 've-btn hop', 'aria-haspopup': 'dialog', 'aria-expanded': 'false', 'aria-controls': 've-msg-panel' }, T.btn);
+  var btn = el('button', { type: 'button', 'class': 've-btn grow', 'aria-haspopup': 'dialog', 'aria-expanded': 'false', 'aria-controls': 've-msg-panel' }, T.btn);
   var panel = el('div', { 'class': 've-panel', id: 've-msg-panel', role: 'dialog', 'aria-labelledby': 've-msg-h' });
   var x = el('button', { type: 'button', 'class': 've-x', 'aria-label': T.close }, '×');
   var form = el('form', { novalidate: '' });
@@ -78,7 +78,7 @@ window.VE_LEADS_ENDPOINT = window.VE_LEADS_ENDPOINT || 'PASTE_APPS_SCRIPT_URL';
     panel.classList.toggle('open', open); btn.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open);
     if (!open && panel.contains(document.activeElement)) btn.focus({ preventScroll: true });
   }
-  btn.addEventListener('click', function () { btn.classList.remove('hop'); toggle(true); x.focus({ preventScroll: true }); });
+  btn.addEventListener('click', function () { btn.classList.remove('grow'); toggle(true); x.focus({ preventScroll: true }); });
   x.addEventListener('click', function () { toggle(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.classList.contains('open')) toggle(false); });
 
