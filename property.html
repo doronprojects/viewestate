@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <link rel="preload" href="https://viewestate.co.il/videos/sample-tour9-poster.jpg" as="image" fetchpriority="high">
-  <link rel="preload" href="https://viewestate.co.il/videos/sample-tour9-mobile.mp4" as="video" type="video/mp4" media="(max-width: 900px)">
+  <link rel="preload" href="https://viewestate.co.il/videos/sample-tour9-mobile.mp4?v=3" as="video" type="video/mp4" media="(max-width: 900px)">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>נכס | ViewEstate</title>
@@ -1420,12 +1420,12 @@
   .spec-lbl { font-size: clamp(13px, 1.3vw, 17px); color: rgba(248,244,238,.74); }
 
   /* 3. words */
-  .dz-intro { padding: 112px var(--dz-gut) 0; }
+  .dz-intro { padding: 72px var(--dz-gut) 0; }
   .dz-intro.sec-desc p.dz-lead { font-size: clamp(1.75rem, 3.9vw, 3.5rem); line-height: 1.28; font-weight: 500; color: #F8F4EE; max-width: 21em; margin: 0; text-wrap: balance; }
   .dz-intro.sec-desc p:not(.dz-lead) { font-size: 1.1875rem; max-width: 34em; margin: 30px 0 0; margin-inline-start: auto; color: rgba(248,244,238,.84); }
 
   /* 4. photos */
-  .sec-gallery { padding: 112px 0 0; }
+  .sec-gallery { padding: 72px 0 0; }
   .sec-gallery h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .gallery-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; padding-inline: var(--dz-gut); }
   .g-item, .g-item:first-child, .g-item:not(:first-child) { border-radius: 18px; box-shadow: none; aspect-ratio: auto; min-height: 0; height: clamp(300px, 36vw, 640px); grid-row: auto; }
@@ -1436,15 +1436,16 @@
   .g-item:nth-child(even):last-child { grid-column: 1 / -1; }
 
   /* 5. area and facts */
-  .dz-split { display: grid; grid-template-columns: 5fr 7fr; gap: 40px clamp(48px, 8vw, 128px); padding: 112px var(--dz-gut) 0; align-items: start; }
+  .dz-split { display: grid; grid-template-columns: 5fr 7fr; gap: 40px clamp(48px, 8vw, 128px); padding: 72px var(--dz-gut) 0; align-items: start; }
   .dz-split .sec-desc, .dz-split .sec-specs { padding: 0; }
   .dz-split .specs-tbl { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; background: none; border: 0; border-radius: 0; overflow: visible; }
-  .dz-split .spec-row { flex-direction: row; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 15px 0; background: none; border: 0; border-bottom: 1px solid var(--vl-line); }
-  .dz-split .spec-row__key { font-size: 15px; }
-  .dz-split .spec-row__val { font-size: 1.0625rem; text-align: end; }
-  .am { padding-top: 112px !important; }
+  .dz-split .spec-row { flex-direction: row; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 9px 0; background: none; border: 0; border-bottom: 1px solid var(--vl-line); }
+  .dz-split .spec-row__key { font-size: 14px; }
+  .dz-split .spec-row__val { font-size: 15px; text-align: end; }
+  .dz-split h2 { font-size: clamp(1.375rem, 2.2vw, 1.875rem) !important; margin-bottom: 12px !important; }
+  .am { padding-top: 72px !important; }
 
-  .prop-footer { margin-top: 96px; border-top: 1px solid var(--vl-line); padding-inline: var(--dz-gut); }
+  .prop-footer { margin-top: 60px; border-top: 1px solid var(--vl-line); padding-inline: var(--dz-gut); }
 
   @media (max-width: 767px) {
     .vl-topbar { min-height: 68px; }
@@ -1463,15 +1464,15 @@
     .vh__price { font-size: clamp(2.1rem, 10vw, 2.75rem); }
     .specs-strip, .specs-strip:has(> .spec-item:nth-child(4):last-child), .specs-strip:has(> .spec-item:nth-child(2):last-child) { padding-top: 26px; column-gap: 8px; grid-auto-columns: auto; justify-content: space-between; }
     .spec-val { font-size: clamp(2rem, 9.4vw, 2.75rem); }
-    .dz-intro, .sec-gallery, .dz-split { padding-top: 76px; }
+    .dz-intro, .sec-gallery, .dz-split { padding-top: 46px; }
     .dz-intro.sec-desc p:not(.dz-lead) { font-size: 1.0625rem; margin-top: 22px; }
     /* photos become a swipe strip with the next one peeking in */
     .gallery-grid { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; padding-inline: 20px; scrollbar-width: none; }
     .gallery-grid::-webkit-scrollbar { display: none; }
     .g-item, .g-item:first-child, .g-item:not(:first-child) { flex: 0 0 86%; height: auto; aspect-ratio: 5 / 5.6; scroll-snap-align: start; }
-    .dz-split { grid-template-columns: 1fr; gap: 64px; }
-    .dz-split .specs-tbl { grid-template-columns: 1fr; }
-    .am { padding-top: 76px !important; }
+    .dz-split { grid-template-columns: 1fr; gap: 36px; }
+    .dz-split .specs-tbl { gap: 0 22px; }
+    .am { padding-top: 46px !important; }
   }
   </style>
 
@@ -1512,7 +1513,7 @@
         if (probe.canPlayType('video/mp4; codecs="hvc1.1.6.L153.B0, mp4a.40.2"') === 'probably') desktopSrc = 'videos/sample-tour9-4k.mp4';
         else if (probe.canPlayType('video/webm; codecs="vp9, opus"')) desktopSrc = 'videos/sample-tour9-4k.webm';
       }
-      v.src = mobile ? 'https://viewestate.co.il/videos/sample-tour9-mobile.mp4' : desktopSrc;
+      v.src = mobile ? 'https://viewestate.co.il/videos/sample-tour9-mobile.mp4?v=3' : desktopSrc;
       var media = document.createElement('div');
       media.className = 'vh__media';
       var hero = document.createElement('div');
@@ -1776,7 +1777,7 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
         let s = `<source src="${esc(p.video)}" type="video/mp4">`;
         /* phones get a light 720p copy: "<name>-mobile.mp4"; if missing, falls through to the full file */
         if (/^videos\/.*\.mp4$/i.test(p.video || '') && matchMedia('(max-width: 900px), (pointer: coarse)').matches)
-          s = `<source src="${esc(p.video.replace(/\.mp4$/i, '-mobile.mp4'))}" type="video/mp4">` + s;
+          s = `<source src="${esc(p.video.replace(/\.mp4$/i, '-mobile.mp4?v=3'))}" type="video/mp4">` + s;
         if (/^videos\/.*\.mp4$/i.test(p.video || '')) {
           s += `<source src="${esc(p.video.replace(/\.mp4$/i, '.webm'))}" type="video/webm">`;
           /* 4K for everyone except slow / data-saver connections.
@@ -1843,6 +1844,8 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
           <div class="gallery-grid" id="gallery">${galleryHtml}</div>
         </div>
 
+        <div id="areaMap"></div>
+
         <div class="dz-split">
           ${areaHtml ? `
           <div class="sec-desc sec-area">
@@ -1855,7 +1858,6 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
           </div>
         </div>
 
-        <div id="areaMap"></div>
 
         <footer class="prop-footer">
           <div class="prop-footer__links">
@@ -2154,7 +2156,7 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
       var q = currentQuality(vid);
       var mobile = isMobileQuality();
       var next;
-      if (mobile) next = (q === '4k') ? ('https://viewestate.co.il/videos/' + base + '-mobile.mp4') : highQualityUrl(base);
+      if (mobile) next = (q === '4k') ? ('https://viewestate.co.il/videos/' + base + '-mobile.mp4?v=3') : highQualityUrl(base);
       else next = (q === '4k') ? ('videos/' + base + '.mp4') : highQualityUrl(base);
       swapQuality(vid, next, btn);
     }
