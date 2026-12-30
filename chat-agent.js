@@ -7,6 +7,9 @@
    saves its state and events locally.
    ============================================================ */
 
+/* כתובת ה-Apps Script שמקבלת לידים וסריקות (מסתיימת ב-/exec) */
+window.VE_LEADS_ENDPOINT = window.VE_LEADS_ENDPOINT || 'PASTE_APPS_SCRIPT_URL';
+
 (function () {
   'use strict';
 
@@ -391,6 +394,24 @@
     writeJson(LEADS_KEY, arr);
   }
 
+  /* Sends the lead to Doron. Resolves true only when the server confirmed it was saved. */
+  function sendLead(st) {
+    var url = String(window.VE_LEADS_ENDPOINT || '');
+    if (url.indexOf('https://') !== 0) return Promise.resolve(false);
+    var qr = false;
+    try { qr = !!new URLSearchParams(window.location.search).get('qr'); } catch (e) {}
+    return fetch(url, {
+      method: 'POST',
+      body: JSON.stringify({
+        type: 'lead', property_id: st.property_id, property_name: st.property_name,
+        name: st.name, phone: st.phone, interest: st.interest, budget: st.budget,
+        timeline: st.timeline, viewing: st.viewing, source: qr ? 'qr' : 'site'
+      })
+    }).then(function (r) { return r.json(); })
+      .then(function (r) { return !!(r && r.ok); })
+      .catch(function () { return false; });
+  }
+
   function getLeads() {
     var arr = readJson(LEADS_KEY, []);
     return Array.isArray(arr) ? arr : [];
@@ -429,14 +450,14 @@
       if (stage === 'budget') return 'What budget range are you considering, and will the purchase rely on a mortgage or financing?';
       if (stage === 'timeline') return 'What is your timeline — soon, in the coming months, or later?';
       if (stage === 'viewing') return 'Would you like to schedule a viewing? If so, which day or time suits you?';
-      if (stage === 'contact') return 'Last step: please leave your full name and phone number so Doron can get back to you.';
+      if (stage === 'contact') return 'Last step: please leave your full name and phone number so Doron can get back to you. They are used only to handle your inquiry, as set out in the privacy policy.';
       return '';
     }
     if (stage === 'interest') return 'כדי להעביר את הפנייה לדורון, אשאל כמה שאלות קצרות. האם אתם מעוניינים לרכוש' + (name ? ' את ' + name : ' את הנכס') + ', או שתרצו בעיקר לקבל פרטים נוספים?';
     if (stage === 'budget') return 'מה טווח התקציב שאתם שוקלים, והאם הרכישה תלויה במשכנתא או במימון?';
     if (stage === 'timeline') return 'מה לוח הזמנים שלכם — בהקדם, בחודשים הקרובים, או בהמשך?';
     if (stage === 'viewing') return 'האם תרצו לתאם ביקור בנכס? אם כן, איזה יום או שעה נוחים לכם?';
-    if (stage === 'contact') return 'שלב אחרון: אשמח לשם מלא ולמספר טלפון, כדי שדורון יוכל לחזור אליכם.';
+    if (stage === 'contact') return 'שלב אחרון: אשמח לשם מלא ולמספר טלפון, כדי שדורון יוכל לחזור אליכם. הפרטים ישמשו לטיפול בפנייה בלבד, לפי מדיניות הפרטיות באתר.';
     return '';
   }
 
@@ -541,15 +562,16 @@
       st.status = 'completed';
       saveLeadState(p, st);
       saveCompletedLead(st);
+      var sending = sendLead(st);
       logLeadEvent('lead', p, st, { lead_status: 'completed' });
       logLeadEvent('lead_triage_complete', p, st);
       var who = st.name ? st.name + ', ' : '';
       var summary = en
-        ? 'Thank you' + (st.name ? ', ' + st.name : '') + '. Your details were saved for Doron: interest — ' + (st.interest || '-') + '; budget — ' + (st.budget || '-') + '; timeline — ' + (st.timeline || '-') + '; viewing — ' + (st.viewing || '-') + '; phone — ' + st.phone + '.'
-        : 'תודה' + (who ? ' ' + st.name : '') + '. הפרטים נשמרו עבור דורון: עניין — ' + (st.interest || '-') + '; תקציב — ' + (st.budget || '-') + '; לוח זמנים — ' + (st.timeline || '-') + '; ביקור — ' + (st.viewing || '-') + '; טלפון — ' + st.phone + '.';
+        ? 'Thank you' + (st.name ? ', ' + st.name : '') + '. These are the details: interest — ' + (st.interest || '-') + '; budget — ' + (st.budget || '-') + '; timeline — ' + (st.timeline || '-') + '; viewing — ' + (st.viewing || '-') + '; phone — ' + st.phone + '.'
+        : 'תודה' + (who ? ' ' + st.name : '') + '. אלה הפרטים: עניין — ' + (st.interest || '-') + '; תקציב — ' + (st.budget || '-') + '; לוח זמנים — ' + (st.timeline || '-') + '; ביקור — ' + (st.viewing || '-') + '; טלפון — ' + st.phone + '.';
       return {
         text: summary, buyingIntent: true, handoff: null, lead: true, triage: false,
-        stage: 'done', leadCompleted: true, property: p
+        stage: 'done', leadCompleted: true, sending: sending, leadSummary: summary, property: p
       };
     } else {
       return null;

@@ -74,6 +74,18 @@
     } catch (e) {}
   }
 
+  // שליחה לגיליון של דורון: כניסות, סריקות ולחיצות על וואטסאפ
+  function toSheet(name) {
+    var url = String(window.VE_LEADS_ENDPOINT || "");
+    if (url.indexOf("https://") !== 0) return;
+    try {
+      fetch(url, {
+        method: "POST", mode: "no-cors", keepalive: true,
+        body: JSON.stringify({ type: "event", event: name, property_id: propId, anon: anonId(), device: device() })
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
   function track(name, extra) {
     if (typeof gtag === "function") {
       gtag("event", name, extra || {});
@@ -83,10 +95,12 @@
 
   // כניסה לדף — נשמר מקומית ובשרת האנליטיקה, בלי לשנות את התנהגות gtag
   record("pageview", { property_id: propId });
+  toSheet("pageview");
 
   // סריקת QR
   if (p.qr) {
     track("qr_scan", { property_id: propId });
+    toSheet("qr_scan");
   }
 
   function bindPageEvents() {
@@ -108,6 +122,7 @@
     waLinks.forEach(function (a) {
       a.addEventListener("click", function () {
         track("lead", { property_id: propId, channel: "whatsapp" });
+        toSheet("whatsapp_click");
       });
     });
 

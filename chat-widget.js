@@ -453,6 +453,17 @@ const WHATSAPP_PHONE = (typeof window !== 'undefined' && window.VE_WHATSAPP_PHON
     addMsg(res.text, 'bot');
     if (res.chips && res.chips.length) addChips(res.chips);
     else if (res.leadCompleted) addChips();
+    if (res.sending) {
+      var en = isEn();
+      res.sending.then(function (ok) {
+        if (ok) {
+          addMsg(en ? 'Your details were sent to Doron. He will get back to you.' : 'הפרטים נשלחו לדורון, והוא יחזור אליכם.', 'bot');
+        } else {
+          waLink.href = 'https://wa.me/' + whatsappPhone() + '?text=' + encodeURIComponent((currentProp() ? currentProp().name + '\n' : '') + res.leadSummary);
+          addMsg(en ? 'One last step: tap the WhatsApp button below to send these details to Doron. The message is ready.' : 'נשאר צעד אחד: לחצו על כפתור הוואטסאפ למטה כדי לשלוח את הפרטים לדורון. ההודעה כבר מוכנה.', 'bot');
+        }
+      });
+    }
     track('chat_message', { property_id: currentProp() && currentProp().id, buyingIntent: !!res.buyingIntent });
   }
 
