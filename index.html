@@ -5,13 +5,13 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>ViewEstate | נכסים שנראים כמו שמרגישים</title>
-  <meta name="description" content="דורון — מתווך נכסים מוסמך. נדל&quot;ן הדור הבא: שיווק חכם, וידאו מקצועי לכל נכס, והצגה איכותית ויוקרתית.">
-  <meta property="og:title" content="ViewEstate | נדל&quot;ן הדור הבא">
+  <meta name="description" content="דורון — מתווך נכסים מוסמך. שיווק חכם, וידאו מקצועי לכל נכס, והצגה איכותית ויוקרתית.">
+  <meta property="og:title" content="ViewEstate | הדירה שלך בתפקיד הראשי">
   <meta property="og:description" content="מתווך נכסים מוסמך · שיווק חכם והצגה איכותית ויוקרתית לכל נכס">
   <meta property="og:image" content="https://viewestate.co.il/og-image.jpg?v=9">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="600">
-  <meta property="og:image:alt" content="ViewEstate — נדל&quot;ן הדור הבא">
+  <meta property="og:image:alt" content="ViewEstate: הדירה שלך בתפקיד הראשי">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://viewestate.co.il/">
   <meta property="og:site_name" content="ViewEstate">
@@ -2271,7 +2271,7 @@
   .hero__videostrip video { width: 100%; height: 100%; object-fit: cover; }
   .hero__videostrip-scrim { position: absolute; inset: 0; background: linear-gradient(to top, #1a1814 0%, rgba(20,17,13,.86) 22%, rgba(20,17,13,.56) 50%, rgba(20,17,13,.2) 76%, rgba(20,17,13,.2) 100%) !important; }
   .hero__h1, .hero__sub, .hero__cta { position: relative; z-index: 2; }
-  .hero__h1 { font-size: clamp(4rem, 12vw, 11.5rem); line-height: .98; margin: 0; text-align: start; }
+  .hero__h1 { font-size: clamp(3.5rem, 9.4vw, 9rem); line-height: 1.02; margin: 0; text-align: start; }
   .hero__h1 span { display: block; padding-bottom: .06em; }
   .hero__sub { margin: 18px 0 0; text-align: start; }
   .nav:not(.nav--scrolled) .nav__links a:not(.nav__cta) { text-shadow: 0 1px 10px rgba(0,0,0,.6); }
@@ -2347,13 +2347,21 @@
   }
   @media (max-width: 640px) {
     .hero__content { padding-bottom: calc(78px + env(safe-area-inset-bottom)); }
-    .hero__h1 { font-size: clamp(4.4rem, 23vw, 6.5rem); }
+    .hero__h1 { font-size: clamp(2.8rem, 14.5vw, 5.4rem); white-space: nowrap; }
+    .hero__tagline { display: block; line-height: 1.5; text-wrap: balance; }
     .hero__sub { margin-top: 12px; }
-    .hero__cta { margin-top: 24px; width: 100%; gap: 12px 24px; }
-    .hero__cta a:first-child { padding: 0 26px; min-height: 56px; font-size: 1.125rem; }
-    .dz-stats { padding-top: 30px; }
-    .dz-stats .stats-grid { gap: 0 14px; }
-    .dz-stats .stat__num { font-size: clamp(1.6rem, 7.6vw, 2.2rem); }
+    /* phones: two full-width buttons, one under the other, clear of the accessibility button */
+    .hero__cta { display: grid; grid-template-columns: 1fr; margin-top: 26px; width: 100%; gap: 12px; }
+    .hero__cta a, .hero__cta a:first-child, .hero__cta a + a { justify-content: center; padding: 0 16px; min-height: 56px; font-size: 1.1875rem; border-radius: 12px; }
+    .hero__cta a + a { border: 1px solid rgba(232,213,168,.6); background: rgba(26,24,20,.35); }
+    /* figures read as a list: number on the right, one line of text beside it */
+    .hero__videostrip-scrim { background: linear-gradient(to top, #1a1814 0%, rgba(20,17,13,.88) 26%, rgba(20,17,13,.7) 50%, rgba(20,17,13,.42) 64%, rgba(20,17,13,.12) 82%) !important; }
+    .dz-stats { padding-top: 12px; }
+    .dz-stats .stats-grid { grid-template-columns: 1fr; gap: 0; }
+    .dz-stats .stats-grid > div { display: grid; grid-template-columns: 102px 1fr; align-items: center; min-height: 70px; border-top: 1px solid rgba(201,163,90,.24); }
+    .dz-stats .stats-grid > div:first-child { border-top: 0; }
+    .dz-stats .stat__num { font-size: 1.9rem; margin: 0; direction: ltr; text-align: right; }
+    .dz-stats .stat__label { font-size: 1.0625rem; color: rgba(248,244,238,.88); }
     .sec-props__header { margin-bottom: 26px; }
     .feat { height: 128vw; min-height: 0; border-radius: 18px; }
     .feat::after { background: linear-gradient(to top, rgba(20,17,13,.96) 0%, rgba(20,17,13,.82) 38%, rgba(20,17,13,.35) 62%, rgba(20,17,13,0) 80%); }
@@ -2449,7 +2457,7 @@
         <text x="150" y="190" text-anchor="middle" font-family="'Playfair Display', Didot, Georgia, serif" font-weight="700" font-size="180" fill="url(#heroSilver)">E</text>
         <text x="96" y="157" text-anchor="middle" font-family="'Playfair Display', Didot, Georgia, serif" font-weight="700" font-size="215" fill="url(#heroGold)">V</text>
       </svg>
-      <h1 class="hero__h1"><span class="h1-gold">נדל"ן</span> <span class="h1-silver">הדור הבא</span></h1>
+      <h1 class="hero__h1"><span class="h1-gold">הדירה שלך</span> <span class="h1-silver">בתפקיד הראשי</span></h1>
 
       <!-- ▼▼ רצועת וידאו רוחבית עם הסטטיסטיקות עליה ▼▼ -->
       <div class="hero__videostrip">
@@ -2463,7 +2471,7 @@
       <!-- ▲▲ סוף רצועת הווידאו ▲▲ -->
 
       <p class="hero__sub">
-        <span class="hero__tagline"><span class="tl-part">תיווך נכסים</span> · <span class="tl-part">שיווק מתקדם</span> · <span class="tl-part">שירות אישי</span></span>
+        <span class="hero__tagline">סרטון קולנועי, שלט שסורקים מהרחוב וליווי אישי עד המכירה</span>
       </p>
       <div class="hero__cta">
         <a href="#contact">רוצה לשווק את הנכס שלי</a>
@@ -2650,13 +2658,13 @@
     </nav>
   </footer>
 
-  <script src="data.js?v=23"></script>
+  <script src="data.js?v=24"></script>
   <button class="to-top" id="toTop" aria-label="חזרה לראש הדף" title="חזרה לראש הדף">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
   </button>
 
   <script src="accessibility.js?v=2" defer></script>
-  <script src="scan-film.js?v=2" defer></script>
+  <script src="scan-film.js?v=3" defer></script>
   <script>
     /* ═══════════ DYNAMIC RENDER FROM data.js ═══════════ */
     const DATA = window.VIEWESTATE_DATA || { agent: {}, stats: [], testimonials: [], properties: [] };
