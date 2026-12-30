@@ -32,24 +32,16 @@
   function cover(c, im, iw, ih, x, y, w, h, z, fx) { var s = Math.max(w / iw, h / ih) * (z || 1), sw = w / s, sh = h / s; c.drawImage(im, (iw - sw) * (fx == null ? .5 : fx), (ih - sh) / 2, sw, sh, x, y, w, h); }
   function wordmark(c, x, y, size) { c.font = '700 ' + size + 'px "Playfair Display",Georgia,serif'; c.direction = 'ltr'; c.textAlign = 'left'; c.fillStyle = GOLD; c.fillText('VIEW', x, y); var w = c.measureText('VIEW').width; c.fillStyle = '#F4F1EC'; c.fillText('ESTATE', x + w, y); return w + c.measureText('ESTATE').width; }
 
-  /* ---------- קוד QR אמיתי לדף הנכס ---------- */
-  var QR = '1fc83727f,105b00541,174e50f5d,175a1a45d,1745e3e5d,1054fd941,1fd55557f,1a5900,1f7d6b4aa,1b383aa47,1ecb0cc2a,2e55e84,dda08798,a2deffc3,e54e1192,aa1a4824,2ed6a792,15902fe4b,3e325c8a,10673984,e4a2b732,1ab1da64b,12cce49da,1281b1e4c,10594a3f9,141711d,1fd735752,104e5191f,175e0e5f2,1759df293,1750f0a4c,10519180c,1fd9697c2'.split(',').map(function (h) { var b = parseInt(h, 16).toString(2); while (b.length < 33) b = '0' + b; return b; });
-  var qrC = layer(41 * 14, 41 * 14);
-  (function () { var c = qrC.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, 574, 574); c.fillStyle = '#17130e'; QR.forEach(function (row, y) { for (var x = 0; x < 33; x++) if (row[x] === '1') c.fillRect((x + 4) * 14, (y + 4) * 14, 14.4, 14.4); }); })();
-
   /* ---------- השלט: בגובה מעקה המרפסת בדיוק (מ-4.59 עד 3.5 מטר) ---------- */
-  var SG = { x: -4.4, y: -4.59, w: 3, h: 1.09 }, QX = SG.x + .085, QY = SG.y + .085, QS = .92;
+  /* התמונה היא השלט שהודפס (200 על 100 ס"מ); QX,QY,QS = הכרטיס הלבן של הקוד בתוכו */
+  var SG = { x: -3.99, y: -4.59, w: 2.18, h: 1.09 }, QX = SG.x + 1.282, QY = SG.y + .157, QS = .775;
+  var signIm = new Image(), signOk = false; signIm.onload = function () { signOk = true; dirty = true; if (ready && !playing) frame(t); }; signIm.src = 'images/sign-balcony.webp?v=1';
   function sign(c, lit) {
-    c.save(); c.translate(SG.x, SG.y); c.scale(.01, .01); var W = 300, H = 109;
-    c.fillStyle = '#0f0d0a'; c.fillRect(-2, -2, W + 4, H + 4);
-    c.fillStyle = lin(c, 0, 0, W, H, [0, '#2b251c', 1, '#1a1712']); c.fillRect(0, 0, W, H);
-    c.strokeStyle = GOLD; c.lineWidth = 1.4; c.strokeRect(3.5, 3.5, W - 7, H - 7);
-    c.drawImage(qrC, 8.5, 8.5, 92, 92);
-    c.font = '700 22px "Playfair Display",Georgia,serif'; c.direction = 'ltr'; var ww = c.measureText('VIEWESTATE').width;
-    wordmark(c, W - 13 - ww, 30, 22);
-    text(c, 'למכירה', W - 13, 67, 38, '#F8F4EE', 700);
-    text(c, 'סרקו לסיור בדירה', W - 13, 94, 20, PALE, 500);
-    if (lit > 0) { c.globalCompositeOperation = 'lighter'; c.fillStyle = lin(c, 0, 0, 0, H, [0, 'rgba(255,214,140,' + .2 * lit + ')', 1, 'rgba(255,200,120,0)']); c.fillRect(0, 0, W, H); }
+    c.save(); c.translate(SG.x, SG.y); c.scale(.01, .01); var W = 218, H = 109;
+    c.fillStyle = '#0f0d0a'; c.fillRect(-1.5, -1.5, W + 3, H + 3);
+    c.fillStyle = '#1d120b'; c.fillRect(0, 0, W, H);
+    if (signOk) { c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(signIm, 0, 0, W, H); }
+    if (lit > 0) { c.globalCompositeOperation = 'lighter'; c.fillStyle = lin(c, 0, 0, 0, H, [0, 'rgba(255,214,140,' + .05 * lit + ')', 1, 'rgba(255,200,120,0)']); c.fillRect(0, 0, W, H); }
     c.restore();
   }
 
@@ -193,7 +185,7 @@
     /* ערב: העומק נבלע והאור נשאר סביב האדם */
     if (!o.noMan) { var mx = walkAt(t).x - .4, far0 = Math.max(6, G); c.fillStyle = rad(c, mx, -1, far0 * .62, [0, 'rgba(18,13,8,.05)', .35, 'rgba(18,13,8,.22)', 1, 'rgba(14,10,7,.8)']); c.fillRect(L, -BH, G, BH + 6); }
     sign(c, lit);
-    if (lit > 0) { c.globalCompositeOperation = 'lighter'; var pu = .75 + .25 * Math.sin(t * 2.6); c.fillStyle = rad(c, SG.x + 1.5, SG.y + .55, 3.1, [0, 'rgba(255,196,104,' + .3 * lit * pu + ')', .5, 'rgba(255,180,90,' + .1 * lit + ')', 1, 'rgba(255,180,90,0)']); c.fillRect(SG.x - 2, SG.y - 3, 7, 7); c.globalCompositeOperation = 'source-over'; }
+    if (lit > 0) { c.globalCompositeOperation = 'lighter'; var pu = .75 + .25 * Math.sin(t * 2.6); c.fillStyle = rad(c, SG.x + SG.w / 2, SG.y + .55, 3.1, [0, 'rgba(255,196,104,' + .14 * lit * pu + ')', .5, 'rgba(255,180,90,' + .06 * lit + ')', 1, 'rgba(255,180,90,0)']); c.fillRect(SG.x - 2, SG.y - 3, 7, 7); c.globalCompositeOperation = 'source-over'; }
     /* האדם, עם אור חם מהחנויות */
     if (!o.noMan) {
       var hp = man(c, t);
@@ -267,7 +259,7 @@
     var lock = ss(9.9, 10.25, t), op = ss(12, 12.65, t);
     if (op < 1) {
       /* המצלמה של הטלפון רואה את אותו רחוב */
-      var k = ss(8.1, 9.7, t), j = 1 - lock, cam = { x: lerp(-1.7, QX + QS / 2, k) + Math.sin(t * 2.1) * .05 * j, y: lerp(-3.1, QY + QS / 2 + .1, k) + Math.cos(t * 1.7) * .04 * j, h: lerp(8, 3.05, k) };
+      var k = ss(8.1, 9.7, t), j = 1 - lock, cam = { x: lerp(-1.7, QX + QS / 2, k) + Math.sin(t * 2.1) * .05 * j, y: lerp(-3.1, QY + QS / 2 + .1, k) + Math.cos(t * 1.7) * .04 * j, h: lerp(8, 2.57, k) };
       world(c, 390, 844, cam, t, { noMan: 1, noFore: 1 });
       c.fillStyle = lin(c, 0, 0, 0, 844, [0, 'rgba(0,0,0,.6)', .2, 'rgba(0,0,0,0)', .75, 'rgba(0,0,0,0)', 1, 'rgba(0,0,0,.78)']); c.fillRect(0, 0, 390, 844);
       var s = 844 / cam.h, qx = 195 + (QX + QS / 2 - cam.x) * s, qy = 422 + (QY + QS / 2 - cam.y) * s, half = lerp(150, QS * s / 2 + 13, lock), mx = lerp(195, qx, lock), my = lerp(400, qy, lock);
