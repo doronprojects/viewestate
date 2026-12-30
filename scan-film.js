@@ -292,10 +292,11 @@
     if (bl < 1) world(c, w, h, camera(t, w / h), t);
     if (bl > 0) { /* טשטוש רקע: ציור קטן שנמתח */ var bt = Math.min(t, 9.4), bw = Math.round(lerp(300, 44, bl)), bh = Math.round(bw * h / w); if (blurC.width !== bw || blurC.height !== bh) { blurC.width = bw; blurC.height = bh; } var b = blurC.getContext('2d'); b.setTransform(1, 0, 0, 1, 0, 0); world(b, bw, bh, camera(bt, w / h), t, { noBeam: 1, noFore: 1 }); c.globalAlpha = clamp(bl * 2.2, 0, 1); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(blurC, -w * .02, -h * .02, w * 1.04, h * 1.04); c.globalAlpha = 1; c.fillStyle = 'rgba(16,13,10,' + (.35 * bl + .22 * ss(12, 13.4, t)) + ')'; c.fillRect(0, 0, w, h); }
     if (t > 12) { c.globalCompositeOperation = 'lighter'; c.fillStyle = rad(c, w / 2, h / 2, h * .8, [0, 'rgba(201,150,70,' + .2 * ss(12, 13.2, t) + ')', 1, 'rgba(201,150,70,0)']); c.fillRect(0, 0, w, h); c.globalCompositeOperation = 'source-over'; }
+    /* גרעיניות רק על הרחוב, לא על מסך הטלפון */
+    if (noise) { c.fillStyle = c.createPattern(noise, 'repeat'); c.save(); var n = Math.floor(t * 12); c.translate(-(n * 53 % 160), -(n * 97 % 160)); c.fillRect(0, 0, w + 160, h + 160); c.restore(); }
     phone(c, w, h, t);
     /* גימור */
     c.fillStyle = lin(c, 0, 0, 0, h, [0, 'rgba(26,24,20,.55)', .14, 'rgba(26,24,20,0)', .86, 'rgba(26,24,20,0)', 1, 'rgba(26,24,20,.7)']); if (bl < 1) { c.globalAlpha = 1 - bl; c.fillRect(0, 0, w, h); c.globalAlpha = 1; }
-    if (noise) { c.fillStyle = c.createPattern(noise, 'repeat'); c.save(); var n = Math.floor(t * 12); c.translate(-(n * 53 % 160), -(n * 97 % 160)); c.fillRect(0, 0, w + 160, h + 160); c.restore(); }
     var f = Math.max(1 - ss(0, .7, t), ss(23.3, 23.95, t)); if (f > 0) { c.fillStyle = 'rgba(26,24,20,' + f + ')'; c.fillRect(0, 0, w, h); }
   }
 
