@@ -14,7 +14,7 @@
   <meta property="og:description" id="ogDesc"  content="נכס למכירה · ViewEstate">
   <meta property="og:image"       id="ogImg"   content="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=85">
   <meta property="og:type"        content="website">
-  <meta name="theme-color"        content="#1C1008">
+  <meta name="theme-color"        content="#1a1814">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1275,6 +1275,99 @@
     body.qr-printing .qr-sign__pad img, body.qr-printing .qr-sign__pad canvas { width: 240px; height: 240px; }
   }
 </style>
+  <style id="ve-site-match">
+  /* ═══════════════════════════════════════════════════════════════
+     Matches the property page to the home page: same charcoal canvas,
+     gold / silver wordmark, Noto Serif Hebrew, thin gold lines.
+     Loaded after #ve-light and only re-skins it. Layout stays there.
+     Delete this block to return to the white version.
+     ═══════════════════════════════════════════════════════════════ */
+  html[data-ve-light] {
+    --vm-gold: #C9A35A; --vm-pale: #E8D5A8; --vm-deep: #9A7230;
+    --vl-bg: #1a1814; --vl-bg-soft: #16130f; --vl-bg-soft-2: #26221c;
+    --vl-line: rgba(201,163,90,0.24); --vl-line-strong: #C9A35A;
+    --vl-text: #F8F4EE; --vl-text-2: rgba(248,244,238,0.88); --vl-text-3: rgba(248,244,238,0.80); --vl-muted: rgba(248,244,238,0.68);
+    --vl-navy: #C9A35A; --vl-navy-hover: #E8D5A8; --vl-navy-tint: rgba(201,163,90,0.14);
+    --vl-r-sm: 2px; --vl-r-md: 4px; --vl-r-lg: 4px; --vl-r-pill: 2px;
+    --vl-shadow: none; --vl-shadow-hover: 0 18px 44px rgba(0,0,0,0.45);
+    --vl-font-ui: 'Noto Serif Hebrew', 'David', Georgia, serif;
+    --bg: #1a1814; --bg-alt: #221f1a; --bg-card: #26221c; --bg-dark: #16130f;
+    --gold: #C9A35A; --gold-light: #C9A35A; --gold-pale: #E8D5A8; --gold-dark: #E8D5A8;
+    --text: #F8F4EE; --text-mid: rgba(248,244,238,0.88); --text-muted: rgba(248,244,238,0.68);
+    --border: rgba(201,163,90,0.24); --border-md: rgba(201,163,90,0.45);
+    color-scheme: dark;
+  }
+  ::selection { background: rgba(201,163,90,0.35); color: #fff; }
+
+  /* top bar = home nav */
+  .vl-topbar { min-height: 76px; background: rgba(26,24,20,0.94); border-bottom: 1px solid rgba(201,163,90,0.28); }
+  .vl-brand { font-family: 'Playfair Display', serif; font-size: 26px; letter-spacing: 3px; }
+  .vl-brand .v, .vl-brand .e { font-weight: 700; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .vl-brand .v { background-image: linear-gradient(170deg, #D9BE78 0%, #C2A24E 50%, #9C7A30 100%); }
+  .vl-brand .e { background-image: linear-gradient(170deg, #FFFFFF 0%, #EDEDED 55%, #B9B9B9 100%); }
+  .vl-back { color: var(--vm-pale); background: rgba(20,10,4,0.28); }
+  .vl-back:hover { background: var(--vm-gold); border-color: var(--vm-gold); color: #1a1814; box-shadow: 0 0 16px rgba(201,163,90,0.45); }
+
+  /* hero */
+  .vh__shade { background: linear-gradient(to top, rgba(26,24,20,0.45) 0%, rgba(26,24,20,0) 26%); }
+  .vh__sound, .vh__fs, .vh__q, .vh__tapsnd { background: rgba(26,24,20,0.66); color: #F8F4EE; border-color: rgba(201,163,90,0.7); }
+  .vh__sound:hover, .vh__fs:hover, .vh__q:hover { background: rgba(26,24,20,0.86); border-color: var(--vm-pale); }
+  .vh__q.is-on { background: var(--vm-gold); color: #1a1814; border-color: var(--vm-gold); }
+  .vh__badge, .vh__badge.st-sale { background: rgba(79,140,104,0.20); color: #A9DDBF; border-color: rgba(127,190,153,0.55); }
+  .vh__badge.st-neg  { background: rgba(201,138,69,0.18); color: #F0C48F; border-color: rgba(201,138,69,0.6); }
+  .vh__badge.st-sold { background: rgba(169,72,60,0.22); color: #F0B3AA; border-color: rgba(169,72,60,0.7); }
+  .vh__title { letter-spacing: 0; }
+  .vh__price {
+    font-size: clamp(2rem, 3.6vw, 2.75rem); color: #C2A24E;
+    background-image: linear-gradient(170deg, #E3CB8B 0%, #C9A35A 55%, #B08A3E 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+
+  /* key facts: gold numerals on hairlines, like the figures on the home hero */
+  .specs-strip { background: var(--vl-line); border-width: 1px 0; border-radius: 0; }
+  .spec-val { font-size: 1.75rem; font-weight: 700; color: var(--vm-gold); }
+  .spec-lbl { color: rgba(248,244,238,0.78); }
+  .spec-icon { color: var(--vm-pale); opacity: 0.8; }
+
+  /* sections */
+  .sec-gallery h2, .sec-desc h2, .sec-specs h2 { font-size: clamp(1.75rem, 3vw, 2.375rem); letter-spacing: 0; color: rgba(248,244,238,0.95); }
+  .sec-gallery h2::after, .sec-desc h2::after, .sec-specs h2::after { content: ""; display: block; width: 56px; height: 1px; margin-top: 14px; background: var(--vm-gold); }
+  .sec-desc p { font-weight: 400; line-height: 1.85; }
+  .g-item { box-shadow: 0 0 0 1px rgba(154,114,48,0.55); }
+  .g-item:hover { box-shadow: 0 0 0 1px var(--vm-gold), var(--vl-shadow-hover); }
+  .g-item__zoom { background: rgba(26,24,20,0.82); color: var(--vm-pale); box-shadow: 0 0 0 1px rgba(201,163,90,0.6); }
+  .specs-tbl, .spec-row { background: #221f1a; }
+
+  /* agent card */
+  .sec-agent { background: #221f1a; border: 1.5px solid var(--vm-deep); flex-wrap: wrap; }
+  .agent-photo { box-shadow: 0 0 0 1px var(--vm-gold), 0 0 0 5px #221f1a, 0 0 0 6px rgba(201,163,90,0.35); }
+  .agent-brand { color: var(--vm-pale); }
+  .agent-cta {
+    flex: 1 0 100%; min-height: 50px; margin-top: 4px; border-radius: 2px;
+    background: var(--vm-gold); color: #1a1814; border: 1px solid var(--vm-gold);
+    font-family: var(--vl-font-ui); font-size: 16px; font-weight: 700;
+    transition: background-color .25s, box-shadow .25s;
+  }
+  .agent-cta:hover { background: var(--vm-pale); box-shadow: 0 0 16px rgba(201,163,90,0.48); }
+
+  /* footer, not-found, accessibility button */
+  .prop-footer a { color: var(--vm-pale); }
+  .prop-footer a:hover { color: #fff; }
+  .notfound .logo-sm .e { color: #EDEDED; }
+  .notfound a, .notfound a:hover { color: #1a1814; }
+  .lightbox { background: rgba(16,14,11,0.97); }
+  .lightbox__close, .lightbox__prev, .lightbox__next { background: rgba(26,24,20,0.85); color: var(--vm-pale); box-shadow: 0 0 0 1px var(--vm-gold); }
+  .lightbox__close:hover, .lightbox__prev:hover, .lightbox__next:hover { background: var(--vm-gold); color: #1a1814; }
+  html[data-ve-light] #a11y-fab { background: #3a2a1c !important; color: #F8F4EE !important; border-color: var(--vm-gold) !important; box-shadow: 0 6px 18px rgba(0,0,0,0.4) !important; }
+
+  @media (max-width: 639px) {
+    .vl-topbar { min-height: 64px; }
+    .vl-brand { font-size: 20px; }
+    .vl-back { min-height: 40px; padding: 0 12px; font-size: 13px; }
+    .specs-strip { margin: 0; }
+  }
+  </style>
+
 
 </head>
 <body>
@@ -1363,7 +1456,7 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
         lead_eyebrow: 'השאירו פרטים', lead_h: 'מתעניינים בנכס הזה?', lead_sub: 'מלאו פרטים ונחזור אליכם — או שלחו ישירות בוואטסאפ',
         f_name: 'שם מלא', f_name_ph: 'השם שלך', f_phone: 'טלפון', f_phone_ph: '050-0000000', f_interest: 'תחום עניין', f_msg: 'הודעה (אופציונלי)', f_msg_ph: 'משהו שתרצו להוסיף?',
         opt_buy: 'אני מתעניין/ת לקנות', opt_info: 'רוצה לקבל פרטים נוספים', opt_visit: 'לתאם צפייה בנכס', opt_general: 'פנייה כללית',
-        foot_acc: 'הצהרת נגישות', foot_privacy: 'מדיניות פרטיות',
+        agent_cta: 'דבר עם דורון', foot_acc: 'הצהרת נגישות', foot_privacy: 'מדיניות פרטיות',
         u_sqm: 'מ"ר', u_rooms: 'חדרים', u_floorOf: 'מתוך', u_spots: 'מקומות',
         ss_sale: 'למכירה', ss_neg: 'במשא ומתן', ss_sold: 'נמכר',
         notfound_h: 'הנכס לא נמצא', notfound_p: 'ייתכן שהנכס הוסר או שהקישור שגוי.', notfound_a: '← חזרה לכל הנכסים',
@@ -1380,7 +1473,7 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
         lead_eyebrow: 'Leave your details', lead_h: 'Interested in this property?', lead_sub: "Fill in your details and we'll get back to you — or message directly on WhatsApp",
         f_name: 'Full name', f_name_ph: 'Your name', f_phone: 'Phone', f_phone_ph: '050-0000000', f_interest: 'Interest', f_msg: 'Message (optional)', f_msg_ph: 'Anything to add?',
         opt_buy: "I'm interested in buying", opt_info: 'I want more details', opt_visit: 'Schedule a viewing', opt_general: 'General inquiry',
-        foot_acc: 'Accessibility statement', foot_privacy: 'Privacy Policy',
+        agent_cta: 'Talk to Doron', foot_acc: 'Accessibility statement', foot_privacy: 'Privacy Policy',
         u_sqm: 'm²', u_rooms: 'rooms', u_floorOf: 'of', u_spots: 'spots',
         ss_sale: 'For Sale', ss_neg: 'Under Offer', ss_sold: 'Sold',
         notfound_h: 'Property not found', notfound_p: 'The property may have been removed or the link is incorrect.', notfound_a: '← Back to all properties',
@@ -1434,6 +1527,12 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
     }
     function waLink(text) {
       return 'https://wa.me/' + (AGENT.whatsapp || '') + '?text=' + encodeURIComponent(text);
+    }
+    /* opens the site chat; falls back to WhatsApp if the chat did not load */
+    function talkToAgent() {
+      const btn = document.querySelector('#ve-chat-root .ve-btn');
+      if (btn) { if (!btn.classList.contains('is-open')) btn.click(); }
+      else window.open(waLink('שלום, אשמח לפרטים על הנכס ' + location.href), '_blank');
     }
     function saleStatusInfo(s) {
       switch (s) {
@@ -1649,6 +1748,7 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
             <div class="agent-role">${esc(pick(AGENT, 'role'))}</div>
             <div class="agent-brand"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg> ${esc(AGENT.brand || 'ViewEstate')} · ${esc(AGENT.site || '')}</div>
           </div>
+          <button class="agent-cta" type="button" onclick="talkToAgent()">${t('agent_cta')}</button>
         </div>
 
         </aside>
