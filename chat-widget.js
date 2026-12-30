@@ -1,550 +1,101 @@
-/* Configurable WhatsApp number (international format, digits only). */
-const WHATSAPP_PHONE = (typeof window !== 'undefined' && window.VE_WHATSAPP_PHONE) || '972502448682';
-
 /* ============================================================
-   ViewEstate Chat Widget
-   The single floating chat launcher and its panel. It is always
-   rendered, and it never creates a WhatsApp or contact button.
-   Lead triage happens inside the panel via chat-agent.js.
+   ViewEstate — השארת הודעה לסוכן בדף הנכס
+   ------------------------------------------------------------
+   כפתור צף שפותח טופס קצר: שם, טלפון והודעה.
+   כל עוד לא הוגדרה כתובת Apps Script, ההודעה נפתחת מוכנה
+   בוואטסאפ של הסוכן. אחרי שמגדירים אותה, הפרטים נשמרים
+   ישירות בגיליון, ובמקרה של תקלה מוצע וואטסאפ.
    ============================================================ */
+/* כתובת ה-Apps Script שמקבלת לידים וסריקות (מסתיימת ב-/exec) */
+window.VE_LEADS_ENDPOINT = window.VE_LEADS_ENDPOINT || 'PASTE_APPS_SCRIPT_URL';
 
 (function () {
   'use strict';
-
-  var ROOT_ID = 've-chat-root';
-  if (document.getElementById(ROOT_ID)) return;
-
-  var agent = window.ViewEstateAgent;
-  if (!agent) {
-    console.warn('[ViewEstate] chat-agent.js did not load');
-    return;
-  }
-
-  function isEn() {
-    var lang = (document.documentElement && document.documentElement.lang) || '';
-    return lang.toLowerCase().indexOf('en') === 0;
-  }
-
-  function track(name, extra) {
-    if (typeof window.veTrack !== 'function') return;
-    try { window.veTrack(name, extra || {}); } catch (e) {}
-  }
-
-  var EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
-
+  if (document.getElementById('ve-chat-root')) return;
+  var D = window.VIEWESTATE_DATA || {}, A = D.agent || {}, q = {};
+  try { new URLSearchParams(location.search).forEach(function (v, k) { q[k] = v; }); } catch (e) {}
+  var P = (D.properties || []).filter(function (p) { return p.id === q.id; })[0] || null;
+  var en = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+  var who = (en ? A.name_en : A.name) || 'דורון', prop = P ? (en && P.name_en ? P.name_en : P.name) : '';
+  var T = en ? {
+    btn: 'Leave a message', close: 'Close', h: 'Interested? Leave a message', sub: who + ' will get back to you', name: 'Name', phone: 'Phone', msg: 'Message (optional)', ph: 'When is a good time to visit?',
+    send: 'Send', sendWa: 'Send on WhatsApp', wait: 'Sending…', bad: 'Please check the phone number', need: 'Please add your name',
+    ok: 'Thank you. Your message was sent, and ' + who + ' will get back to you.', wa: 'The message is ready in WhatsApp. Tap send there and ' + who + ' will get it.', again: 'WhatsApp did not open? Tap here',
+    fail: 'The message could not be sent. You can send it on WhatsApp:', note: 'Your details are used only to get back to you.', priv: 'Privacy policy', hello: 'Hello ' + who + ', I am interested in ', n: 'Name', p: 'Phone', m: 'Message'
+  } : {
+    btn: 'השאירו הודעה', close: 'סגירה', h: 'מתעניינים? השאירו הודעה', sub: who + ' יחזור אליכם', name: 'שם', phone: 'טלפון', msg: 'הודעה (לא חובה)', ph: 'למשל: מתי אפשר לבוא לראות?',
+    send: 'שליחה', sendWa: 'שליחה בוואטסאפ', wait: 'שולח…', bad: 'כדאי לבדוק את מספר הטלפון', need: 'חסר שם',
+    ok: 'תודה. ההודעה נשלחה, ו' + who + ' יחזור אליכם.', wa: 'ההודעה מוכנה בוואטסאפ. לחצו שם על שליחה, ו' + who + ' יקבל אותה.', again: 'הוואטסאפ לא נפתח? לחצו כאן',
+    fail: 'ההודעה לא נשלחה. אפשר לשלוח אותה בוואטסאפ:', note: 'הפרטים ישמשו רק כדי לחזור אליכם.', priv: 'מדיניות פרטיות', hello: 'שלום ' + who + ', אני מתעניין/ת בנכס ', n: 'שם', p: 'טלפון', m: 'הודעה'
+  };
+  var live = String(window.VE_LEADS_ENDPOINT).indexOf('https://') === 0, F = '"Noto Serif Hebrew",Georgia,serif', R = '#ve-chat-root ';
   var css = [
-    '#' + ROOT_ID + ' { all: initial; }',
-    '#' + ROOT_ID + ' * { box-sizing: border-box; }',
+    R + '*{box-sizing:border-box;margin:0;font-family:' + F + '}',
+    R + '.ve-btn{position:fixed;z-index:9998;right:16px;bottom:calc(12px + env(safe-area-inset-bottom));height:54px;padding:0 24px;border-radius:27px;background:#C9A35A;color:#1a1814;border:0;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:background .25s,box-shadow .25s}',
+    R + '.ve-btn:hover{background:#E8D5A8;box-shadow:0 0 20px rgba(201,163,90,.5)}',
+    R + '.ve-btn.is-open{visibility:hidden}',
+    R + '.ve-panel{position:fixed;z-index:9999;right:16px;bottom:calc(12px + env(safe-area-inset-bottom));width:min(390px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:26px 24px 22px;border-radius:20px;background:#221f1a;color:#F8F4EE;border:1px solid rgba(201,163,90,.55);box-shadow:0 30px 80px rgba(0,0,0,.65);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .28s,transform .28s,visibility 0s .28s}',
+    R + '.ve-panel.open{opacity:1;visibility:visible;transform:none;transition:opacity .28s,transform .28s}',
+    R + '.ve-x{position:absolute;top:14px;inset-inline-end:14px;width:44px;height:44px;border:0;background:none;color:#E8D5A8;font-size:28px;line-height:1;cursor:pointer}',
+    R + 'h2{font-size:24px;line-height:1.25;font-weight:700;padding-inline-end:40px}',
+    R + '.ve-sub{margin-top:6px;font-size:16px;line-height:1.5;color:rgba(248,244,238,.82)}',
+    R + 'label{display:block;margin-top:16px;font-size:15px;color:rgba(248,244,238,.88)}',
+    R + 'input,' + R + 'textarea{display:block;width:100%;margin-top:6px;padding:13px 15px;border-radius:12px;border:1px solid rgba(201,163,90,.4);background:#1a1814;color:#F8F4EE;font-size:17px;line-height:1.4;resize:none}',
+    R + 'input::placeholder,' + R + 'textarea::placeholder{color:rgba(248,244,238,.5)}',
+    R + '[aria-invalid=true]{border-color:#F0A392}',
+    R + '.ve-err{min-height:22px;margin-top:8px;font-size:15px;color:#F5B5A7}',
+    R + '.ve-send,' + R + '.ve-wa{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:4px;border:0;border-radius:12px;background:#C9A35A;color:#1a1814;font-size:18px;font-weight:700;text-decoration:none;cursor:pointer;transition:background .25s}',
+    R + '.ve-send:hover,' + R + '.ve-wa:hover{background:#E8D5A8}' + R + '.ve-send[disabled]{opacity:.6;cursor:default}',
+    R + '.ve-note{margin-top:12px;font-size:13.5px;line-height:1.5;color:rgba(248,244,238,.72)}' + R + '.ve-note a{color:#E8D5A8}',
+    R + '.ve-done{font-size:19px;line-height:1.6;padding:8px 0 18px}',
+    R + ':focus-visible{outline:2px solid #E8D5A8;outline-offset:2px}',
+    '@media(max-width:600px){' + R + '.ve-panel{bottom:calc(80px + env(safe-area-inset-bottom));max-height:calc(100dvh - 96px)}}',
+    '@media(prefers-reduced-motion:reduce){' + R + '*{transition:none!important}}'
+  ].join('');
+  var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
-    /* ── Launcher ── */
-    '#' + ROOT_ID + ' .ve-btn {',
-    '  position: fixed; bottom: 16px; right: 18px; z-index: 9998;',
-    '  width: 52px; height: 52px; border-radius: 50%; padding: 0; margin: 0;',
-    '  background: radial-gradient(circle at 32% 26%, #2c2820 0%, #221f1a 46%, #1a1814 100%);',
-    '  color: #E8D5A8;',
-    '  border: 1.5px solid #C9A35A;',
-    '  display: flex; align-items: center; justify-content: center;',
-    '  cursor: pointer; -webkit-tap-highlight-color: transparent;',
-    '  box-shadow: 0 12px 30px rgba(0,0,0,0.48), 0 2px 6px rgba(0,0,0,0.35), inset 0 1px 0 rgba(232,213,168,0.14);',
-    '  transition: transform .35s ' + EASE + ', box-shadow .35s ' + EASE + ', border-color .35s ' + EASE + ', background .35s ' + EASE + ';',
-    '}',
-    '#' + ROOT_ID + ' .ve-btn::after {',
-    '  content: ""; position: absolute; inset: -6px; border-radius: 50%;',
-    '  border: 1px solid rgba(201,163,90,0.35); opacity: 0.9;',
-    '  transition: opacity .35s ' + EASE + ', transform .35s ' + EASE + ';',
-    '  pointer-events: none;',
-    '}',
-    '#' + ROOT_ID + ' .ve-btn:hover {',
-    '  transform: translateY(-2px); border-color: #E8D5A8;',
-    '  box-shadow: 0 16px 36px rgba(0,0,0,0.52), 0 0 22px rgba(201,163,90,0.5), inset 0 1px 0 rgba(232,213,168,0.2);',
-    '}',
-    '#' + ROOT_ID + ' .ve-btn:hover::after { opacity: 0; transform: scale(1.12); }',
-    '#' + ROOT_ID + ' .ve-btn:focus-visible { outline: 2px solid #E8D5A8; outline-offset: 3px; }',
-    '#' + ROOT_ID + ' .ve-btn:active { transform: translateY(0) scale(0.94); }',
-    '#' + ROOT_ID + ' .ve-btn.is-open {',
-    '  background: #C9A35A; color: #1a1814; border-color: #E8D5A8;',
-    '  box-shadow: 0 12px 30px rgba(0,0,0,0.5), 0 0 18px rgba(201,163,90,0.35);',
-    '}',
-    '#' + ROOT_ID + ' .ve-btn.is-open::after { opacity: 0; }',
-    '#' + ROOT_ID + ' .ve-ico {',
-    '  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;',
-    '  transition: opacity .32s ' + EASE + ', transform .42s ' + EASE + ';',
-    '}',
-    '#' + ROOT_ID + ' .ve-ico svg { width: 25px; height: 25px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }',
-    '#' + ROOT_ID + ' .ve-ico-chat { opacity: 1; transform: rotate(0deg) scale(1); }',
-    '#' + ROOT_ID + ' .ve-ico-close { opacity: 0; transform: rotate(-90deg) scale(0.6); }',
-    '#' + ROOT_ID + ' .ve-btn.is-open .ve-ico-chat { opacity: 0; transform: rotate(90deg) scale(0.6); }',
-    '#' + ROOT_ID + ' .ve-btn.is-open .ve-ico-close { opacity: 1; transform: rotate(0deg) scale(1); }',
-
-    /* ── Panel ── */
-    '#' + ROOT_ID + ' .ve-panel {',
-    '  position: fixed; bottom: 76px; right: 18px; left: auto; z-index: 9999;',
-    '  width: min(300px, calc(100vw - 36px));',
-    '  height: min(312px, 39dvh);',
-    '  max-height: 40dvh;',
-    '  background: linear-gradient(180deg, rgba(34,31,26,0.96) 0%, rgba(26,24,20,0.97) 28%);',
-    '  -webkit-backdrop-filter: blur(18px) saturate(1.1); backdrop-filter: blur(18px) saturate(1.1);',
-    '  color: rgba(248,244,238,0.95);',
-    '  border: 1px solid rgba(201,163,90,0.55); border-radius: 20px;',
-    '  box-shadow: 0 30px 70px rgba(0,0,0,0.58), 0 8px 22px rgba(0,0,0,0.38), 0 0 0 1px rgba(201,163,90,0.08), inset 0 1px 0 rgba(232,213,168,0.08);',
-    '  display: flex; flex-direction: column; overflow: hidden;',
-    '  font-family: Heebo, "Noto Serif Hebrew", serif;',
-    '  direction: rtl;',
-    '  transform-origin: bottom right;',
-    '  opacity: 0; visibility: hidden; pointer-events: none;',
-    '  transform: translateY(14px) scale(0.94);',
-    '  transition: opacity .34s ' + EASE + ', transform .42s ' + EASE + ', width .42s ' + EASE + ', height .42s ' + EASE + ', visibility 0s linear .42s;',
-    '}',
-    '#' + ROOT_ID + ' .ve-panel.open {',
-    '  opacity: 1; visibility: visible; pointer-events: auto;',
-    '  transform: translateY(0) scale(1);',
-    '  transition: opacity .34s ' + EASE + ', transform .42s ' + EASE + ', width .42s ' + EASE + ', height .42s ' + EASE + ', visibility 0s linear 0s;',
-    '}',
-
-    /* ── Expanded (desktop) ── */
-    '#' + ROOT_ID + ' .ve-panel.is-expanded {',
-    '  bottom: 92px; right: 24px;',
-    '  width: min(420px, calc(100vw - 48px));',
-    '  height: min(620px, calc(100dvh - 120px));',
-    '  max-height: min(620px, calc(100dvh - 120px));',
-    '}',
-    '#' + ROOT_ID + ' .ve-panel.ltr { direction: ltr; transform-origin: bottom left; }',
-
-    /* Header */
-    '#' + ROOT_ID + ' .ve-head {',
-    '  position: relative;',
-    '  background: rgba(34,31,26,0.92); color: rgba(248,244,238,0.95);',
-    '  padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px;',
-    '  border-bottom: 1px solid rgba(201,163,90,0.28);',
-    '}',
-    '#' + ROOT_ID + ' .ve-head::after {',
-    '  content: ""; position: absolute; left: 18px; right: 18px; bottom: -1px; height: 1px;',
-    '  background: linear-gradient(90deg, transparent, rgba(201,163,90,0.55), transparent);',
-    '}',
-    '#' + ROOT_ID + ' .ve-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }',
-    '#' + ROOT_ID + ' .ve-avatar {',
-    '  flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%;',
-    '  display: flex; align-items: center; justify-content: center;',
-    '  border: 1px solid rgba(201,163,90,0.6); color: #E8D5A8;',
-    '  background: radial-gradient(circle at 35% 30%, #2c2820, #1a1814);',
-    '  font-family: "Playfair Display", "Noto Serif Hebrew", serif; font-size: 14px; letter-spacing: 0.5px;',
-    '}',
-    '#' + ROOT_ID + ' .ve-titles { min-width: 0; }',
-    '#' + ROOT_ID + ' .ve-head h3 {',
-    '  margin: 0; font-family: "Noto Serif Hebrew", "Playfair Display", serif;',
-    '  font-size: 17px; font-weight: 700; color: #E8D5A8; letter-spacing: 0.1px; line-height: 1.25;',
-    '}',
-    '#' + ROOT_ID + ' .ve-head span {',
-    '  display: block; margin-top: 3px; font-size: 12px; color: rgba(248,244,238,0.68);',
-    '  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;',
-    '}',
-    '#' + ROOT_ID + ' .ve-close {',
-    '  flex: 0 0 auto; background: rgba(201,163,90,0.06); border: 1px solid rgba(201,163,90,0.4); color: #E8D5A8;',
-    '  width: 32px; height: 32px; border-radius: 50%; font-size: 18px; line-height: 1; cursor: pointer; padding: 0;',
-    '  display: flex; align-items: center; justify-content: center;',
-    '  transition: background .25s ' + EASE + ', border-color .25s ' + EASE + ', transform .25s ' + EASE + ';',
-    '}',
-    '#' + ROOT_ID + ' .ve-close:hover { background: rgba(201,163,90,0.16); border-color: #E8D5A8; }',
-    '#' + ROOT_ID + ' .ve-close:active { transform: scale(0.92); }',
-    '#' + ROOT_ID + ' .ve-close:focus-visible { outline: 2px solid #E8D5A8; outline-offset: 2px; }',
-
-    '#' + ROOT_ID + ' .ve-head-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }',
-    '#' + ROOT_ID + ' .ve-expand {',
-    '  flex: 0 0 auto; background: rgba(201,163,90,0.06); border: 1px solid rgba(201,163,90,0.4); color: #E8D5A8;',
-    '  width: 32px; height: 32px; border-radius: 50%; cursor: pointer; padding: 0;',
-    '  display: flex; align-items: center; justify-content: center;',
-    '  transition: background .25s ' + EASE + ', border-color .25s ' + EASE + ', transform .25s ' + EASE + ';',
-    '}',
-    '#' + ROOT_ID + ' .ve-expand svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }',
-    '#' + ROOT_ID + ' .ve-expand .ve-ico-collapse { display: none; }',
-    '#' + ROOT_ID + ' .ve-panel.is-expanded .ve-expand .ve-ico-expand { display: none; }',
-    '#' + ROOT_ID + ' .ve-panel.is-expanded .ve-expand .ve-ico-collapse { display: block; }',
-    '#' + ROOT_ID + ' .ve-expand:hover { background: rgba(201,163,90,0.16); border-color: #E8D5A8; }',
-    '#' + ROOT_ID + ' .ve-expand:active { transform: scale(0.92); }',
-    '#' + ROOT_ID + ' .ve-expand:focus-visible { outline: 2px solid #E8D5A8; outline-offset: 2px; }',
-
-    /* ── Compact mode: tighter internal spacing ── */
-    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) { border-radius: 16px; }',
-    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-head { padding: 6px 10px; gap: 6px; }',
-    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-brand { gap: 8px; }',
-    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-avatar { width: 26px; height: 26px; font-size: 10.5px; }',
-    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-head h3 { font-size: 14.5px; }',
-    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-head span { font-size: 11px; margin-top: 1px; }',
-    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-head-actions { gap: 5px; }',
-    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-close, #' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-expand { width: 26px; height: 26px; }',
-    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-close { font-size: 16px; }',
-    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-expand svg { width: 13px; height: 13px; }',
-    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-msgs { padding: 4px 9px; gap: 5px; }',
-    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-msg { max-width: 94%; padding: 5px 9px; font-size: 12.5px; line-height: 1.42; border-radius: 12px; }',
-    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-chips { gap: 5px; margin-top: 0; }',
-    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-chip { padding: 4px 8px; font-size: 11.5px; }',
-    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-wa-row { padding: 6px 8px 0; }',
-    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-wa { min-height: 32px; padding: 5px 10px; font-size: 12.5px; border-radius: 10px; gap: 7px; }',
-    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-wa svg { width: 16px; height: 16px; }',
-    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-input { padding: 6px 8px 7px; gap: 6px; }',
-    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-wa-row + .ve-input { padding-top: 6px; }',
-    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-input input { padding: 7px 10px; font-size: 16px; border-radius: 10px; }',
-    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-input button { width: 34px; border-radius: 10px; }',
-
-    /* Messages */
-    '#' + ROOT_ID + ' .ve-msgs {',
-    '  flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 18px 16px;',
-    '  display: flex; flex-direction: column; gap: 10px;',
-    '  background: transparent;',
-    '  scrollbar-width: thin; scrollbar-color: rgba(201,163,90,0.45) transparent;',
-    '}',
-    '#' + ROOT_ID + ' .ve-msgs::-webkit-scrollbar { width: 6px; }',
-    '#' + ROOT_ID + ' .ve-msgs::-webkit-scrollbar-thumb { background: rgba(201,163,90,0.45); border-radius: 6px; }',
-    '#' + ROOT_ID + ' .ve-msg {',
-    '  max-width: 86%; padding: 10px 14px; border-radius: 16px; font-size: 14px; line-height: 1.65;',
-    '  white-space: pre-line; overflow-wrap: anywhere;',
-    '  animation: ve-msg-in .38s ' + EASE + ' both;',
-    '}',
-    '#' + ROOT_ID + ' .ve-msg.bot {',
-    '  background: #26221c; color: rgba(248,244,238,0.95); align-self: flex-start;',
-    '  border: 1px solid rgba(201,163,90,0.2); border-start-start-radius: 6px;',
-    '}',
-    '#' + ROOT_ID + ' .ve-msg.user {',
-    '  background: linear-gradient(135deg, #D4B06A, #C9A35A); color: #1a1814; align-self: flex-end;',
-    '  border-start-end-radius: 6px; box-shadow: 0 4px 14px rgba(201,163,90,0.18);',
-    '}',
-    '@keyframes ve-msg-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }',
-
-    /* Chips */
-    '#' + ROOT_ID + ' .ve-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; animation: ve-msg-in .38s ' + EASE + ' both; }',
-    '#' + ROOT_ID + ' .ve-chip {',
-    '  border: 1px solid rgba(201,163,90,0.7); background: rgba(34,31,26,0.9); color: #E8D5A8;',
-    '  border-radius: 999px; padding: 7px 13px; font-size: 13px; line-height: 1.3; cursor: pointer; font-family: inherit;',
-    '  transition: background .25s ' + EASE + ', border-color .25s ' + EASE + ', box-shadow .25s ' + EASE + ', transform .25s ' + EASE + ';',
-    '}',
-    '#' + ROOT_ID + ' .ve-chip:hover { background: rgba(201,163,90,0.14); border-color: #E8D5A8; box-shadow: 0 0 14px rgba(201,163,90,0.28); transform: translateY(-1px); }',
-    '#' + ROOT_ID + ' .ve-chip:active { transform: scale(0.97); }',
-    '#' + ROOT_ID + ' .ve-chip:focus-visible { outline: 2px solid #E8D5A8; outline-offset: 2px; }',
-
-    /* Composer */
-    '#' + ROOT_ID + ' .ve-input {',
-    '  display: flex; gap: 8px; padding: 12px 14px;',
-    '  background: rgba(34,31,26,0.94); border-top: 1px solid rgba(201,163,90,0.24);',
-    '}',
-    '#' + ROOT_ID + ' .ve-input input {',
-    '  flex: 1; min-width: 0; background: #1a1814; border: 1px solid rgba(201,163,90,0.32);',
-    '  color: rgba(248,244,238,0.95); padding: 11px 14px; border-radius: 12px; font-size: 16px; font-family: inherit;',
-    '  transition: border-color .25s ' + EASE + ', box-shadow .25s ' + EASE + ';',
-    '}',
-    '#' + ROOT_ID + ' .ve-input input::placeholder { color: rgba(248,244,238,0.42); }',
-    '#' + ROOT_ID + ' .ve-input input:focus { outline: none; border-color: #C9A35A; box-shadow: 0 0 0 3px rgba(201,163,90,0.18); }',
-    '#' + ROOT_ID + ' .ve-input button {',
-    '  flex: 0 0 auto; width: 44px; background: #C9A35A; color: #1a1814; border: none; border-radius: 12px;',
-    '  display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;',
-    '  transition: background .25s ' + EASE + ', transform .25s ' + EASE + ', box-shadow .25s ' + EASE + ';',
-    '}',
-    '#' + ROOT_ID + ' .ve-input button svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }',
-    '#' + ROOT_ID + ' .ve-panel:not(.ltr) .ve-input button svg { transform: scaleX(-1); }',
-    '#' + ROOT_ID + ' .ve-input button:hover { background: #E8D5A8; box-shadow: 0 0 14px rgba(201,163,90,0.35); }',
-    '#' + ROOT_ID + ' .ve-input button:active { transform: scale(0.94); }',
-    '#' + ROOT_ID + ' .ve-input button:focus-visible { outline: 2px solid #E8D5A8; outline-offset: 2px; }',
-
-    /* ── WhatsApp send-message link (inside the panel only) ── */
-    '#' + ROOT_ID + ' .ve-wa-row {',
-    '  padding: 10px 14px 0; background: rgba(34,31,26,0.94);',
-    '  border-top: 1px solid rgba(201,163,90,0.24);',
-    '}',
-    '#' + ROOT_ID + ' .ve-wa {',
-    '  display: flex; align-items: center; justify-content: center; gap: 9px;',
-    '  width: 100%; min-height: 42px; padding: 9px 16px;',
-    '  border-radius: 12px; text-decoration: none;',
-    '  background: linear-gradient(180deg, #26221c, #221f1a); color: #E8D5A8;',
-    '  border: 1px solid rgba(201,163,90,0.7);',
-    '  font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1.3;',
-    '  box-shadow: 0 4px 14px rgba(0,0,0,0.28), inset 0 1px 0 rgba(232,213,168,0.08);',
-    '  transition: transform .25s ' + EASE + ', border-color .25s ' + EASE + ', box-shadow .25s ' + EASE + ', background .25s ' + EASE + ';',
-    '}',
-    '#' + ROOT_ID + ' .ve-wa svg { width: 18px; height: 18px; flex: 0 0 auto; fill: #C9A35A; transition: fill .25s ' + EASE + '; }',
-    '#' + ROOT_ID + ' .ve-wa:hover {',
-    '  transform: translateY(-1px); border-color: #E8D5A8; color: #F3E6C4;',
-    '  background: linear-gradient(180deg, #2c2820, #26221c);',
-    '  box-shadow: 0 8px 20px rgba(0,0,0,0.34), 0 0 16px rgba(201,163,90,0.32);',
-    '}',
-    '#' + ROOT_ID + ' .ve-wa:hover svg { fill: #E8D5A8; }',
-    '#' + ROOT_ID + ' .ve-wa:active { transform: translateY(0) scale(0.985); }',
-    '#' + ROOT_ID + ' .ve-wa:focus-visible { outline: 2px solid #E8D5A8; outline-offset: 2px; }',
-    '#' + ROOT_ID + ' .ve-wa-row + .ve-input { border-top: none; padding-top: 10px; }',
-
-    /* ── Mobile ── */
-    '@media (max-width: 640px) {',
-    '  #' + ROOT_ID + ' .ve-btn { bottom: calc(12px + env(safe-area-inset-bottom)); right: 14px; width: 52px; height: 52px; }',
-    /* compact corner card, anchored bottom-right */
-    '  #' + ROOT_ID + ' .ve-panel {',
-    '    left: auto; right: 12px;',
-    '    width: min(290px, calc(100vw - 28px));',
-    '    bottom: calc(70px + env(safe-area-inset-bottom));',
-    '    height: min(308px, 38dvh);',
-    '    max-height: 40dvh;',
-    '  }',
-    /* expanded: near full width, still a floating card */
-    '  #' + ROOT_ID + ' .ve-panel.is-expanded {',
-    '    left: auto; right: 12px;',
-    '    width: calc(100vw - 24px);',
-    '    bottom: calc(80px + env(safe-area-inset-bottom));',
-    '    height: min(600px, calc(100dvh - 104px - env(safe-area-inset-bottom)));',
-    '    max-height: min(600px, calc(100dvh - 104px - env(safe-area-inset-bottom)));',
-    '    border-radius: 18px;',
-    '  }',
-    '  #' + ROOT_ID + ' .ve-panel.is-expanded .ve-head { padding: 14px 16px; }',
-    '  #' + ROOT_ID + ' .ve-panel.is-expanded .ve-msgs { padding: 16px 14px; }',
-    /* expanded card reaches the left edge: keep send + WhatsApp clear of the accessibility button */
-    '  #' + ROOT_ID + ' .ve-panel.is-expanded .ve-input { padding-left: 58px; }',
-    '  #' + ROOT_ID + ' .ve-panel.is-expanded .ve-wa-row { padding-left: 58px; }',
-    '}',
-
-    /* ── Labelled launcher and a calmer, readable conversation ── */
-    '#' + ROOT_ID + ' .ve-btn { width: auto; min-width: 52px; border-radius: 27px; height: 54px; padding: 0 52px 0 22px; }',
-    '#' + ROOT_ID + ' .ve-btn::after { border-radius: 33px; }',
-    '#' + ROOT_ID + ' .ve-btn .ve-ico { inset: 0 0 0 auto; width: 54px; }',
-    '#' + ROOT_ID + ' .ve-lbl { font-family: "Noto Serif Hebrew", Georgia, serif; font-size: 17px; font-weight: 600; line-height: 1; white-space: nowrap; color: #F3E6C4; }',
-    '#' + ROOT_ID + ' .ve-btn.is-open { width: 54px; padding: 0; } #' + ROOT_ID + ' .ve-btn.is-open .ve-lbl { display: none; }',
-    '#' + ROOT_ID + ' .ve-panel, #' + ROOT_ID + ' .ve-panel button, #' + ROOT_ID + ' .ve-panel input { font-family: "Noto Serif Hebrew", Georgia, serif; }',
-    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) { width: min(360px, calc(100vw - 28px)); height: min(500px, 66dvh); max-height: 66dvh; bottom: calc(82px + env(safe-area-inset-bottom)); border-radius: 18px; }',
-    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-head { padding: 14px 16px; }',
-    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-avatar { width: 36px; height: 36px; font-size: 13px; }',
-    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-head h3 { font-size: 18px; }',
-    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-head span { font-size: 13px; }',
-    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-close, #' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-expand { width: 32px; height: 32px; }',
-    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-msgs { padding: 18px 16px; gap: 12px; }',
-    '#' + ROOT_ID + ' .ve-panel .ve-msg, #' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-msg { max-width: 88%; padding: 11px 15px; font-size: 16px; line-height: 1.6; border-radius: 16px; }',
-    '#' + ROOT_ID + ' .ve-panel .ve-msg.bot { border-color: transparent; background: #2b261f; border-start-start-radius: 5px; }',
-    '#' + ROOT_ID + ' .ve-panel .ve-msg.user { border-start-end-radius: 5px; box-shadow: none; }',
-    '#' + ROOT_ID + ' .ve-panel .ve-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }',
-    '#' + ROOT_ID + ' .ve-panel .ve-chip, #' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-chip { min-height: 44px; padding: 8px 10px; font-size: 15px; border-radius: 12px; background: none; border-color: rgba(201,163,90,.5); }',
-    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-wa-row { padding: 12px 14px 0; }',
-    '#' + ROOT_ID + ' .ve-panel .ve-wa, #' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-wa { min-height: 36px; padding: 4px 8px; font-size: 15px; font-weight: 500; background: none; border: 0; box-shadow: none; }',
-    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-input { padding: 8px 14px 14px; gap: 8px; }',
-    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-input input { padding: 11px 14px; border-radius: 12px; }',
-    '#' + ROOT_ID + ' .ve-panel:not(.is-expanded) .ve-input button { width: 46px; border-radius: 12px; }',
-    '@media (max-width: 640px) { #' + ROOT_ID + ' .ve-btn { width: auto; height: 54px; } #' + ROOT_ID + ' .ve-btn.is-open { width: 54px; } }',
-
-    /* ── Reduced motion ── */
-    '@media (prefers-reduced-motion: reduce) {',
-    '  #' + ROOT_ID + ' .ve-panel, #' + ROOT_ID + ' .ve-panel.open { transition: none; transform: none; }',
-    '  #' + ROOT_ID + ' .ve-expand { transition: none; }',
-    '  #' + ROOT_ID + ' .ve-btn, #' + ROOT_ID + ' .ve-btn::after, #' + ROOT_ID + ' .ve-ico, #' + ROOT_ID + ' .ve-chip, #' + ROOT_ID + ' .ve-close, #' + ROOT_ID + ' .ve-input button, #' + ROOT_ID + ' .ve-wa, #' + ROOT_ID + ' .ve-wa svg { transition: none; }',
-    '  #' + ROOT_ID + ' .ve-msg, #' + ROOT_ID + ' .ve-chips { animation: none; }',
-    '  #' + ROOT_ID + ' .ve-btn:hover, #' + ROOT_ID + ' .ve-btn:active, #' + ROOT_ID + ' .ve-chip:hover, #' + ROOT_ID + ' .ve-wa:hover, #' + ROOT_ID + ' .ve-wa:active { transform: none; }',
-    '}'
-  ].join('\n');
-
-  var style = document.createElement('style');
-  style.textContent = css;
-  document.head.appendChild(style);
-
-  var root = document.createElement('div');
-  root.id = ROOT_ID;
-  root.innerHTML =
-    '<button class="ve-btn" type="button" aria-label="צ\'אט" aria-haspopup="dialog" aria-expanded="false" aria-controls="ve-chat-panel">' +
-      '<span class="ve-ico ve-ico-chat" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>' +
-      '<span class="ve-lbl" dir="auto">סוכן AI</span>' +
-      '<span class="ve-ico ve-ico-close" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>' +
-    '</button>' +
-    '<div class="ve-panel" id="ve-chat-panel" role="dialog" aria-label="העוזר של ViewEstate" aria-hidden="true">' +
-      '<div class="ve-head">' +
-        '<div class="ve-brand">' +
-          '<div class="ve-avatar" aria-hidden="true">VE</div>' +
-          '<div class="ve-titles"><h3></h3><span></span></div>' +
-        '</div>' +
-        '<div class="ve-head-actions">' +
-          '<button class="ve-expand" type="button" aria-label="הרחב צ\'אט" title="הרחב צ\'אט" aria-pressed="false">' +
-            '<svg class="ve-ico-expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>' +
-            '<svg class="ve-ico-collapse" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h6v6"/><path d="M20 10h-6V4"/><path d="M14 10l7-7"/><path d="M3 21l7-7"/></svg>' +
-          '</button>' +
-          '<button class="ve-close" type="button" aria-label="סגור">×</button>' +
-        '</div>' +
-      '</div>' +
-      '<div class="ve-msgs"></div>' +
-      '<div class="ve-wa-row">' +
-        '<a class="ve-wa" target="_blank" rel="noopener noreferrer">' +
-          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.944-1.418A9.953 9.953 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18.2c-1.49 0-2.95-.4-4.226-1.157l-.303-.18-2.934.842.783-2.86-.197-.313A8.16 8.16 0 0 1 3.8 12c0-4.522 3.678-8.2 8.2-8.2s8.2 3.678 8.2 8.2-3.678 8.2-8.2 8.2z"/></svg>' +
-          '<span class="ve-wa-label">שלח הודעה בוואטסאפ</span>' +
-        '</a>' +
-      '</div>' +
-      '<div class="ve-input">' +
-        '<input type="text" autocomplete="off">' +
-        '<button type="button" aria-label="שלח"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></button>' +
-      '</div>' +
-    '</div>';
-  document.body.appendChild(root);
-
-  var btn = root.querySelector('.ve-btn');
-  var panel = root.querySelector('.ve-panel');
-  var closeBtn = root.querySelector('.ve-close');
-  var expandBtn = root.querySelector('.ve-expand');
-  var msgs = root.querySelector('.ve-msgs');
-  var input = root.querySelector('.ve-input input');
-  var sendBtn = root.querySelector('.ve-input button');
-  var title = root.querySelector('.ve-head h3');
-  var subtitle = root.querySelector('.ve-head span');
-  var waLink = root.querySelector('.ve-wa');
-  var waLabel = root.querySelector('.ve-wa-label');
-  var greeted = false;
-
-  function currentProp() {
-    return agent.getCurrentProperty ? agent.getCurrentProperty() : agent.currentProperty();
-  }
-
-  function whatsappPhone() {
-    var raw = (typeof window !== 'undefined' && window.VE_WHATSAPP_PHONE) || WHATSAPP_PHONE || '';
-    return String(raw).replace(/\D/g, '');
-  }
-
-  function updateWhatsAppLink() {
-    if (!waLink) return;
-    var p = currentProp();
-    var en = isEn();
-    var title = p ? (p.name || p.name_en || '') : '';
-    var text;
-    if (en) {
-      var titleEn = p ? (p.name_en || p.name || '') : '';
-      text = titleEn ? 'Hi, I would like more details about ' + titleEn : 'Hi, I would like more details about a property on ViewEstate';
-    } else {
-      text = title ? 'היי, אשמח לפרטים נוספים על ' + title : 'היי, אשמח לפרטים נוספים על נכס ב-ViewEstate';
-    }
-    waLink.href = 'https://wa.me/' + whatsappPhone() + '?text=' + encodeURIComponent(text);
-    waLabel.textContent = en ? 'Talk to Doron on WhatsApp' : 'לשיחה עם דורון בוואטסאפ';
-  }
-
-  function updateExpandButton() {
-    if (!expandBtn) return;
-    var expanded = panel.classList.contains('is-expanded');
-    var en = isEn();
-    var label = expanded ? (en ? 'Collapse chat' : 'כווץ צ\'אט') : (en ? 'Expand chat' : 'הרחב צ\'אט');
-    expandBtn.setAttribute('aria-label', label);
-    expandBtn.setAttribute('title', label);
-    expandBtn.setAttribute('aria-pressed', expanded ? 'true' : 'false');
-  }
-
-  function setExpanded(expanded) {
-    panel.classList.toggle('is-expanded', !!expanded);
-    updateExpandButton();
-    msgs.scrollTop = msgs.scrollHeight;
-  }
-
-  function refreshChrome() {
-    var p = currentProp();
-    var en = isEn();
-    updateWhatsAppLink();
-    panel.classList.toggle('ltr', en);
-    title.textContent = en ? 'AI agent' : 'סוכן AI';
-    root.querySelector('.ve-lbl').textContent = en ? 'AI agent' : 'סוכן AI';
-    subtitle.textContent = p ? (en && p.name_en ? p.name_en : p.name) : (en ? 'Property' : 'נכס');
-    input.placeholder = en ? 'Write a question' : 'כתבו שאלה';
-    panel.setAttribute('aria-label', en ? 'AI agent' : 'סוכן AI');
-    closeBtn.setAttribute('aria-label', en ? 'Close' : 'סגור');
-    updateExpandButton();
-    sendBtn.setAttribute('aria-label', en ? 'Send' : 'שלח');
-    if (btn) {
-      var open = panel.classList.contains('open');
-      btn.setAttribute('aria-label', en ? (open ? 'Close chat' : 'AI agent, open chat') : (open ? 'סגירת הצ\'אט' : 'סוכן AI, פתיחת צ\'אט'));
-    }
-  }
-
-  function addMsg(text, who) {
-    var d = document.createElement('div');
-    d.className = 've-msg ' + who;
-    d.textContent = text;
-    msgs.appendChild(d);
-    msgs.scrollTop = msgs.scrollHeight;
-    return d;
-  }
-
-  function addChips(custom) {
-    var p = currentProp();
-    var prompts = custom && custom.length ? custom : (agent.getQuickPrompts ? agent.getQuickPrompts(p) : []);
-    if (!prompts.length) return;
-    var wrap = document.createElement('div');
-    wrap.className = 've-chips';
-    prompts.forEach(function (item) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 've-chip';
-      b.textContent = item.label;
-      b.addEventListener('click', function () { ask(item.message); });
-      wrap.appendChild(b);
-    });
-    msgs.appendChild(wrap);
-    msgs.scrollTop = msgs.scrollHeight;
-  }
-
-  function ask(text) {
-    text = String(text || '').trim();
-    if (!text) return;
-    addMsg(text, 'user');
-    var res = agent.reply(text, currentProp());
-    addMsg(res.text, 'bot');
-    if (res.chips && res.chips.length) addChips(res.chips);
-    else if (res.leadCompleted) addChips();
-    if (res.sending) {
-      var en = isEn();
-      res.sending.then(function (ok) {
-        if (ok) {
-          addMsg(en ? 'Your details were sent to Doron. He will get back to you.' : 'הפרטים נשלחו לדורון, והוא יחזור אליכם.', 'bot');
-        } else {
-          waLink.href = 'https://wa.me/' + whatsappPhone() + '?text=' + encodeURIComponent(res.leadSummary);
-          addMsg(en ? 'One last step: tap the WhatsApp button below to send these details to Doron. The message is ready.' : 'נשאר צעד אחד: לחצו על כפתור הוואטסאפ למטה כדי לשלוח את הפרטים לדורון. ההודעה כבר מוכנה.', 'bot');
-        }
-      });
-    }
-    track('chat_message', { property_id: currentProp() && currentProp().id, buyingIntent: !!res.buyingIntent });
-  }
-
-  function greetIfNeeded() {
-    if (greeted) return;
-    greeted = true;
-    refreshChrome();
-    var p = currentProp();
-    addMsg(agent.getGreeting ? agent.getGreeting(p) : agent.reply('שלום', p).text, 'bot');
-    addChips();
-    msgs.scrollTop = 0;
-  }
+  function el(tag, attrs, text) { var e = document.createElement(tag); for (var k in attrs || {}) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; }
+  var root = el('div', { id: 've-chat-root', dir: en ? 'ltr' : 'rtl' });
+  var btn = el('button', { type: 'button', 'class': 've-btn', 'aria-haspopup': 'dialog', 'aria-expanded': 'false', 'aria-controls': 've-msg-panel' }, T.btn);
+  var panel = el('div', { 'class': 've-panel', id: 've-msg-panel', role: 'dialog', 'aria-labelledby': 've-msg-h' });
+  var x = el('button', { type: 'button', 'class': 've-x', 'aria-label': T.close }, '×');
+  var form = el('form', { novalidate: '' });
+  function field(tag, id, label, attrs) { var l = el('label', { 'for': id }, label), i = el(tag, attrs); i.id = id; form.appendChild(l); form.appendChild(i); return i; }
+  panel.appendChild(x); panel.appendChild(el('h2', { id: 've-msg-h' }, T.h)); panel.appendChild(el('p', { 'class': 've-sub' }, (prop ? prop + '. ' : '') + T.sub));
+  var fN = field('input', 've-f-name', T.name, { type: 'text', autocomplete: 'name', maxlength: 60 });
+  var fP = field('input', 've-f-phone', T.phone, { type: 'tel', autocomplete: 'tel', inputmode: 'tel', dir: 'ltr', maxlength: 20, style: 'text-align:' + (en ? 'left' : 'right') });
+  var fM = field('textarea', 've-f-msg', T.msg, { rows: 2, maxlength: 280, placeholder: T.ph });
+  var err = el('p', { 'class': 've-err', role: 'alert' }), send = el('button', { type: 'submit', 'class': 've-send' }, live ? T.send : T.sendWa), note = el('p', { 'class': 've-note' }, T.note + ' ');
+  note.appendChild(el('a', { href: 'privacy.html' }, T.priv));
+  form.appendChild(err); form.appendChild(send); form.appendChild(note); panel.appendChild(form);
+  var done = el('div', { 'aria-live': 'polite' }); panel.appendChild(done);
+  root.appendChild(btn); root.appendChild(panel); document.body.appendChild(root);
 
   function toggle(open) {
-    var next = open !== undefined ? open : !panel.classList.contains('open');
-    panel.classList.toggle('open', next);
-    panel.setAttribute('aria-hidden', next ? 'false' : 'true');
-    if (btn) {
-      btn.classList.toggle('is-open', next);
-      btn.setAttribute('aria-expanded', next ? 'true' : 'false');
-    }
-    if (next) {
-      setExpanded(false);
-      greetIfNeeded();
-      refreshChrome();
-      track('chat_open', { property_id: currentProp() && currentProp().id });
-    } else {
-      refreshChrome();
-      if (btn && panel.contains(document.activeElement)) btn.focus({ preventScroll: true });
-    }
+    panel.classList.toggle('open', open); btn.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open);
+    if (!open && panel.contains(document.activeElement)) btn.focus({ preventScroll: true });
   }
+  btn.addEventListener('click', function () { toggle(true); x.focus({ preventScroll: true }); });
+  x.addEventListener('click', function () { toggle(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.classList.contains('open')) toggle(false); });
 
-  if (btn) btn.addEventListener('click', function () { toggle(); });
-
-  closeBtn.addEventListener('click', function () { toggle(false); });
-  if (expandBtn) expandBtn.addEventListener('click', function () {
-    setExpanded(!panel.classList.contains('is-expanded'));
+  function waUrl() {
+    var t = T.hello + (prop || 'ViewEstate') + '.\n' + T.n + ': ' + fN.value.trim() + '\n' + T.p + ': ' + fP.value.trim() + (fM.value.trim() ? '\n' + T.m + ': ' + fM.value.trim() : '');
+    return 'https://wa.me/' + String(A.whatsapp || '972502448682').replace(/\D/g, '') + '?text=' + encodeURIComponent(t);
+  }
+  function finish(text, link) {
+    form.hidden = true; form.style.display = 'none'; done.textContent = ''; done.appendChild(el('p', { 'class': 've-done' }, text));
+    if (link) done.appendChild(el('a', { 'class': 've-wa', href: waUrl(), target: '_blank', rel: 'noopener' }, link));
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var noName = !fN.value.trim(), d = fP.value.replace(/\D/g, ''), badP = d.length < 9 || d.length > 13;
+    fN.setAttribute('aria-invalid', noName); fP.setAttribute('aria-invalid', badP); err.textContent = noName ? T.need : badP ? T.bad : '';
+    if (noName || badP) { (noName ? fN : fP).focus(); return; }
+    if (!live) { window.open(waUrl(), '_blank', 'noopener'); finish(T.wa, T.again); return; }
+    send.disabled = true; send.textContent = T.wait;
+    fetch(window.VE_LEADS_ENDPOINT, { method: 'POST', body: JSON.stringify({ type: 'lead', property_id: P ? P.id : 'unknown', property_name: P ? P.name : '', name: fN.value.trim(), phone: fP.value.trim(), interest: fM.value.trim(), source: q.qr ? 'qr' : 'site' }) })
+      .then(function (r) { return r.json(); }).then(function (r) { if (!r || !r.ok) throw 0; finish(T.ok); })
+      .catch(function () { finish(T.fail, T.sendWa); });
   });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && panel.classList.contains('open')) toggle(false);
-  });
-  sendBtn.addEventListener('click', function () {
-    var text = (input.value || '').trim();
-    input.value = '';
-    ask(text);
-  });
-  input.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') {
-      var text = (input.value || '').trim();
-      input.value = '';
-      ask(text);
-    }
-  });
-
-  refreshChrome();
 })();
