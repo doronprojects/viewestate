@@ -46,6 +46,8 @@
     body { background: var(--bg); color: var(--text); font-family: var(--sans); font-weight: 300; overflow-x: hidden; }
     a { text-decoration: none; color: inherit; }
     img, video { display: block; }
+    /* iPhone draws a big play button when it refuses autoplay; the first touch starts the video */
+    video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; }
     button { font-family: var(--sans); cursor: pointer; border: none; }
 
     /* ═══════════════════════════════════════
@@ -2002,8 +2004,12 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
         clearTimeout(startTimer);
         tourDone = true;
         document.getElementById('tapSnd')?.classList.remove('show');
-        const vid = document.getElementById('propVid');   /* tour is over — stop on the property page */
-        if (vid) { vid.pause(); try { vid.currentTime = 0; } catch (e) {} }
+        const vid = document.getElementById('propVid');
+        if (vid) {   /* back to the silent loop, not a frozen picture */
+          vid.muted = true;
+          if (vid.hasAttribute('autoplay')) vid.play().catch(() => {}); else vid.pause();
+          syncSoundBtn();
+        }
         /* skip past the video: land on the title + price, with the photos right below */
         setTimeout(() => {
           const g = document.querySelector('.vh__info');
@@ -2161,6 +2167,25 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
       swapQuality(vid, next, btn);
     }
 
+    /* The first play() can be refused (page opened in the background, slow network,
+       iPhone Low Power Mode). Try again when data arrives, when the page becomes
+       visible, and on the first touch anywhere. iPhone only counts touchend/click
+       as a gesture. accessibility.js removes [autoplay] when motion is off. */
+    function keepPlaying(vid) {
+      const tryPlay = () => {
+        if (!vid.paused || document.hidden || !vid.hasAttribute('autoplay') || vid.closest('.is-theater')) return;
+        const pr = vid.play();
+        if (pr && pr.catch) pr.catch(() => {});
+      };
+      ['loadeddata', 'canplay'].forEach(e => vid.addEventListener(e, tryPlay));
+      document.addEventListener('visibilitychange', tryPlay);
+      window.addEventListener('pageshow', tryPlay);
+      const taps = ['touchend', 'click', 'keydown'];
+      const kick = () => tryPlay();
+      taps.forEach(e => window.addEventListener(e, kick, { passive: true, capture: true }));
+      vid.addEventListener('playing', () => taps.forEach(e => window.removeEventListener(e, kick, { capture: true })), { once: true });
+    }
+
     function wireUp(p) {
       /* The page opens on a full-screen start screen (poster + "watch the tour").
          Browsers never allow sound before the visitor taps, so the tap starts the
@@ -2176,6 +2201,7 @@ var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this
         vid.setAttribute('preload', 'auto');
         const playAttempt = vid.play();
         if (playAttempt && playAttempt.catch) playAttempt.catch(() => {});
+        keepPlaying(vid);
         vid.addEventListener('click', () => { if (vid.closest('.is-waiting')) startTour(); });
         vid.addEventListener('ended', exitTheater);
         vid.addEventListener('playing', () => { if (!vid.closest('.is-starting')) hideRotateHint(); });

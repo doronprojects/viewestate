@@ -2718,10 +2718,10 @@
       const kick = () => {
         tryPlay();
         if (!v.paused) {
-          ['touchstart', 'click', 'scroll'].forEach(e => window.removeEventListener(e, kick));
+          ['touchstart', 'touchend', 'click', 'scroll'].forEach(e => window.removeEventListener(e, kick));
         }
       };
-      ['touchstart', 'click', 'scroll'].forEach(e =>
+      ['touchstart', 'touchend', 'click', 'scroll'].forEach(e =>
         window.addEventListener(e, kick, { passive: true }));
     })();
 
