@@ -2748,34 +2748,14 @@
       if (props.length === 1) {
         const p = props[0], ss = saleStatusInfo(p.saleStatus);
         const facts = [p.rooms ? p.rooms + ' חדרים' : '', p.area ? p.area + ' מ"ר' : '', p.floor ? 'קומה ' + p.floor : '', p.city].filter(Boolean).join(' · ');
-        const src = /^videos\/.*\.mp4$/i.test(p.video || '') ? p.video.replace(/\.mp4$/i, '-mobile.mp4') : '';
         const box = document.getElementById('coverflow');
         box.className = 'reveal'; document.getElementById('propsTitle').textContent = 'עכשיו בשיווק'; document.getElementById('propsTitle').previousElementSibling.remove(); document.getElementById('cfDots').remove();
         box.innerHTML = `<a class="feat" href="property.html?id=${encodeURIComponent(p.id)}">
           <img src="${esc((p.gallery && p.gallery[0]) || p.poster || '')}" alt="${esc(p.name)}" decoding="async">
-          ${src ? `<video muted loop playsinline preload="none" src="${esc(src)}" aria-hidden="true"></video>` : ''}
           <div class="feat__in"><div><span class="feat__tag">${ss.label}</span>
             <h3 class="feat__name">${String(p.name).split(/,\s*/).map(x => '<span>' + esc(x) + '</span>').join(' ')}</h3>
             <p class="feat__facts">${esc(facts)}</p></div>
             <div><div class="feat__price">${fmtPrice(p.price)}</div><span class="feat__go">לסיור בדירה</span></div></div></a>`;
-        const v = box.querySelector('video');
-        if (v && matchMedia('(max-width: 900px) and (orientation: portrait)').matches) {   /* upright phones: the copy cropped from 4K; the wide one if it is missing */
-          v.addEventListener('error', () => { v.src = src + '?v=3'; }, { once: true }); v.src = src.replace('-mobile.mp4', '-tall.mp4?v=2');
-        }
-        if (v && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          v.muted = true;
-          /* the film opens from white and ends on black: show it only between the two, over the photo */
-          v.loop = false;
-          const START = .9, toStart = () => { try { v.currentTime = START; } catch (e) {} };
-          v.addEventListener('loadedmetadata', toStart);
-          v.addEventListener('timeupdate', () => {
-            const left = v.duration - v.currentTime;
-            v.classList.toggle('on', v.currentTime > START - .05 && !(left < 2.2));
-            if (left < 1) toStart();
-          });
-          v.addEventListener('ended', () => { toStart(); const q = v.play(); if (q) q.catch(() => {}); });
-          new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const q = v.play(); if (q) q.catch(() => {}); } else v.pause(); }), { threshold: .3 }).observe(v);
-        }
         return;
       }
       stage.innerHTML = props.map((p, i) => {
