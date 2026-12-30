@@ -12,7 +12,7 @@
     'herzliya-gold': {
       lat: 32.08531, lon: 34.97997, pin: 'ניסים אלוני 4', pin_en: '4 Nissim Aloni',
       /* metres from lat/lon to the middle of the building itself [east, south] */
-      home: [-29, 16],
+      home: [-38, -30],
       /* view in metres around the property: [west, north, east, south] */
       wide: [-690, -290, 530, 575], tall: [-585, -400, 330, 600],
       places: [
