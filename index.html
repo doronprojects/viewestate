@@ -2404,7 +2404,9 @@
      the real text carries the glow, ::after paints the gold on top of it */
   .hero__h1 .h1-gold { position: relative; background: none !important; color: #C2A24E !important; -webkit-text-fill-color: #C2A24E; text-shadow: 0 0 .025em rgba(28,20,8,.9), 0 0 .05em rgba(28,20,8,.6), 0 -.126em .047em rgba(255,236,190,.193), 0 -.168em .056em rgba(255,236,190,.177), 0 -.210em .065em rgba(255,236,190,.161), 0 -.252em .074em rgba(255,236,190,.145), 0 -.294em .083em rgba(255,236,190,.129), 0 -.336em .092em rgba(255,236,190,.114), 0 -.378em .101em rgba(255,236,190,.099), 0 -.420em .110em rgba(255,236,190,.084), 0 -.462em .119em rgba(255,236,190,.070), 0 -.504em .128em rgba(255,236,190,.056), 0 -.546em .137em rgba(255,236,190,.043), 0 -.588em .146em rgba(255,236,190,.030), 0 -.630em .155em rgba(255,236,190,.019), 0 -.672em .164em rgba(255,236,190,.008), 0 .03em .2em rgba(0,0,0,.7), 0 .04em .5em rgba(0,0,0,.45); }
   .hero__h1 .h1-gold::after { content: attr(data-t); position: absolute; inset: 0; padding-bottom: .06em; background-image: linear-gradient(175deg, #F6E3AE 0%, #DDBB68 42%, #B8923F 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-shadow: none; }
-  .hero__cta a.cta-main { justify-content: center; gap: 10px; white-space: nowrap; }
+  .hero__cta a.cta-main { justify-content: center; gap: 12px; white-space: nowrap; color: #F8F4EE; background: linear-gradient(180deg, #3a3121 0%, #221c12 100%); border: 2px solid #D0A95C; box-shadow: 0 0 22px rgba(208,169,92,.32), inset 0 1px 0 rgba(255,236,190,.18); }
+  .hero__cta a.cta-main:hover { background: linear-gradient(180deg, #4a3f2a 0%, #2b2417 100%); box-shadow: 0 0 30px rgba(208,169,92,.5); }
+  @media (min-width: 641px) { .hero__cta a.cta-main, .hero__cta a.cta-main:hover { box-shadow: inset 0 0 16px rgba(208,169,92,.22), inset 0 1px 0 rgba(255,236,190,.18); } }
   .cta-ve { width: 38px; height: 33px; flex: none; overflow: visible; }
   @media (max-width: 640px) { .hero__cta a.cta-main { padding-inline: 12px; font-size: clamp(15px, 4.6vw, 19px); } }
   /* video ends right above the buttons: sharper picture, buttons on a clean background */
@@ -2483,7 +2485,7 @@
         <span class="hero__tagline">סרטון קולנועי, תמונות באיכות גבוהה<br>שיווק ותיווך נדל״ן</span>
       </p>
       <div class="hero__cta">
-        <a href="#contact" class="cta-main"><span>אני מעוניין בשירותי התיווך של</span><svg class="cta-ve" viewBox="18 30 196 168" role="img" aria-label="ViewEstate"><text x="150" y="190" text-anchor="middle" font-family="'Playfair Display', Didot, Georgia, serif" font-weight="700" font-size="180" fill="#fff">E</text><text x="96" y="157" text-anchor="middle" font-family="'Playfair Display', Didot, Georgia, serif" font-weight="700" font-size="215" fill="#1a1814">V</text></svg></a>
+        <a href="#contact" class="cta-main"><span>אני מעוניין בשירותי התיווך של</span><svg class="cta-ve" viewBox="18 30 196 168" role="img" aria-label="ViewEstate"><defs><linearGradient id="ctaGold" x1="0" y1="0" x2=".2" y2="1"><stop offset="0" stop-color="#F3DA98"/><stop offset=".5" stop-color="#D0A95C"/><stop offset="1" stop-color="#B58F44"/></linearGradient><linearGradient id="ctaSilver" x1="0" y1="0" x2=".1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#EDEDED"/><stop offset="1" stop-color="#B9B9B9"/></linearGradient></defs><text x="150" y="190" text-anchor="middle" font-family="'Playfair Display', Didot, Georgia, serif" font-weight="700" font-size="180" fill="url(#ctaSilver)">E</text><text x="96" y="157" text-anchor="middle" font-family="'Playfair Display', Didot, Georgia, serif" font-weight="700" font-size="215" fill="url(#ctaGold)">V</text></svg></a>
         <a href="property.html?id=herzliya-gold">כך נראה דף נכס</a>
       </div>
     </div>
