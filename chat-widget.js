@@ -23,12 +23,12 @@ window.VE_LEADS_ENDPOINT = window.VE_LEADS_ENDPOINT || 'PASTE_APPS_SCRIPT_URL';
     btn: 'Leave a message', close: 'Close', h: 'Interested?\nLeave a message', name: 'Name', phone: 'Phone', msg: 'Message', ph: 'Can I come and see it?',
     send: 'Send', sendWa: 'Send on WhatsApp', wait: 'Sending…', bad: 'Please check the phone number', need: 'Please add your name',
     ok: 'Thank you. Your message was sent, and ' + who + ' will get back to you.', wa: 'The message is ready in WhatsApp. Tap send there and ' + who + ' will get it.', again: 'WhatsApp did not open? Tap here',
-    fail: 'The message could not be sent. You can send it on WhatsApp:', note: 'The message goes to ' + who + '.', priv: 'Privacy policy', hello: 'Hello ' + who + ', I am interested in ', n: 'Name', p: 'Phone', m: 'Message'
+    fail: 'The message could not be sent. You can send it on WhatsApp:', note: 'The message goes to ' + who + ' on WhatsApp.', priv: 'Privacy policy', hello: 'Hello ' + who + ', I am interested in ', n: 'Name', p: 'Phone', m: 'Message'
   } : {
     btn: 'השאירו הודעה', close: 'סגירה', h: 'מתעניינים?\nהשאירו הודעה', name: 'שם', phone: 'טלפון', msg: 'הודעה', ph: 'אפשר לבוא לראות?',
-    send: 'שליחה', sendWa: 'שליחה בוואטסאפ', wait: 'שולח…', bad: 'כדאי לבדוק את מספר הטלפון', need: 'חסר שם',
+    send: 'שלח', sendWa: 'שליחה בוואטסאפ', wait: 'שולח…', bad: 'כדאי לבדוק את מספר הטלפון', need: 'חסר שם',
     ok: 'תודה. ההודעה נשלחה, ו' + who + ' יחזור אליכם.', wa: 'ההודעה מוכנה בוואטסאפ. לחצו שם על שליחה, ו' + who + ' יקבל אותה.', again: 'הוואטסאפ לא נפתח? לחצו כאן',
-    fail: 'ההודעה לא נשלחה. אפשר לשלוח אותה בוואטסאפ:', note: 'ההודעה נשלחת ל' + who + '.', priv: 'מדיניות פרטיות', hello: 'שלום ' + who + ', אני מתעניין/ת בנכס ', n: 'שם', p: 'טלפון', m: 'הודעה'
+    fail: 'ההודעה לא נשלחה. אפשר לשלוח אותה בוואטסאפ:', note: 'ההודעה נשלחת ל' + who + ' בוואטסאפ.', priv: 'מדיניות פרטיות', hello: 'שלום ' + who + ', אני מתעניין/ת בנכס ', n: 'שם', p: 'טלפון', m: 'הודעה'
   };
   var live = String(window.VE_LEADS_ENDPOINT).indexOf('https://') === 0, F = '"Noto Serif Hebrew",Georgia,serif', R = '#ve-chat-root ';
   var css = [
@@ -69,7 +69,7 @@ window.VE_LEADS_ENDPOINT = window.VE_LEADS_ENDPOINT || 'PASTE_APPS_SCRIPT_URL';
   var fN = field('input', 've-f-name', T.name, { type: 'text', autocomplete: 'name', maxlength: 60 });
   var fP = live && field('input', 've-f-phone', T.phone, { type: 'tel', autocomplete: 'tel', inputmode: 'tel', dir: 'ltr', maxlength: 20, style: 'text-align:' + (en ? 'left' : 'right') });
   var fM = field('input', 've-f-msg', T.msg, { type: 'text', maxlength: 280, placeholder: T.ph });
-  var err = el('p', { 'class': 've-err', role: 'alert' }), send = el('button', { type: 'submit', 'class': 've-send' }, live ? T.send : T.sendWa), note = el('p', { 'class': 've-note' }, T.note + ' ');
+  var err = el('p', { 'class': 've-err', role: 'alert' }), send = el('button', { type: 'submit', 'class': 've-send' }, T.send), note = el('p', { 'class': 've-note' }, T.note + ' ');
   note.appendChild(el('a', { href: 'privacy.html' }, T.priv));
   form.appendChild(err); form.appendChild(send); form.appendChild(note); panel.appendChild(form);
   var done = el('div', { 'aria-live': 'polite' }); panel.appendChild(done);
