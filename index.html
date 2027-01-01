@@ -2535,7 +2535,7 @@
         <button type="button" class="sf-step" aria-label="שלב 01: רואים את השלט"><span class="sf-n">01</span><span class="sf-t">רואים את השלט</span><span class="sf-d">קוד אחד, על המרפסת, מוביל ישר לדף של הדירה</span></button>
         <button type="button" class="sf-step" aria-label="שלב 02: סורקים את הקוד ומגיעים ישירות לדף הנכס"><span class="sf-n">02</span><span class="sf-t">סורקים את הקוד</span><span class="sf-d">ומגיעים ישירות לדף הנכס</span></button>
         <button type="button" class="sf-step" aria-label="שלב 03: גוללים בדף הנכס"><span class="sf-n">03</span><span class="sf-t">גוללים בדף הנכס</span><span class="sf-d">תמונות, פרטים ומפה של הסביבה</span></button>
-        <button type="button" class="sf-step" aria-label="שלב 04: משאירים הודעה"><span class="sf-n">04</span><span class="sf-t">משאירים הודעה</span><span class="sf-d">הפנייה מגיעה ישר לדורון</span></button>
+        <button type="button" class="sf-step" aria-label="שלב 04: משאירים הודעה"><span class="sf-n">04</span><span class="sf-t">משאירים הודעה</span><span class="sf-d">חוסכים פניות מיותרות, מדברים עם מי שמתעניין באמת</span></button>
       </div>
       <div class="sf-stage">
         <canvas role="img" aria-label="אנימציה: אדם הולך ברחוב, רואה שלט למכירה על מרפסת, סורק את הקוד בטלפון, ודף הנכס נפתח עם סרטון, תמונות ומפה"></canvas>
@@ -2773,7 +2773,7 @@
         const p = props[0], ss = saleStatusInfo(p.saleStatus);
         const facts = [p.rooms ? p.rooms + ' חדרים' : '', p.area ? p.area + ' מ"ר' : '', p.floor ? 'קומה ' + p.floor : '', p.city].filter(Boolean).join(' · ');
         const box = document.getElementById('coverflow');
-        box.className = 'reveal'; document.getElementById('propsTitle').textContent = 'עכשיו בשיווק'; document.getElementById('propsTitle').previousElementSibling.remove(); document.getElementById('cfDots').remove();
+        box.className = 'reveal'; document.getElementById('propsTitle').textContent = 'דף נכס לדוגמה'; document.getElementById('propsTitle').previousElementSibling.remove(); document.getElementById('cfDots').remove();
         box.innerHTML = `<a class="feat" href="property.html?id=${encodeURIComponent(p.id)}">
           <img src="${esc((p.gallery && p.gallery[0]) || p.poster || '')}" alt="${esc(p.name)}" decoding="async">
           <div class="feat__in"><div><span class="feat__tag">${ss.label}</span>
