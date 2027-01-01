@@ -256,7 +256,7 @@
       c.save(); c.globalAlpha = 1 - done; text(c, 'מתעניינים?', 350, 456, 29, '#F8F4EE', 700); text(c, 'השאירו הודעה', 350, 490, 29, '#F8F4EE', 700);
       var s1 = 'יונתן', s2 = 'אפשר לבוא לראות?', n1 = Math.floor(clamp((t - 19.8) * 7, 0, s1.length)), n2 = Math.floor(clamp((t - 20.3) * 19, 0, s2.length));
       [['שם', s1.slice(0, n1), 524], ['הודעה', s2.slice(0, n2), 624]].forEach(function (q) { text(c, q[0], 350, q[2], 15, 'rgba(248,244,238,.75)', 400); rr(c, 40, q[2] + 12, 310, 54, 12); c.fillStyle = INK; c.fill(); c.strokeStyle = 'rgba(201,163,90,.4)'; c.stroke(); text(c, q[1], 334, q[2] + 46, 19, '#F8F4EE', 500); });
-      var p2 = Math.max(0, 1 - Math.abs(t - 21.45) * 6); rr(c, 40, 740, 310, 58, 12); c.fillStyle = p2 > .3 ? PALE : GOLD; c.fill(); text(c, 'שליחה', 195, 776, 20, INK, 700, 'center'); c.restore();
+      var p2 = Math.max(0, 1 - Math.abs(t - 21.45) * 6); rr(c, 40, 740, 310, 58, 12); c.fillStyle = p2 > .3 ? PALE : GOLD; c.fill(); text(c, 'שלח', 195, 776, 20, INK, 700, 'center'); c.restore();
       if (done > 0) { c.globalAlpha = done; c.strokeStyle = PALE; c.lineWidth = 5; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.arc(195, 560, 44, -Math.PI / 2, -Math.PI / 2 + 6.283 * out(21.6, 22.3, t)); c.stroke(); c.beginPath(); c.moveTo(174, 562); c.lineTo(190, 577); c.lineTo(217, 545); c.stroke(); text(c, 'ההודעה בדרך לדורון', 195, 664, 27, '#F8F4EE', 700, 'center'); c.globalAlpha = 1; }
       c.restore();
     }
