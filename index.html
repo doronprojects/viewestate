@@ -2455,11 +2455,11 @@
 
       <!-- ▼▼ רצועת וידאו רוחבית עם הסטטיסטיקות עליה ▼▼ -->
       <div class="hero__videostrip">
-        <video id="heroBgVideo" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="videos/bg2-poster.jpg?v=6" aria-hidden="true">
-          <source src="videos/home-tall-hevc.mp4" type='video/mp4; codecs="hvc1"' media="(max-width: 900px) and (orientation: portrait)">
-          <source src="videos/home-tall.mp4" type="video/mp4" media="(max-width: 900px) and (orientation: portrait)">
-          <source src="videos/bg2-mobile.mp4" type="video/mp4" media="(max-width: 900px)">
-          <source src="videos/bg2-web.mp4" type="video/mp4">
+        <video id="heroBgVideo" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="videos/hero-mix-poster.jpg" aria-hidden="true">
+          <source src="videos/hero-mix-tall-hevc.mp4" type='video/mp4; codecs="hvc1"' media="(max-width: 900px) and (orientation: portrait)">
+          <source src="videos/hero-mix-tall.mp4" type="video/mp4" media="(max-width: 900px) and (orientation: portrait)">
+          <source src="videos/hero-mix-mobile.mp4" type="video/mp4" media="(max-width: 900px)">
+          <source src="videos/hero-mix.mp4" type="video/mp4">
         </video>
         <div class="hero__videostrip-scrim" aria-hidden="true"></div>
       </div>
@@ -2699,18 +2699,7 @@
       v.defaultMuted = true;
       v.playsInline = true;
       const tryPlay = () => { const p = v.play(); if (p) p.catch(() => {}); };
-      /* every visit starts the clip at a random point; from there it plays on
-         and loops normally */
-      let seekedSrc = '';
-      const randomStart = () => {
-        if (matchMedia('(max-width: 900px)').matches) return;   /* on a phone network a jump ahead only delays the picture */
-        const d = v.duration;
-        if (!isFinite(d) || d < 4 || seekedSrc === v.currentSrc) return;
-        seekedSrc = v.currentSrc;
-        try { v.currentTime = Math.random() * (d - 3); } catch (e) {}
-      };
-      if (v.readyState >= 1) randomStart();
-      v.addEventListener('loadedmetadata', randomStart);
+      /* always starts from the beginning: buildings first, then into the apartment */
       tryPlay();
       v.addEventListener('loadedmetadata', tryPlay);
       document.addEventListener('visibilitychange', () => { if (!document.hidden) tryPlay(); });   /* browsers pause it while the tab is in the background */
