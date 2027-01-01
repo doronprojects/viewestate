@@ -2431,9 +2431,12 @@
   @keyframes ticker { to { transform: translateX(50%); } }
   @media (prefers-reduced-motion: reduce) { .ticker { cursor: auto; margin-inline: 0; -webkit-mask-image: none; mask-image: none; } .ticker__run { animation: none; width: auto; flex-wrap: wrap; } .ticker__run span:nth-child(n+7) { display: none; } }
   .hero__content .hero__sub { margin-top: 6px; }
-  /* תיווך ושיווק נדל״ן: צמוד לשם האתר, באותו רוחב */
+  /* תיווך שיווק נדל״ן: צמוד לשם האתר, באותו רוחב, באותם צבעים ובאותה כניסה, מימין לשמאל */
   .nav .logo { flex-direction: column; align-items: stretch; gap: 0; line-height: 1.1; }
-  .logo-tag { direction: rtl; margin-inline-start: 3px; font-family: var(--serif); font-size: 21px; line-height: 1.1; font-weight: 500; letter-spacing: 0; color: #E8D5A8; white-space: nowrap; text-align: justify; text-align-last: justify; }
+  .logo-tag { direction: rtl; margin-inline-start: 3px; font-family: var(--serif); font-size: 21px; line-height: 1.1; font-weight: 700; letter-spacing: 0; white-space: nowrap; display: flex; justify-content: space-between; }
+  .logo-tag .lw-clip > span { display: inline-block; }
+  @keyframes tagSlide { from { transform: translateX(105%); } to { transform: none; } }
+  @media (prefers-reduced-motion: no-preference) { .logo-tag .lw-clip > span { animation: tagSlide .55s cubic-bezier(.33,.85,.3,1) 1.3s both; } .logo-tag .lw-clip:nth-child(2) > span { animation-delay: 1.65s; } .logo-tag .lw-clip:nth-child(3) > span { animation-delay: 2s; } }
   /* the three words hop slowly, one after the other, every 7 seconds, and the logo below follows them */
   .hop { display: inline-block; }
   @keyframes word-hop { 0%, 23%, 100% { transform: none; color: #E8D5A8; } 11% { transform: translateY(-5px) scale(1.07); color: #FFF3D2; } }
@@ -2461,7 +2464,7 @@
   <nav class="nav" id="nav">
     <a href="index.html" class="logo">
       <span class="logo-word"><span class="lw-clip"><span class="logo-v">VIEW</span></span><span class="lw-clip"><span class="logo-e">ESTATE</span></span></span>
-      <span class="logo-tag">תיווך ושיווק נדל״ן</span>
+      <span class="logo-tag"><span class="lw-clip"><span class="logo-v">תיווך</span></span> <span class="lw-clip"><span class="logo-e">שיווק</span></span> <span class="lw-clip"><span class="logo-v">נדל״ן</span></span></span>
     </a>
     <ul class="nav__links">
       <li><a href="properties.html">נכסים</a></li>
