@@ -2399,6 +2399,13 @@
     .sf-step.on > .sf-t, .sf-step.on > .sf-d { display: block; position: absolute; inset-inline: var(--hg); }
     .sf-step.on > .sf-t { top: 46px; } .sf-step.on > .sf-d { top: 84px; }
   }
+
+  /* video ends right above the buttons: sharper picture, buttons on a clean background */
+  .hero { --cta-h: 58px; --cta-gap: 22px; }
+  .hero__videostrip { bottom: calc(var(--cta-h) + var(--cta-gap)); height: auto; }
+  .hero__videostrip-scrim { background: linear-gradient(to top, rgba(20,17,13,.74) 0%, rgba(20,17,13,.5) 34%, rgba(20,17,13,.12) 68%, rgba(20,17,13,.22) 100%) !important; }
+  .hero__cta { margin-top: calc(var(--cta-gap) + 20px); }
+  @media (max-width: 640px) { .hero { --cta-h: 124px; --cta-gap: 18px; } .hero__cta { margin-top: calc(var(--cta-gap) + 16px) !important; } }
 </style>
 </head>
 <body>
@@ -2456,10 +2463,10 @@
       <!-- ▼▼ רצועת וידאו רוחבית עם הסטטיסטיקות עליה ▼▼ -->
       <div class="hero__videostrip">
         <video id="heroBgVideo" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="videos/hero-mix-poster.jpg" aria-hidden="true">
-          <source src="videos/hero-mix-tall-hevc.mp4?v=2" type='video/mp4; codecs="hvc1"' media="(max-width: 900px) and (orientation: portrait)">
-          <source src="videos/hero-mix-tall.mp4?v=2" type="video/mp4" media="(max-width: 900px) and (orientation: portrait)">
+          <source src="videos/hero-mix-square-hevc.mp4" type='video/mp4; codecs="hvc1"' media="(max-width: 900px) and (orientation: portrait)">
+          <source src="videos/hero-mix-square.mp4" type="video/mp4" media="(max-width: 900px) and (orientation: portrait)">
           <source src="videos/hero-mix-mobile.mp4?v=2" type="video/mp4" media="(max-width: 900px)">
-          <source src="videos/hero-mix.mp4?v=2" type="video/mp4">
+          <source src="videos/hero-mix-hq.mp4" type="video/mp4">
         </video>
         <div class="hero__videostrip-scrim" aria-hidden="true"></div>
       </div>
