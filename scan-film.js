@@ -337,7 +337,7 @@
   steps.forEach(function (e, i) { e.addEventListener('click', function () { seek(still || paused ? [7.6, 11.6, 16.6, 22.6][i] : STEP[i] + (i ? 0 : .01)); }); });
   window.addEventListener('resize', function () { if (ready) { size(); if (!playing) frame(t); } });
   document.addEventListener('visibilitychange', sync);
-  root._film = { seek: function (s) { paused = true; sync(); seek(s); }, end: XEND };
+  root._film = { replay: function () { if (still) return; t = T0; paused = false; sync(); }, seek: function (s) { paused = true; sync(); seek(s); }, end: XEND };
   var fonts = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('700 30px "Noto Serif Hebrew"', 'א'), document.fonts.load('700 20px "Playfair Display"', 'V')]).catch(function () {}) : Promise.resolve();
   var go = function () { Promise.race([fonts, new Promise(function (r) { setTimeout(r, 2500); })]).then(init); };
   if ('IntersectionObserver' in window) {
