@@ -2407,7 +2407,7 @@
     .sf-step { display: grid; } .sf-step::before, .sf-step::after { position: static; grid-area: 1/1; align-self: start; height: 3px; inset: auto; }
     .sf-step > span { display: none; }
     .sf-step.on > .sf-t, .sf-step.on > .sf-d { display: block; position: absolute; inset-inline: var(--hg); }
-    .sf-step.on > .sf-t { top: 46px; } .sf-step.on > .sf-d { top: 84px; }
+    .sf-step.on > .sf-t { top: 46px; font-size: min(1.5rem, 5.8vw); white-space: nowrap; } .sf-step.on > .sf-d { top: 84px; }
   }
 
   /* light smeared upward from the gold words, like rays. Two layers, because iPhone ignores filters on gradient text:
@@ -2534,7 +2534,7 @@
       <div class="sf-steps">
         <button type="button" class="sf-step" aria-label="שלב 01: רואים את השלט"><span class="sf-n">01</span><span class="sf-t">רואים את השלט</span><span class="sf-d">קוד על המרפסת מוביל ישר לדף הנכס</span></button>
         <button type="button" class="sf-step" aria-label="שלב 02: סורקים את הקוד"><span class="sf-n">02</span><span class="sf-t">סורקים את הקוד</span><span class="sf-d">נכנסים למצלמה וסורקים את הקוד</span></button>
-        <button type="button" class="sf-step" aria-label="שלב 03: גוללים בדף הנכס"><span class="sf-n">03</span><span class="sf-t">גוללים בדף הנכס</span><span class="sf-d">תמונות, פרטים ומפה של הסביבה</span></button>
+        <button type="button" class="sf-step" aria-label="שלב 03: הפרטים המלאים נמצאים בדף הנכס"><span class="sf-n">03</span><span class="sf-t">הפרטים המלאים נמצאים בדף הנכס</span><span class="sf-d">תמונות, פרטים ומפה של הסביבה</span></button>
         <button type="button" class="sf-step" aria-label="שלב 04: משאירים הודעה"><span class="sf-n">04</span><span class="sf-t">משאירים הודעה</span><span class="sf-d">חוסכים פניות מיותרות, מדברים עם מי שמתעניין באמת</span></button>
       </div>
       <div class="sf-stage">
