@@ -2404,6 +2404,9 @@
      the real text carries the glow, ::after paints the gold on top of it */
   .hero__h1 .h1-gold { position: relative; background: none !important; color: #C2A24E !important; -webkit-text-fill-color: #C2A24E; text-shadow: 0 0 .025em rgba(28,20,8,.9), 0 0 .05em rgba(28,20,8,.6), 0 -.114em .047em rgba(255,236,190,.131), 0 -.152em .056em rgba(255,236,190,.117), 0 -.190em .065em rgba(255,236,190,.103), 0 -.228em .074em rgba(255,236,190,.089), 0 -.266em .083em rgba(255,236,190,.076), 0 -.304em .092em rgba(255,236,190,.063), 0 -.342em .101em rgba(255,236,190,.051), 0 -.380em .110em rgba(255,236,190,.039), 0 -.418em .119em rgba(255,236,190,.027), 0 -.456em .128em rgba(255,236,190,.017), 0 -.494em .137em rgba(255,236,190,.007), 0 .03em .2em rgba(0,0,0,.7), 0 .04em .5em rgba(0,0,0,.45); }
   .hero__h1 .h1-gold::after { content: attr(data-t); position: absolute; inset: 0; padding-bottom: .06em; background-image: linear-gradient(175deg, #F6E3AE 0%, #DDBB68 42%, #B8923F 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-shadow: none; }
+  .hero__h1 .h1-gold { z-index: 1; }   /* keeps the light of the second line behind the gold words */
+  .hero__h1 .h1-silver { position: relative; background: none !important; color: #E4E1DB !important; -webkit-text-fill-color: #E4E1DB; text-shadow: 0 0 .025em rgba(28,20,8,.9), 0 0 .05em rgba(28,20,8,.6), 0 -.114em .047em rgba(255,248,232,.131), 0 -.152em .056em rgba(255,248,232,.117), 0 -.190em .065em rgba(255,248,232,.103), 0 -.228em .074em rgba(255,248,232,.089), 0 -.266em .083em rgba(255,248,232,.076), 0 -.304em .092em rgba(255,248,232,.063), 0 -.342em .101em rgba(255,248,232,.051), 0 -.380em .110em rgba(255,248,232,.039), 0 -.418em .119em rgba(255,248,232,.027), 0 -.456em .128em rgba(255,248,232,.017), 0 -.494em .137em rgba(255,248,232,.007), 0 .03em .2em rgba(0,0,0,.7), 0 .04em .5em rgba(0,0,0,.45); }
+  .hero__h1 .h1-silver::after { content: attr(data-t); position: absolute; inset: 0; padding-bottom: .06em; background-image: linear-gradient(170deg, #FFFFFF 0%, #F4F2EE 55%, #CFCBC3 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-shadow: none; }
   .hero__cta a.cta-main { justify-content: center; gap: 12px; white-space: nowrap; color: #F8F4EE; background: linear-gradient(180deg, #3a3121 0%, #221c12 100%); border: 2px solid #D0A95C; box-shadow: 0 0 22px rgba(208,169,92,.32), inset 0 1px 0 rgba(255,236,190,.18); }
   .hero__cta a.cta-main:hover { background: linear-gradient(180deg, #4a3f2a 0%, #2b2417 100%); box-shadow: 0 0 30px rgba(208,169,92,.5); }
   @media (min-width: 641px) { .hero__cta a.cta-main, .hero__cta a.cta-main:hover { box-shadow: inset 0 0 16px rgba(208,169,92,.22), inset 0 1px 0 rgba(255,236,190,.18); } }
@@ -2470,7 +2473,7 @@
         <text x="150" y="190" text-anchor="middle" font-family="'Playfair Display', Didot, Georgia, serif" font-weight="700" font-size="180" fill="url(#heroSilver)">E</text>
         <text x="96" y="157" text-anchor="middle" font-family="'Playfair Display', Didot, Georgia, serif" font-weight="700" font-size="215" fill="url(#heroGold)">V</text>
       </svg>
-      <h1 class="hero__h1"><span class="h1-gold" data-t="הדירה שלך">הדירה שלך</span> <span class="h1-silver">בתפקיד הראשי</span></h1>
+      <h1 class="hero__h1"><span class="h1-gold" data-t="הדירה שלך">הדירה שלך</span> <span class="h1-silver" data-t="בתפקיד הראשי">בתפקיד הראשי</span></h1>
 
       <!-- ▼▼ רצועת וידאו רוחבית עם הסטטיסטיקות עליה ▼▼ -->
       <div class="hero__videostrip">
