@@ -2330,6 +2330,9 @@
   .lead-submit { border-radius: 12px !important; min-height: 62px; font-size: 1.1875rem; font-weight: 700; background: #C9A35A !important; color: #1a1814 !important; }
   .lead-submit svg { fill: #1a1814; }
   .lead-privacy { text-align: start; font-size: 14px; }
+  /* the short form: the same card the visitor just saw inside the phone in the animation */
+  .lead-form--short { grid-template-columns: 1fr; gap: 20px; padding: clamp(24px, 3vw, 36px); border-radius: 24px; background: #1d1a15; border: 1px solid rgba(201,163,90,.5); }
+  .lead-form--short .lead-submit { margin-top: 4px; }
   footer { padding-inline: var(--hg) !important; }
 
   #a11y-fab { top: auto !important; bottom: calc(12px + env(safe-area-inset-bottom)) !important; left: 14px !important; width: 52px !important; height: 52px !important; transform: none !important; }
@@ -2622,40 +2625,18 @@
   <!-- ===== ABOUT + SERVICE (merged) ===== -->
   <!-- ===== CONTACT ===== -->
   <section class="sec-contact" id="contact">
-    <p class="section-eyebrow section-eyebrow--light">צור קשר</p>
-    <h2 class="section-h2 section-h2--light reveal" style="margin-bottom:0">מוכן לצעד הבא?</h2>
-    <div class="gold-bar reveal"></div>
-    <p class="contact-sub reveal">
-      השאר לנו הודעה לבדיקת התאמה לנכס שלך
-    </p>
-    <form class="lead-form reveal" id="leadForm">
-      <div class="lead-field">
-        <label for="lf-name">שם מלא</label>
-        <input type="text" id="lf-name" name="name" autocomplete="name" placeholder="השם שלך" required>
-      </div>
-      <div class="lead-field">
-        <label for="lf-phone">טלפון</label>
-        <input type="tel" id="lf-phone" name="tel" autocomplete="tel" placeholder="050-0000000" required>
+    <h2 class="section-h2 section-h2--light reveal">מעוניינים?<br>השאירו הודעה</h2>
+    <form class="lead-form lead-form--short reveal" id="leadForm">
+      <div class="lead-field lead-field--full">
+        <label for="lf-name">שם</label>
+        <input type="text" id="lf-name" name="name" autocomplete="name" maxlength="60" required>
       </div>
       <div class="lead-field lead-field--full">
-        <label for="lf-interest">במה אוכל לעזור?</label>
-        <select id="lf-interest">
-          <option value="מוכר נכס">מוכר נכס</option>
-          <option value="קונה נכס">קונה נכס</option>
-        </select>
+        <label for="lf-msg">הודעה</label>
+        <input type="text" id="lf-msg" maxlength="280" placeholder="למשל: אני רוצה למכור דירה">
       </div>
-      <div class="lead-field lead-field--full">
-        <label for="lf-msg">הודעה (אופציונלי)</label>
-        <textarea id="lf-msg" placeholder="ספרו לי קצת יותר..."></textarea>
-      </div>
-      <button type="submit" class="lead-submit">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.944-1.418A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
-        שלח/י לדורון בוואטסאפ
-      </button>
-      <p class="lead-privacy">
-        בשליחת הטופס, הפרטים שמילאת נשלחים ל-WhatsApp של דורון לצורך חזרה אליך.
-        למידע נוסף ראה/י <a href="privacy.html">מדיניות פרטיות</a>.
-      </p>
+      <button type="submit" class="lead-submit">שליחה בוואטסאפ</button>
+      <p class="lead-privacy">ההודעה נשלחת לדורון. <a href="privacy.html">מדיניות פרטיות</a></p>
     </form>
   </section>
   </main>
@@ -2903,15 +2884,11 @@
       form.addEventListener('submit', e => {
         e.preventDefault();
         const name = document.getElementById('lf-name').value.trim();
-        const phone = document.getElementById('lf-phone').value.trim();
-        const interest = document.getElementById('lf-interest').value;
         const msg = document.getElementById('lf-msg').value.trim();
         const lines = [
           `שלום ${AGENT.name || ''}, פנייה דרך אתר ViewEstate:`,
           ``,
           `*שם:* ${name}`,
-          `*טלפון:* ${phone}`,
-          `*עניין:* ${interest}`,
           msg ? `*הודעה:* ${msg}` : ''
         ].filter(Boolean);
         window.open(waLink(lines.join('\n')), '_blank');

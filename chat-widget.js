@@ -1,7 +1,9 @@
 /* ============================================================
    ViewEstate — השארת הודעה לסוכן בדף הנכס
    ------------------------------------------------------------
-   כפתור צף שפותח טופס קצר: שם, טלפון והודעה.
+   כפתור צף שפותח טופס קצר כמו באנימציה: שם והודעה.
+   בוואטסאפ המספר מגיע לבד, ולכן שדה הטלפון מופיע רק
+   כשהפרטים נשמרים בגיליון.
    כל עוד לא הוגדרה כתובת Apps Script, ההודעה נפתחת מוכנה
    בוואטסאפ של הסוכן. אחרי שמגדירים אותה, הפרטים נשמרים
    ישירות בגיליון, ובמקרה של תקלה מוצע וואטסאפ.
@@ -18,15 +20,15 @@ window.VE_LEADS_ENDPOINT = window.VE_LEADS_ENDPOINT || 'PASTE_APPS_SCRIPT_URL';
   var en = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
   var who = (en ? A.name_en : A.name) || 'דורון', prop = P ? (en && P.name_en ? P.name_en : P.name) : '';
   var T = en ? {
-    btn: 'Leave a message', close: 'Close', h: 'Interested? Leave a message', sub: who + ' will get back to you', name: 'Name', phone: 'Phone', msg: 'Message (optional)', ph: 'When is a good time to visit?',
+    btn: 'Leave a message', close: 'Close', h: 'Interested?\nLeave a message', name: 'Name', phone: 'Phone', msg: 'Message', ph: 'Can I come and see it?',
     send: 'Send', sendWa: 'Send on WhatsApp', wait: 'Sending…', bad: 'Please check the phone number', need: 'Please add your name',
     ok: 'Thank you. Your message was sent, and ' + who + ' will get back to you.', wa: 'The message is ready in WhatsApp. Tap send there and ' + who + ' will get it.', again: 'WhatsApp did not open? Tap here',
-    fail: 'The message could not be sent. You can send it on WhatsApp:', note: 'Your details are used only to get back to you.', priv: 'Privacy policy', hello: 'Hello ' + who + ', I am interested in ', n: 'Name', p: 'Phone', m: 'Message'
+    fail: 'The message could not be sent. You can send it on WhatsApp:', note: 'The message goes to ' + who + '.', priv: 'Privacy policy', hello: 'Hello ' + who + ', I am interested in ', n: 'Name', p: 'Phone', m: 'Message'
   } : {
-    btn: 'השאירו הודעה', close: 'סגירה', h: 'מתעניינים? השאירו הודעה', sub: who + ' יחזור אליכם', name: 'שם', phone: 'טלפון', msg: 'הודעה (לא חובה)', ph: 'למשל: מתי אפשר לבוא לראות?',
+    btn: 'השאירו הודעה', close: 'סגירה', h: 'מתעניינים?\nהשאירו הודעה', name: 'שם', phone: 'טלפון', msg: 'הודעה', ph: 'אפשר לבוא לראות?',
     send: 'שליחה', sendWa: 'שליחה בוואטסאפ', wait: 'שולח…', bad: 'כדאי לבדוק את מספר הטלפון', need: 'חסר שם',
     ok: 'תודה. ההודעה נשלחה, ו' + who + ' יחזור אליכם.', wa: 'ההודעה מוכנה בוואטסאפ. לחצו שם על שליחה, ו' + who + ' יקבל אותה.', again: 'הוואטסאפ לא נפתח? לחצו כאן',
-    fail: 'ההודעה לא נשלחה. אפשר לשלוח אותה בוואטסאפ:', note: 'הפרטים ישמשו רק כדי לחזור אליכם.', priv: 'מדיניות פרטיות', hello: 'שלום ' + who + ', אני מתעניין/ת בנכס ', n: 'שם', p: 'טלפון', m: 'הודעה'
+    fail: 'ההודעה לא נשלחה. אפשר לשלוח אותה בוואטסאפ:', note: 'ההודעה נשלחת ל' + who + '.', priv: 'מדיניות פרטיות', hello: 'שלום ' + who + ', אני מתעניין/ת בנכס ', n: 'שם', p: 'טלפון', m: 'הודעה'
   };
   var live = String(window.VE_LEADS_ENDPOINT).indexOf('https://') === 0, F = '"Noto Serif Hebrew",Georgia,serif', R = '#ve-chat-root ';
   var css = [
@@ -40,8 +42,7 @@ window.VE_LEADS_ENDPOINT = window.VE_LEADS_ENDPOINT || 'PASTE_APPS_SCRIPT_URL';
     R + '.ve-panel{position:fixed;z-index:9999;right:16px;bottom:calc(12px + env(safe-area-inset-bottom));width:min(390px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:26px 24px 22px;border-radius:20px;background:#221f1a;color:#F8F4EE;border:1px solid rgba(201,163,90,.55);box-shadow:0 30px 80px rgba(0,0,0,.65);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .28s,transform .28s,visibility 0s .28s}',
     R + '.ve-panel.open{opacity:1;visibility:visible;transform:none;transition:opacity .28s,transform .28s}',
     R + '.ve-x{position:absolute;top:14px;inset-inline-end:14px;width:44px;height:44px;border:0;background:none;color:#E8D5A8;font-size:28px;line-height:1;cursor:pointer}',
-    R + 'h2{font-size:24px;line-height:1.25;font-weight:700;padding-inline-end:40px}',
-    R + '.ve-sub{margin-top:6px;font-size:16px;line-height:1.5;color:rgba(248,244,238,.82)}',
+    R + 'h2{font-size:28px;line-height:1.22;white-space:pre-line;font-weight:700;padding-inline-end:40px}',
     R + 'label{display:block;margin-top:16px;font-size:15px;color:rgba(248,244,238,.88)}',
     R + 'input,' + R + 'textarea{display:block;width:100%;margin-top:6px;padding:13px 15px;border-radius:12px;border:1px solid rgba(201,163,90,.4);background:#1a1814;color:#F8F4EE;font-size:17px;line-height:1.4;resize:none}',
     R + 'input::placeholder,' + R + 'textarea::placeholder{color:rgba(248,244,238,.5)}',
@@ -64,10 +65,10 @@ window.VE_LEADS_ENDPOINT = window.VE_LEADS_ENDPOINT || 'PASTE_APPS_SCRIPT_URL';
   var x = el('button', { type: 'button', 'class': 've-x', 'aria-label': T.close }, '×');
   var form = el('form', { novalidate: '' });
   function field(tag, id, label, attrs) { var l = el('label', { 'for': id }, label), i = el(tag, attrs); i.id = id; form.appendChild(l); form.appendChild(i); return i; }
-  panel.appendChild(x); panel.appendChild(el('h2', { id: 've-msg-h' }, T.h)); panel.appendChild(el('p', { 'class': 've-sub' }, (prop ? prop + '. ' : '') + T.sub));
+  panel.appendChild(x); panel.appendChild(el('h2', { id: 've-msg-h' }, T.h));
   var fN = field('input', 've-f-name', T.name, { type: 'text', autocomplete: 'name', maxlength: 60 });
-  var fP = field('input', 've-f-phone', T.phone, { type: 'tel', autocomplete: 'tel', inputmode: 'tel', dir: 'ltr', maxlength: 20, style: 'text-align:' + (en ? 'left' : 'right') });
-  var fM = field('textarea', 've-f-msg', T.msg, { rows: 2, maxlength: 280, placeholder: T.ph });
+  var fP = live && field('input', 've-f-phone', T.phone, { type: 'tel', autocomplete: 'tel', inputmode: 'tel', dir: 'ltr', maxlength: 20, style: 'text-align:' + (en ? 'left' : 'right') });
+  var fM = field('input', 've-f-msg', T.msg, { type: 'text', maxlength: 280, placeholder: T.ph });
   var err = el('p', { 'class': 've-err', role: 'alert' }), send = el('button', { type: 'submit', 'class': 've-send' }, live ? T.send : T.sendWa), note = el('p', { 'class': 've-note' }, T.note + ' ');
   note.appendChild(el('a', { href: 'privacy.html' }, T.priv));
   form.appendChild(err); form.appendChild(send); form.appendChild(note); panel.appendChild(form);
@@ -83,7 +84,7 @@ window.VE_LEADS_ENDPOINT = window.VE_LEADS_ENDPOINT || 'PASTE_APPS_SCRIPT_URL';
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.classList.contains('open')) toggle(false); });
 
   function waUrl() {
-    var t = T.hello + (prop || 'ViewEstate') + '.\n' + T.n + ': ' + fN.value.trim() + '\n' + T.p + ': ' + fP.value.trim() + (fM.value.trim() ? '\n' + T.m + ': ' + fM.value.trim() : '');
+    var t = T.hello + (prop || 'ViewEstate') + '.\n' + T.n + ': ' + fN.value.trim() + (fP ? '\n' + T.p + ': ' + fP.value.trim() : '') + (fM.value.trim() ? '\n' + T.m + ': ' + fM.value.trim() : '');
     return 'https://wa.me/' + String(A.whatsapp || '972502448682').replace(/\D/g, '') + '?text=' + encodeURIComponent(t);
   }
   function finish(text, link) {
@@ -92,8 +93,8 @@ window.VE_LEADS_ENDPOINT = window.VE_LEADS_ENDPOINT || 'PASTE_APPS_SCRIPT_URL';
   }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var noName = !fN.value.trim(), d = fP.value.replace(/\D/g, ''), badP = d.length < 9 || d.length > 13;
-    fN.setAttribute('aria-invalid', noName); fP.setAttribute('aria-invalid', badP); err.textContent = noName ? T.need : badP ? T.bad : '';
+    var noName = !fN.value.trim(), d = fP ? fP.value.replace(/\D/g, '') : '', badP = !!fP && (d.length < 9 || d.length > 13);
+    fN.setAttribute('aria-invalid', noName); if (fP) fP.setAttribute('aria-invalid', badP); err.textContent = noName ? T.need : badP ? T.bad : '';
     if (noName || badP) { (noName ? fN : fP).focus(); return; }
     if (!live) { window.open(waUrl(), '_blank', 'noopener'); finish(T.wa, T.again); return; }
     send.disabled = true; send.textContent = T.wait;
