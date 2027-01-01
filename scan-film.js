@@ -123,16 +123,19 @@
   /* הגוף מתקדם ברצף, והמצלמה נוסעת במהירות אחידה: בלי זה כל צעד מזיז את כל הרחוב */
   (function () {
     function soft(k, r) { var n = WALK.length, s = [0], i, o = []; for (i = 0; i < n; i++) s.push(s[i] + WALK[i][k]); for (i = 0; i < n; i++) { var q = Math.min(r, i, n - 1 - i); o.push((s[i + q + 1] - s[i - q]) / (2 * q + 1)); } return o; }
-    var b = soft('x', 7); WALK.forEach(function (w, i) { w.x = b[i]; });
+    var b, k;
+    /* גובה האגן: בלי החלקה הגוף נופל בפריים אחד בכל החלפת רגל */
+    WALK.forEach(function (w) { w.h = -Math.max(leg(w.ph, w.a, 5).low, leg(w.ph + .5, w.a, -5).low); });
+    for (k = 0; k < 2; k++) { b = soft('h', 9); WALK.forEach(function (w, i) { w.h = b[i]; }); b = soft('x', 14); WALK.forEach(function (w, i) { w.x = b[i]; }); }
     b = soft('x', 65); WALK.forEach(function (w, i) { w.c = b[i]; }); b = soft('c', 30); WALK.forEach(function (w, i) { w.c = b[i]; });
   })();
   var XEND = X0 - WALK[WALK.length - 1].x;
-  function walkAt(t) { var i = clamp(t * HZ, 0, WALK.length - 1.001), j = Math.floor(i), k = i - j, a = WALK[j], b = WALK[j + 1]; return { ph: lerp(a.ph, b.ph, k), a: lerp(a.a, b.a, k), x: X0 - lerp(a.x, b.x, k), c: X0 - lerp(a.c, b.c, k) }; }
+  function walkAt(t) { var i = clamp(t * HZ, 0, WALK.length - 1.001), j = Math.floor(i), k = i - j, a = WALK[j], b = WALK[j + 1]; return { ph: lerp(a.ph, b.ph, k), a: lerp(a.a, b.a, k), h: lerp(a.h, b.h, k), x: X0 - lerp(a.x, b.x, k), c: X0 - lerp(a.c, b.c, k) }; }
 
   function limb(c, x0, y0, w0, x1, y1, w1) { var a = Math.atan2(y1 - y0, x1 - x0), s = Math.sin(a), k = Math.cos(a); c.beginPath(); c.moveTo(x0 + s * w0, y0 - k * w0); c.lineTo(x1 + s * w1, y1 - k * w1); c.arc(x1, y1, w1, a - Math.PI / 2, a + Math.PI / 2); c.lineTo(x0 - s * w0, y0 + k * w0); c.arc(x0, y0, w0, a + Math.PI / 2, a - Math.PI / 2); c.fill(); }
   /* הדמות פונה ימינה במערכת שלה, והקריאה הופכת אותה שמאלה */
   function man(c, t, shade) {
-    var w = walkAt(t), A = leg(w.ph, w.a, 5), B = leg(w.ph + .5, w.a, -5), hip = -Math.max(A.low, B.low), up = ss(5.5, 6.4, t), lift = ss(6.8, 7.9, t), breathe = Math.sin(t * 1.7) * .004 * (1 - w.a);
+    var w = walkAt(t), A = leg(w.ph, w.a, 5), B = leg(w.ph + .5, w.a, -5), hip = w.h, up = ss(5.5, 6.4, t), lift = ss(6.8, 7.9, t), breathe = Math.sin(t * 1.7) * .004 * (1 - w.a);
     var lean = lerp(-.02, .055, w.a), shY = hip - .53 - breathe, shX = Math.sin(lean) * .53, sw = Math.cos((w.ph - .03) * 6.283) * w.a;
     c.save(); c.translate(w.x, .42); c.scale(-1, 1); c.lineJoin = 'round';
     /* צל */
@@ -318,7 +321,7 @@
 
   /* ---------- הפעלה ---------- */
   var dpr = 1, t = T0, last = 0, playing = false, seen = false, paused = still, ready = false, dirty = true, cur = -1;
-  function size() { var r = cv.getBoundingClientRect(); if (!r.width) return; dpr = Math.min(window.devicePixelRatio || 1, 2, 2200 / r.width); W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); dirty = true; }
+  function size() { var r = cv.getBoundingClientRect(); if (!r.width || (ready && Math.abs(r.width - W) < 1 && Math.abs(r.height - H) < 1 && cv.width > 300)) return; dpr = Math.min(window.devicePixelRatio || 1, 2, 2200 / r.width); W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); dirty = true; }
   function mark() {
     var i = 0; while (i < 3 && t >= STEP[i + 1]) i++;
     steps.forEach(function (e, k) { e.style.setProperty('--p', k < i ? 1 : k > i ? 0 : clamp((t - STEP[i]) / ((STEP[i + 1] || T) - STEP[i]), 0, 1)); if (cur !== i) { e.classList.toggle('on', k === i); if (k === i) e.setAttribute('aria-current', 'step'); else e.removeAttribute('aria-current'); } }); cur = i;
@@ -337,11 +340,12 @@
   steps.forEach(function (e, i) { e.addEventListener('click', function () { seek(still || paused ? [7.6, 11.6, 16.6, 22.6][i] : STEP[i] + (i ? 0 : .01)); }); });
   window.addEventListener('resize', function () { if (ready) { size(); if (!playing) frame(t); } });
   document.addEventListener('visibilitychange', sync);
-  root._film = { replay: function () { if (still) return; t = T0; paused = false; sync(); }, seek: function (s) { paused = true; sync(); seek(s); }, end: XEND };
+  root._film = { replay: function () { if (still) return; seen = false; paused = false; t = T0; sync(); }, seek: function (s) { paused = true; sync(); seek(s); }, end: XEND };
   var fonts = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('700 30px "Noto Serif Hebrew"', 'א'), document.fonts.load('700 20px "Playfair Display"', 'V')]).catch(function () {}) : Promise.resolve();
   var go = function () { Promise.race([fonts, new Promise(function (r) { setTimeout(r, 2500); })]).then(init); };
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) { io.disconnect(); if (vid && vid.preload === 'none') { vid.preload = 'auto'; vid.load(); } go(); } }, { rootMargin: '900px 0px' }); io.observe(root);
-    new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; sync(); }, { threshold: .2 }).observe(cv);
+    /* מתחיל רק כשרוב התמונה על המסך, ונעצר רק כשכמעט יצאה ממנו */
+    new IntersectionObserver(function (es) { var q = es[es.length - 1].intersectionRatio; if (q > .7) seen = true; else if (q < .15) seen = false; sync(); }, { threshold: [0, .15, .3, .5, .7, .75, .9, 1] }).observe(cv);
   } else { seen = true; go(); }
 })();

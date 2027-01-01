@@ -2686,7 +2686,7 @@
   </button>
 
   <script src="accessibility.js?v=2" defer></script>
-  <script src="scan-film.js?v=9" defer></script>
+  <script src="scan-film.js?v=10" defer></script>
   <script>
     /* ═══════════ DYNAMIC RENDER FROM data.js ═══════════ */
     const DATA = window.VIEWESTATE_DATA || { agent: {}, stats: [], testimonials: [], properties: [] };
@@ -2901,8 +2901,8 @@
         </div>`).join('');
     })();
 
-    /* the second button jumps to the animation and starts it from the beginning on arrival */
-    document.getElementById('heroHow').addEventListener('click', function () { setTimeout(function () { var f = document.getElementById('scanFilm')._film; if (f) f.replay(); }, 900); });
+    /* the second button jumps to the animation and rewinds it now, so it starts on arrival */
+    document.getElementById('heroHow').addEventListener('click', function () { var f = document.getElementById('scanFilm')._film; if (f) f.replay(); });
     document.getElementById('heroTicker').addEventListener('click', function () { this.classList.toggle('is-paused'); });
 
     /* -- lead form → whatsapp -- */
