@@ -12,7 +12,8 @@
   if (!root) return;
   var cv = root.querySelector('canvas'), cx = cv.getContext('2d'), vid = root.querySelector('video');
   var steps = [].slice.call(root.querySelectorAll('.sf-step')), btn = root.querySelector('.sf-pause');
-  var T = 24, STEP = [0, 8, 14.9, 18.9];
+  /* T0: הסרט נפתח כשהאיש כבר קרוב לשלט, כדי לא לחכות להליכה */
+  var T = 24, T0 = 3.4, STEP = [T0, 8, 14.9, 18.9];
   var D = window.VIEWESTATE_DATA || {}, P = (D.properties || [])[0] || {};
   var nameA = String(P.name || 'הדירה').split(/,\s*/), price = P.price ? Number(P.price).toLocaleString('en-US') + ' ₪' : '';
   var SERIF = '"Noto Serif Hebrew",Georgia,serif', GOLD = '#C9A35A', PALE = '#E8D5A8', INK = '#1a1814';
@@ -119,8 +120,14 @@
   }
   var WALK = [], HZ = 120, X0 = 6.9;
   (function () { var ph = .1, x = 0, prev = null; for (var i = 0; i <= T * HZ; i++) { var t = i / HZ, a = 1 - ss(4.9, 6.1, t), v = .93 * (1 - ss(5.1, 6.15, t)); ph += v / HZ; var A = leg(ph, a, 5), B = leg(ph + .5, a, -5), st = A.low > B.low ? A : B, id = A.low > B.low ? 0 : 1; if (prev) { var q = leg(prev.ph + (id ? .5 : 0), prev.a, id ? -5 : 5), qc = Math.abs(st.cx - q.cx) > .1 ? 0 : q.cx - st.cx; x += Math.max(0, qc); } WALK.push({ ph: ph, a: a, x: x }); prev = { ph: ph, a: a }; } })();
+  /* הגוף מתקדם ברצף, והמצלמה נוסעת במהירות אחידה: בלי זה כל צעד מזיז את כל הרחוב */
+  (function () {
+    function soft(k, r) { var n = WALK.length, s = [0], i, o = []; for (i = 0; i < n; i++) s.push(s[i] + WALK[i][k]); for (i = 0; i < n; i++) { var q = Math.min(r, i, n - 1 - i); o.push((s[i + q + 1] - s[i - q]) / (2 * q + 1)); } return o; }
+    var b = soft('x', 7); WALK.forEach(function (w, i) { w.x = b[i]; });
+    b = soft('x', 65); WALK.forEach(function (w, i) { w.c = b[i]; }); b = soft('c', 30); WALK.forEach(function (w, i) { w.c = b[i]; });
+  })();
   var XEND = X0 - WALK[WALK.length - 1].x;
-  function walkAt(t) { var i = clamp(t * HZ, 0, WALK.length - 1.001), j = Math.floor(i), k = i - j, a = WALK[j], b = WALK[j + 1]; return { ph: lerp(a.ph, b.ph, k), a: lerp(a.a, b.a, k), x: X0 - lerp(a.x, b.x, k) }; }
+  function walkAt(t) { var i = clamp(t * HZ, 0, WALK.length - 1.001), j = Math.floor(i), k = i - j, a = WALK[j], b = WALK[j + 1]; return { ph: lerp(a.ph, b.ph, k), a: lerp(a.a, b.a, k), x: X0 - lerp(a.x, b.x, k), c: X0 - lerp(a.c, b.c, k) }; }
 
   function limb(c, x0, y0, w0, x1, y1, w1) { var a = Math.atan2(y1 - y0, x1 - x0), s = Math.sin(a), k = Math.cos(a); c.beginPath(); c.moveTo(x0 + s * w0, y0 - k * w0); c.lineTo(x1 + s * w1, y1 - k * w1); c.arc(x1, y1, w1, a - Math.PI / 2, a + Math.PI / 2); c.lineTo(x0 - s * w0, y0 + k * w0); c.arc(x0, y0, w0, a + Math.PI / 2, a - Math.PI / 2); c.fill(); }
   /* הדמות פונה ימינה במערכת שלה, והקריאה הופכת אותה שמאלה */
@@ -183,7 +190,7 @@
     /* שפת מדרכה וכביש */
     c.fillStyle = '#8b7759'; c.fillRect(L, 1.12, G, .05); c.fillStyle = '#443826'; c.fillRect(L, 1.17, G, .15); c.fillStyle = lin(c, 0, 1.3, 0, 2.6, [0, '#17130f', 1, '#0c0a08']); c.fillRect(L, 1.32, G, 4);
     /* ערב: העומק נבלע והאור נשאר סביב האדם */
-    if (!o.noMan) { var mx = walkAt(t).x - .4, far0 = Math.max(6, G); c.fillStyle = rad(c, mx, -1, far0 * .62, [0, 'rgba(18,13,8,.05)', .35, 'rgba(18,13,8,.22)', 1, 'rgba(14,10,7,.8)']); c.fillRect(L, -BH, G, BH + 6); }
+    if (!o.noMan) { var mx = walkAt(t).c - .4, far0 = Math.max(6, G); c.fillStyle = rad(c, mx, -1, far0 * .62, [0, 'rgba(18,13,8,.05)', .35, 'rgba(18,13,8,.22)', 1, 'rgba(14,10,7,.8)']); c.fillRect(L, -BH, G, BH + 6); }
     sign(c, lit);
     if (lit > 0) { c.globalCompositeOperation = 'lighter'; var pu = .75 + .25 * Math.sin(t * 2.6); c.fillStyle = rad(c, SG.x + SG.w / 2, SG.y + .55, 3.1, [0, 'rgba(255,196,104,' + .14 * lit * pu + ')', .5, 'rgba(255,180,90,' + .06 * lit + ')', 1, 'rgba(255,180,90,0)']); c.fillRect(SG.x - 2, SG.y - 3, 7, 7); c.globalCompositeOperation = 'source-over'; }
     /* האדם, עם אור חם מהחנויות */
@@ -259,7 +266,7 @@
     var lock = ss(9.9, 10.25, t), op = ss(12, 12.65, t);
     if (op < 1) {
       /* המצלמה של הטלפון רואה את אותו רחוב */
-      var k = ss(8.1, 9.7, t), j = 1 - lock, cam = { x: lerp(-1.7, QX + QS / 2, k) + Math.sin(t * 2.1) * .05 * j, y: lerp(-3.1, QY + QS / 2 + .1, k) + Math.cos(t * 1.7) * .04 * j, h: lerp(8, 2.57, k) };
+      var k = ss(8.1, 9.7, t), cam = { x: lerp(-1.7, QX + QS / 2, k), y: lerp(-3.1, QY + QS / 2 + .1, k), h: lerp(8, 2.57, k) };
       world(c, 390, 844, cam, t, { noMan: 1, noFore: 1 });
       c.fillStyle = lin(c, 0, 0, 0, 844, [0, 'rgba(0,0,0,.6)', .2, 'rgba(0,0,0,0)', .75, 'rgba(0,0,0,0)', 1, 'rgba(0,0,0,.78)']); c.fillRect(0, 0, 390, 844);
       var s = 844 / cam.h, qx = 195 + (QX + QS / 2 - cam.x) * s, qy = 422 + (QY + QS / 2 - cam.y) * s, half = lerp(150, QS * s / 2 + 13, lock), mx = lerp(195, qx, lock), my = lerp(400, qy, lock);
@@ -278,10 +285,10 @@
   var phoneC = layer(780, 1688);
   function phone(c, w, h, t) {
     var k = out(8, 9.1, t) * (1 - ss(23.2, 24, t) * 0); if (k <= 0) return;
-    var ph = Math.min(h * .93, w * .86 * 844 / 390), z = ph / 872, open = ss(12, 13.2, t), wob = 1 - open;
-    var X = w / 2, Y = h / 2 + (1 - k) * h * 1.05 + Math.sin(t * 1.5) * 3 * wob * z;
+    var ph = Math.min(h * .93, w * .86 * 844 / 390), z = ph / 872;
+    var X = w / 2, Y = h / 2 + (1 - k) * h * 1.05;
     var pc = phoneC.getContext('2d'); pc.setTransform(2, 0, 0, 2, 0, 0); pc.globalAlpha = 1; pc.globalCompositeOperation = 'source-over'; pc.save(); screen(pc, t); pc.restore();
-    c.save(); c.translate(X, Y); c.rotate((1 - k) * .16 + Math.sin(t * 1.1) * .006 * wob); c.scale(z, z);
+    c.save(); c.translate(X, Y); c.rotate((1 - k) * .16); c.scale(z, z);
     c.save(); c.shadowColor = 'rgba(0,0,0,.75)'; c.shadowBlur = 70 * z * dpr; c.shadowOffsetY = 26 * z * dpr; rr(c, -209, -436, 418, 872, 66); c.fillStyle = '#0b0a08'; c.fill(); c.restore();
     c.fillStyle = '#5c4a30'; c.fillRect(-212, -200, 4, 62); c.fillRect(-212, -124, 4, 62); c.fillRect(208, -170, 4, 96);
     rr(c, -209, -436, 418, 872, 66); c.lineWidth = 3; c.strokeStyle = lin(c, -209, -436, 209, 436, [0, '#f0dcae', .25, '#7a5f34', .6, '#a98748', 1, '#4a3a20']); c.stroke();
@@ -291,7 +298,7 @@
 
   /* ---------- מצלמה ---------- */
   function camera(t, asp) {
-    var m = walkAt(t).x, tall = asp < 1.1, h0 = tall ? 4.9 : 3.9, h1 = tall ? 8.2 : 6.7, k = ss(5, 7.1, t), p = ss(7.7, 9.3, t);
+    var m = walkAt(t).c, tall = asp < 1.1, h0 = tall ? 4.9 : 3.9, h1 = tall ? 8.2 : 6.7, k = ss(5, 7.1, t), p = ss(7.7, 9.3, t);
     var x = lerp(m - (tall ? .35 : 1.5), tall ? -1.75 : -1.6, k), y = lerp(tall ? -1.1 : -.85, tall ? -2.3 : -2.02, k), h = lerp(h0 - .35 * Math.sin(clamp(t / 5, 0, 1) * 1.57), h1, k);
     return { x: lerp(x, QX + QS / 2, p), y: lerp(y, -3.5, p), h: lerp(h, h1 * .72, p) };
   }
@@ -302,22 +309,22 @@
     if (bl > 0) { /* טשטוש רקע: ציור קטן שנמתח */ var bt = Math.min(t, 9.4), bw = Math.round(lerp(300, 44, bl)), bh = Math.round(bw * h / w); if (blurC.width !== bw || blurC.height !== bh) { blurC.width = bw; blurC.height = bh; } var b = blurC.getContext('2d'); b.setTransform(1, 0, 0, 1, 0, 0); world(b, bw, bh, camera(bt, w / h), t, { noBeam: 1, noFore: 1 }); c.globalAlpha = clamp(bl * 2.2, 0, 1); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(blurC, -w * .02, -h * .02, w * 1.04, h * 1.04); c.globalAlpha = 1; c.fillStyle = 'rgba(16,13,10,' + (.35 * bl + .22 * ss(12, 13.4, t)) + ')'; c.fillRect(0, 0, w, h); }
     if (t > 12) { c.globalCompositeOperation = 'lighter'; c.fillStyle = rad(c, w / 2, h / 2, h * .8, [0, 'rgba(201,150,70,' + .2 * ss(12, 13.2, t) + ')', 1, 'rgba(201,150,70,0)']); c.fillRect(0, 0, w, h); c.globalCompositeOperation = 'source-over'; }
     /* גרעיניות רק על הרחוב, לא על מסך הטלפון */
-    if (noise) { c.fillStyle = c.createPattern(noise, 'repeat'); c.save(); var n = Math.floor(t * 12); c.translate(-(n * 53 % 160), -(n * 97 % 160)); c.fillRect(0, 0, w + 160, h + 160); c.restore(); }
+    if (noise) { c.fillStyle = c.createPattern(noise, 'repeat'); c.save(); c.fillRect(0, 0, w, h); c.restore(); }
     phone(c, w, h, t);
     /* גימור */
     c.fillStyle = lin(c, 0, 0, 0, h, [0, 'rgba(26,24,20,.55)', .14, 'rgba(26,24,20,0)', .86, 'rgba(26,24,20,0)', 1, 'rgba(26,24,20,.7)']); if (bl < 1) { c.globalAlpha = 1 - bl; c.fillRect(0, 0, w, h); c.globalAlpha = 1; }
-    var f = Math.max(1 - ss(0, .7, t), ss(23.3, 23.95, t)); if (f > 0) { c.fillStyle = 'rgba(26,24,20,' + f + ')'; c.fillRect(0, 0, w, h); }
+    var f = Math.max(1 - ss(T0, T0 + .5, t), ss(23.3, 23.95, t)); if (f > 0) { c.fillStyle = 'rgba(26,24,20,' + f + ')'; c.fillRect(0, 0, w, h); }
   }
 
   /* ---------- הפעלה ---------- */
-  var dpr = 1, t = 0, last = 0, playing = false, seen = false, paused = still, ready = false, dirty = true, cur = -1;
+  var dpr = 1, t = T0, last = 0, playing = false, seen = false, paused = still, ready = false, dirty = true, cur = -1;
   function size() { var r = cv.getBoundingClientRect(); if (!r.width) return; dpr = Math.min(window.devicePixelRatio || 1, 2, 2200 / r.width); W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); dirty = true; }
   function mark() {
     var i = 0; while (i < 3 && t >= STEP[i + 1]) i++;
     steps.forEach(function (e, k) { e.style.setProperty('--p', k < i ? 1 : k > i ? 0 : clamp((t - STEP[i]) / ((STEP[i + 1] || T) - STEP[i]), 0, 1)); if (cur !== i) { e.classList.toggle('on', k === i); if (k === i) e.setAttribute('aria-current', 'step'); else e.removeAttribute('aria-current'); } }); cur = i;
   }
   function video() { if (!vid) return; var need = playing && t > 10.5 && t < 16; if (need && vid.paused) { vid.muted = true; var p = vid.play(); if (p) p.catch(function () {}); } else if (!need && !vid.paused) { vid.pause(); if (t < 10) try { vid.currentTime = 0; } catch (e) {} } }
-  function loop(now) { if (!playing) return; var d = Math.min(.05, (now - last) / 1000 || 0); last = now; t += d; if (t >= T) t -= T; video(); frame(t); mark(); requestAnimationFrame(loop); }
+  function loop(now) { if (!playing) return; var d = Math.min(.05, (now - last) / 1000 || 0); last = now; t += d; if (t >= T) t -= T - T0; video(); frame(t); mark(); requestAnimationFrame(loop); }
   function sync() { var go = ready && seen && !paused && !document.hidden; if (go && !playing) { playing = true; last = performance.now(); requestAnimationFrame(loop); } else if (!go) { playing = false; video(); if (ready) { frame(t); mark(); } } root.classList.toggle('is-paused', paused); btn.setAttribute('aria-label', paused ? 'הפעלת האנימציה' : 'עצירת האנימציה'); }
   function seek(s) { t = s; if (ready) { frame(t); mark(); } }
   function init() {
